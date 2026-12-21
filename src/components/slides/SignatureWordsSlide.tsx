@@ -46,7 +46,7 @@ export function SignatureWordsSlide({ stats, blurNames, staticMode }: SlideProps
               className="words-tokens"
               style={{ justifyContent: idx % 2 === 0 ? 'flex-start' : 'flex-end' }}
             >
-              {person.words.slice(0, 4).map((w, wi) => (
+              {person.words.slice(0, 3).map((w, wi) => (
                 <span
                   key={w.word}
                   className={wi === 0 ? 'word-chip hero' : 'word-chip'}

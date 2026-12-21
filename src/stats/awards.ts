@@ -63,7 +63,7 @@ export function computeAwards(params: {
     candidates.push({
       id: 'voice_lord',
       title: 'Подкастер года',
-      subtitle: `Наговорил ${formatDurationRu(top.totalSeconds)} в голосовых и кружках`,
+      subtitle: `Аудио и кружков на ${formatDurationRu(top.totalSeconds)}`,
       emoji: '🎙️',
       participantId: top.id,
       participantName: top.name,
@@ -130,7 +130,7 @@ export function computeAwards(params: {
     candidates.push({
       id: 'sticker_king',
       title: 'Повелитель стикеров',
-      subtitle: `Отправил ${formatInt(sk.count)} ${pluralizeRu(sk.count, 'стикер', 'стикера', 'стикеров')} за год`,
+      subtitle: `${formatInt(sk.count)} ${pluralizeRu(sk.count, 'стикер', 'стикера', 'стикеров')} за год`,
       emoji: '🎭',
       participantId: sk.id,
       participantName: sk.name,
@@ -146,7 +146,7 @@ export function computeAwards(params: {
     candidates.push({
       id: 'reviver',
       title: 'Реаниматор тишины',
-      subtitle: `${formatInt(rev.revivals)} ${pluralizeRu(rev.revivals, 'раз', 'раза', 'раз')} оживлял чат после ${reviverIgnored.silenceThresholdHours}+ ч тишины`,
+      subtitle: `${formatInt(rev.revivals)} ${pluralizeRu(rev.revivals, 'возвращение', 'возвращения', 'возвращений')} после ${reviverIgnored.silenceThresholdHours}+ ч тишины`,
       emoji: '⚡',
       participantId: rev.id,
       participantName: rev.name,
@@ -222,7 +222,7 @@ export function computeAwards(params: {
       candidates.push({
         id: 'forwarder',
         title: 'Главный репостер',
-        subtitle: `Переслал ${formatInt(bestFwdCount)} ${pluralizeRu(bestFwdCount, 'пост', 'поста', 'постов')} и новостей`,
+        subtitle: `Пересланных постов и новостей: ${formatInt(bestFwdCount)}`,
         emoji: '📨',
         participantId: p.id,
         participantName: p.displayName,
@@ -239,7 +239,7 @@ export function computeAwards(params: {
     candidates.push({
       id: 'reaction_magnet',
       title: 'Душа реакций',
-      subtitle: `Собрал ${formatInt(rm.received)} ${pluralizeRu(rm.received, 'реакцию', 'реакции', 'реакций')} (${formatDecimal(rm.avgPerMsg, 1)} на сообщение)`,
+      subtitle: `${formatInt(rm.received)} ${pluralizeRu(rm.received, 'реакция', 'реакции', 'реакций')} получено (${formatDecimal(rm.avgPerMsg, 1)} на сообщение)`,
       emoji: '🧲',
       participantId: rm.id,
       participantName: rm.name,

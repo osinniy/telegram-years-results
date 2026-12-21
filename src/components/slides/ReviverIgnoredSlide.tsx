@@ -40,7 +40,12 @@ export function ReviverIgnoredSlide({ stats, blurNames, staticMode }: SlideProps
             <div className="duel-number">
               <AnimatedNumber value={topReviver.revivals} staticMode={staticMode} duration={1.0} />
               <span>
-                {pluralizeRu(topReviver.revivals, 'раз', 'раза', 'раз')} прерывал тишину
+                {pluralizeRu(
+                  topReviver.revivals,
+                  'выход из тишины',
+                  'выхода из тишины',
+                  'выходов из тишины'
+                )}
               </span>
             </div>
             <div className="duel-sub">

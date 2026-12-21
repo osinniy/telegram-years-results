@@ -14,7 +14,7 @@ describe('extractTelegramText', () => {
     const res = extractTelegramText(
       [
         'Смотри ',
-        { type: 'bold', text: 'важный макет' },
+        { type: 'bold', text: 'свежий макет' },
         ' тут: ',
         { type: 'link', text: 'https://example.com/design' },
         ' ',
@@ -24,9 +24,9 @@ describe('extractTelegramText', () => {
       ],
       false
     );
-    expect(res.plainText).toContain('важный макет');
+    expect(res.plainText).toContain('свежий макет');
     expect(res.wordTokens).toContain('смотри');
-    expect(res.wordTokens).toContain('важный');
+    expect(res.wordTokens).toContain('свежий');
     expect(res.wordTokens).toContain('макет');
     expect(res.wordTokens).not.toContain('https');
     expect(res.wordTokens).not.toContain('example');

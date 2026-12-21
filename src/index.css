@@ -1448,45 +1448,47 @@ code {
 .words-poster {
   display: flex;
   flex-direction: column;
-  gap: 3.4cqw;
-  margin: auto 0;
+  gap: 2.8cqw;
+  margin: 2.8cqw 0 auto;
 }
 
 .words-person-band {
-  max-width: 92%;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.4cqw;
+  gap: 1.2cqw;
 }
 
 .words-person-name {
   font-family: var(--font-display);
-  font-size: 3.5cqw;
+  font-size: 3.3cqw;
   font-weight: 800;
   letter-spacing: 0.01em;
 }
 
 .words-tokens {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1.8cqw;
+  flex-wrap: nowrap;
+  gap: 1.5cqw;
+  overflow: hidden;
 }
 
 .word-chip {
   display: inline-flex;
   align-items: baseline;
-  gap: 1.2cqw;
-  padding: 1.3cqw 2.8cqw;
+  gap: 1cqw;
+  padding: 1.2cqw 2.4cqw;
   border-radius: 999px;
   border: 1.5px solid rgba(255, 255, 255, 0.25);
   background: rgba(7, 12, 22, 0.55);
-  font-size: 3.2cqw;
+  font-size: 2.75cqw;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .word-chip.hero {
   font-family: var(--font-display);
-  font-size: 3.6cqw;
+  font-size: 2.95cqw;
   font-weight: 800;
   border: none;
 }
@@ -1494,7 +1496,7 @@ code {
 .word-count {
   font-style: normal;
   font-family: var(--font-mono);
-  font-size: 2.2cqw;
+  font-size: 2.05cqw;
   opacity: 0.65;
 }
 
