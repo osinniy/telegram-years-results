@@ -72,6 +72,11 @@
 2. Снимите галочки с фото/видео (чтобы файл был лёгким), формат выберите **JSON**.
 3. Нажмите **Экспортировать** и загрузите полученный `result.json` на [сайте](https://protoleksi.github.io/telegram-years-results/).
 
+> **Для пользователей macOS:** нужен именно **Telegram Desktop** с сайта
+> [desktop.telegram.org](https://desktop.telegram.org), а не приложение из
+> Mac App Store. В версии из App Store часто нет выбора формата JSON, и чат
+> выгружается в `messages.html` — такой формат сайт не читает.
+
 ---
 
 ## 🛠 Стек и локальный запуск

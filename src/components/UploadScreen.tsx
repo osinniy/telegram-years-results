@@ -178,6 +178,18 @@ export function UploadScreen({
               <span>Нажмите <strong>Экспортировать</strong> и загрузите полученный <code>result.json</code> выше.</span>
             </li>
           </ol>
+          <p className="guide-macos-note">
+            <strong>macOS:</strong> нужен именно <strong>Telegram Desktop</strong> с{' '}
+            <a
+              href="https://desktop.telegram.org"
+              target="_blank"
+              rel="noreferrer"
+            >
+              desktop.telegram.org
+            </a>
+            , а не версия из Mac App Store — в ней часто нет выбора JSON и выгружается{' '}
+            <code>messages.html</code>.
+          </p>
         </section>
       </motion.main>
     </div>

@@ -378,6 +378,25 @@ code {
   place-items: center;
 }
 
+.guide-macos-note {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: rgba(248, 250, 252, 0.68);
+}
+
+.guide-macos-note strong {
+  color: rgba(248, 250, 252, 0.92);
+}
+
+.guide-macos-note a {
+  color: #34d399;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* =========================================
    SCREEN 2: SETUP
    ========================================= */
