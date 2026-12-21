@@ -25,10 +25,10 @@
 ## ✨ Скриншоты
 
 <p align="center">
-  <img src="docs/screenshots/summary.png" alt="Финальная карточка Итоги года чата 2026 (1080×1920)" width="24%" />
-  <img src="docs/screenshots/hours-mobile.png" alt="Полярные часы активности — полуночник и жаворонок" width="24%" />
-  <img src="docs/screenshots/words.png" alt="Фирменные слова участников" width="24%" />
-  <img src="docs/screenshots/duel.png" alt="Кто оживляет чат и кого чаще игнорят" width="24%" />
+  <img src="docs/screenshots/total.png" alt="Масштаб года — всего сообщений и сравнение с книгой (1080×1920)" width="24%" />
+  <img src="docs/screenshots/words.png" alt="Фирменные слова участников (1080×1920)" width="24%" />
+  <img src="docs/screenshots/voice.png" alt="Голосовые и кружки — звуковая волна (1080×1920)" width="24%" />
+  <img src="docs/screenshots/awards.png" alt="Звания участников с тонкими SVG-иконками (1080×1920)" width="24%" />
 </p>
 
 ---
