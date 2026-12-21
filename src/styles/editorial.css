@@ -282,7 +282,7 @@
    ========================================= */
 .ed-words {
   justify-content: flex-start;
-  gap: 3.6cqw;
+  gap: 2.8cqw;
 }
 
 .ed-words-header {
@@ -318,8 +318,8 @@
 .ed-word-row {
   display: flex;
   flex-direction: column;
-  gap: 0.8cqw;
-  padding: 2.1cqw 0;
+  gap: 0.7cqw;
+  padding: 1.65cqw 0;
 }
 
 .ed-word-row.has-divider {
@@ -415,12 +415,12 @@
 .ed-wave-block {
   display: flex;
   flex-direction: column;
-  gap: 3cqw;
+  gap: 2.6cqw;
   margin: auto 0;
 }
 
 .ed-waveform {
-  height: 29cqw;
+  height: 26cqw;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -448,8 +448,9 @@
 .ed-voice-list {
   display: flex;
   flex-direction: column;
-  gap: 3.6cqw;
+  gap: 3.4cqw;
   padding-top: 3.6cqw;
+  margin-bottom: 4.2cqw;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 

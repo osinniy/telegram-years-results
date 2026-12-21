@@ -64,8 +64,8 @@ export const SLIDE_THEMES: Record<SlideId, SlideTheme> = {
     isEditorial: true,
     baseBg: '#06070B',
     lightSpots: [
-      'radial-gradient(ellipse 64% 48% at 92% 40%, rgba(214, 72, 134, 0.40) 0%, rgba(164, 48, 102, 0.20) 28%, rgba(82, 24, 58, 0.07) 50%, transparent 72%)',
-      'radial-gradient(ellipse 60% 42% at 88% 66%, rgba(214, 138, 52, 0.30) 0%, rgba(146, 86, 30, 0.14) 28%, rgba(64, 36, 14, 0.05) 50%, transparent 70%)',
+      'radial-gradient(ellipse 68% 50% at 94% 40%, rgba(224, 78, 142, 0.50) 0%, rgba(176, 52, 108, 0.25) 28%, rgba(86, 26, 62, 0.08) 52%, transparent 74%)',
+      'radial-gradient(ellipse 62% 44% at 90% 66%, rgba(224, 146, 54, 0.38) 0%, rgba(154, 90, 32, 0.17) 28%, rgba(68, 38, 14, 0.06) 52%, transparent 72%)',
     ],
   },
   media: {
