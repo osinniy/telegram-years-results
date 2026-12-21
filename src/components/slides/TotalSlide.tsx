@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { BookOpen } from 'lucide-react';
 import type { WrappedStats } from '../../types/stats';
 import { formatInt, pluralizeRu } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
@@ -26,7 +27,14 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
 
   return (
     <div className="ed-slide ed-total">
-      {/* Clean inline masthead — zero pill badges */}
+      {/* Subtle orbital arcs from reference */}
+      <svg className="ed-total-orbit" viewBox="0 0 400 710" aria-hidden="true">
+        <circle cx="320" cy="180" r="155" fill="none" stroke="rgba(52,211,153,0.09)" strokeWidth="1" />
+        <circle cx="320" cy="180" r="220" fill="none" stroke="rgba(56,189,248,0.07)" strokeWidth="1" strokeDasharray="5 9" />
+        <circle cx="80" cy="520" r="150" fill="none" stroke="rgba(52,211,153,0.07)" strokeWidth="1" />
+      </svg>
+
+      {/* Clean header without pill badge */}
       <motion.header className="ed-total-header" {...anim(0.02)}>
         <span className="ed-total-year">{year}</span>
         <span className="ed-total-chat">
@@ -34,7 +42,6 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
         </span>
       </motion.header>
 
-      {/* Pure white dense monumental hero */}
       <div className="ed-total-hero">
         <motion.p className="ed-eyebrow" {...anim(0.08)}>
           За этот год вы написали
@@ -47,7 +54,6 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
         </motion.div>
       </div>
 
-      {/* Bottom ledger separated purely by ultra-thin hairline */}
       <div className="ed-total-footer">
         <motion.div className="ed-metrics-row" {...anim(0.3)}>
           <div className="ed-metric">
@@ -56,6 +62,7 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
             </span>
             <span className="ed-metric-lbl">{wordLabel}</span>
           </div>
+          <div className="ed-metric-vdiv" aria-hidden="true" />
           <div className="ed-metric">
             <span className="ed-metric-val">
               <AnimatedNumber value={totals.activeDays} staticMode={staticMode} duration={0.85} />
@@ -63,6 +70,7 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
             </span>
             <span className="ed-metric-lbl">дней в эфире</span>
           </div>
+          <div className="ed-metric-vdiv" aria-hidden="true" />
           <div className="ed-metric">
             <span className="ed-metric-val">
               <AnimatedNumber
@@ -72,25 +80,28 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
                 duration={0.85}
               />
             </span>
-            <span className="ed-metric-lbl">в день</span>
+            <span className="ed-metric-lbl">в среднем/день</span>
           </div>
         </motion.div>
 
-        <motion.div className="ed-comparison" {...anim(0.4)}>
-          <div className="ed-comparison-lead">
-            {totals.comparison.unit === 'times' ? (
-              <>
-                Это как {totals.comparison.count.toLocaleString('ru-RU')}× {totals.comparison.label}
-              </>
-            ) : (
-              <>
-                Примерно {formatInt(totals.comparison.count)} {totals.comparison.label}
-              </>
-            )}
-          </div>
-          <div className="ed-comparison-sub">
-            {totals.comparison.author} · ~{formatInt(totals.pagesEquivalent)}{' '}
-            {pluralizeRu(totals.pagesEquivalent, 'страница', 'страницы', 'страниц')}
+        <motion.div className="ed-comparison-inline" {...anim(0.4)}>
+          <BookOpen className="ed-comparison-book" strokeWidth={1.9} />
+          <div className="ed-comparison">
+            <div className="ed-comparison-lead">
+              {totals.comparison.unit === 'times' ? (
+                <>
+                  Это как {totals.comparison.count.toLocaleString('ru-RU')}× {totals.comparison.label}
+                </>
+              ) : (
+                <>
+                  Примерно {formatInt(totals.comparison.count)} {totals.comparison.label}
+                </>
+              )}
+            </div>
+            <div className="ed-comparison-sub">
+              {totals.comparison.author} · ~{formatInt(totals.pagesEquivalent)}{' '}
+              {pluralizeRu(totals.pagesEquivalent, 'страница', 'страницы', 'страниц')}
+            </div>
           </div>
         </motion.div>
 

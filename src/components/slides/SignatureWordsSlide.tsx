@@ -3,16 +3,6 @@ import { formatInt } from '../../utils/format';
 import { SafeName } from '../SafeName';
 import type { SlideProps } from './TotalSlide';
 
-// Vivid editorial accent sequence matching the mockup harmony
-const WORD_ACCENTS = [
-  '#F5B942', // warm amber
-  '#38D996', // emerald mint
-  '#FB6E88', // coral rose
-  '#38BDF8', // sky cyan
-  '#A78BFA', // soft violet
-  '#FB923C', // tangerine
-];
-
 export function SignatureWordsSlide({ stats, blurNames, staticMode }: SlideProps) {
   const groups = stats.signatureWords.slice(0, 6);
   if (groups.length === 0) return null;
@@ -21,65 +11,70 @@ export function SignatureWordsSlide({ stats, blurNames, staticMode }: SlideProps
     staticMode
       ? {}
       : {
-          initial: { opacity: 0, y: 14 },
+          initial: { opacity: 0, y: 12 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] as const },
+          transition: { duration: 0.48, delay, ease: [0.16, 1, 0.3, 1] as const },
         };
 
   return (
-    <div className="ed-slide ed-words">
-      <motion.header className="ed-words-header" {...anim(0.02)}>
-        <h2 className="ed-words-title">Фирменные слова</h2>
-        <p className="ed-words-subtitle">Словарь, который вас выдаёт</p>
+    <div className="ed-slide ed-words-alt">
+      {/* Header WITHOUT "СЛОВАРЬ" badge */}
+      <motion.header className="ed-words-alt-header" {...anim(0.02)}>
+        <h2 className="ed-words-alt-title">
+          Фирменные
+          <br />
+          слова года
+        </h2>
+        <p className="ed-words-alt-sub">Только свои словечки</p>
       </motion.header>
 
-      <div className="ed-words-list">
+      <div className="ed-words-alt-list">
         {groups.map((person, idx) => {
-          const accent = WORD_ACCENTS[idx % WORD_ACCENTS.length];
+          const isLeft = idx % 2 === 0;
           const primary = person.words[0];
           const secondary = person.words.slice(1, 3);
-          const isLongPrimary = (primary?.word.length ?? 0) >= 12;
+          const isLong = (primary?.word.length ?? 0) >= 12;
 
           return (
             <motion.div
-              className={`ed-word-row ${idx < groups.length - 1 ? 'has-divider' : ''}`}
               key={person.id}
+              className={`ed-words-alt-band ${isLeft ? 'align-left' : 'align-right'}`}
               {...anim(0.1 + idx * 0.06)}
             >
-              <div className="ed-word-author">
+              <div className="ed-words-alt-name" style={{ color: person.color }}>
                 <SafeName name={person.name} blur={blurNames} />
               </div>
 
-              {primary && (
-                <div className="ed-word-primary-line">
+              <div className="ed-words-alt-line">
+                {primary && (
                   <span
-                    className={`ed-word-primary ${isLongPrimary ? 'is-long' : ''}`}
-                    style={{ color: accent }}
+                    className={`ed-word-pill-hero ${isLong ? 'is-long' : ''}`}
+                    style={{ background: person.color, color: '#07070d' }}
                   >
-                    {primary.word}
+                    <span className="ed-word-pill-text">{primary.word}</span>
+                    <em className="ed-word-pill-count">{formatInt(primary.count)}</em>
                   </span>
-                  <span className="ed-word-primary-count">{formatInt(primary.count)}</span>
-                </div>
-              )}
+                )}
 
-              {secondary.length > 0 && (
-                <div className="ed-word-secondary">
-                  {secondary.map((w, wi) => (
-                    <span key={w.word} className="ed-word-sec-item">
-                      {wi > 0 && <span className="ed-word-dot"> · </span>}
-                      <span className="ed-word-sec-text">{w.word}</span>{' '}
-                      <span className="ed-word-sec-count">{formatInt(w.count)}</span>
-                    </span>
-                  ))}
-                </div>
-              )}
+                {secondary.length > 0 && (
+                  <span className="ed-words-alt-rest">
+                    {secondary.map((w, wi) => (
+                      <span key={w.word} className="ed-words-alt-plain">
+                        {wi > 0 && <span className="ed-words-alt-dot"> · </span>}
+                        <span className="ed-words-alt-plain-word">{w.word}</span>{' '}
+                        <span className="ed-words-alt-plain-num">{formatInt(w.count)}</span>
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </div>
             </motion.div>
           );
         })}
       </div>
 
       <motion.div className="ed-footnote" {...anim(0.5)}>
-        Без пересланных · слова, которые участник пишет заметно чаще остальных
+        Слова, которые участник пишет заметно чаще остальных · без пересланных
       </motion.div>
     </div>
   );
