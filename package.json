@@ -1,5 +1,21 @@
 {
-  "name": "chat-wrapped-2026",
+  "name": "telegram-years-results",
+  "description": "Итоги года чата Telegram (Telegram Wrapped 2026): локальный разбор result.json в Web Worker, 11 анимированных слайдов и экспорт в PNG 1080×1920.",
+  "homepage": "https://protoleksi.github.io/telegram-years-results/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/protoleksi/telegram-years-results.git"
+  },
+  "keywords": [
+    "telegram",
+    "telegram-wrapped",
+    "wrapped",
+    "spotify-wrapped",
+    "telegram-export",
+    "итоги-года",
+    "телеграм"
+  ],
+  "license": "MIT",
   "private": true,
   "version": "1.0.0",
   "type": "module",
