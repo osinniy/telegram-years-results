@@ -1,3 +1,4 @@
+import { SlideBackdrop } from './SlideBackdrop';
 import { SLIDE_COMPONENTS } from './slides';
 import { SLIDE_THEMES } from './slides/theme';
 import type { SlideId, WrappedStats } from '../types/stats';
@@ -21,10 +22,10 @@ export function ExportStage({ stats, slideId, blurNames, stageRef }: ExportStage
     <div className="export-stage-host" aria-hidden="true">
       <div
         ref={stageRef}
-        className="export-stage-canvas"
-        style={{ background: theme.gradient }}
+        className={`export-stage-canvas ${theme.isEditorial ? 'is-editorial' : ''}`}
+        style={{ background: theme.isEditorial ? theme.baseBg : theme.gradient }}
       >
-        <div className="slide-noise" />
+        <SlideBackdrop theme={theme} staticMode={true} />
         <SlideComponent stats={stats} blurNames={blurNames} staticMode={true} />
       </div>
     </div>

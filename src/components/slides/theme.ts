@@ -7,17 +7,25 @@ export interface SlideTheme {
   ambientGlow: string;
   accent: string;
   accentSoft: string;
+  isEditorial?: boolean;
+  baseBg?: string;
+  lightSpots?: string[];
 }
 
 export const SLIDE_THEMES: Record<SlideId, SlideTheme> = {
   total: {
     id: 'total',
     label: 'Масштаб',
-    gradient:
-      'radial-gradient(110% 80% at 15% 5%, rgba(0, 229, 163, 0.55) 0%, rgba(16, 185, 129, 0.12) 45%, transparent 72%), radial-gradient(95% 75% at 88% 92%, rgba(56, 189, 248, 0.45) 0%, transparent 65%), linear-gradient(160deg, #071915 0%, #070b10 55%, #06131c 100%)',
-    ambientGlow: 'rgba(0, 229, 163, 0.28)',
-    accent: '#00E5A3',
-    accentSoft: 'rgba(0, 229, 163, 0.16)',
+    gradient: '#06070B',
+    ambientGlow: 'rgba(16, 185, 129, 0.14)',
+    accent: '#2DD4A0',
+    accentSoft: 'rgba(45, 212, 160, 0.12)',
+    isEditorial: true,
+    baseBg: '#06070B',
+    lightSpots: [
+      'radial-gradient(ellipse 68% 46% at 16% 12%, rgba(16, 185, 129, 0.34) 0%, rgba(12, 134, 98, 0.18) 26%, rgba(8, 72, 58, 0.07) 48%, transparent 70%)',
+      'radial-gradient(ellipse 66% 42% at 88% 92%, rgba(16, 136, 160, 0.30) 0%, rgba(12, 92, 112, 0.15) 26%, rgba(7, 46, 58, 0.06) 48%, transparent 70%)',
+    ],
   },
   top: {
     id: 'top',
@@ -49,11 +57,16 @@ export const SLIDE_THEMES: Record<SlideId, SlideTheme> = {
   words: {
     id: 'words',
     label: 'Слова',
-    gradient:
-      'radial-gradient(95% 70% at 12% 16%, rgba(0, 187, 249, 0.52) 0%, rgba(14, 165, 233, 0.12) 48%, transparent 74%), radial-gradient(90% 70% at 90% 80%, rgba(192, 132, 252, 0.38) 0%, transparent 68%), linear-gradient(155deg, #041524 0%, #060912 56%, #130820 100%)',
-    ambientGlow: 'rgba(0, 187, 249, 0.28)',
-    accent: '#00BBF9',
-    accentSoft: 'rgba(0, 187, 249, 0.18)',
+    gradient: '#06070B',
+    ambientGlow: 'rgba(218, 74, 134, 0.15)',
+    accent: '#E05297',
+    accentSoft: 'rgba(224, 82, 151, 0.12)',
+    isEditorial: true,
+    baseBg: '#06070B',
+    lightSpots: [
+      'radial-gradient(ellipse 64% 48% at 92% 40%, rgba(214, 72, 134, 0.40) 0%, rgba(164, 48, 102, 0.20) 28%, rgba(82, 24, 58, 0.07) 50%, transparent 72%)',
+      'radial-gradient(ellipse 60% 42% at 88% 66%, rgba(214, 138, 52, 0.30) 0%, rgba(146, 86, 30, 0.14) 28%, rgba(64, 36, 14, 0.05) 50%, transparent 70%)',
+    ],
   },
   media: {
     id: 'media',
@@ -67,11 +80,16 @@ export const SLIDE_THEMES: Record<SlideId, SlideTheme> = {
   voice: {
     id: 'voice',
     label: 'Голос',
-    gradient:
-      'radial-gradient(100% 72% at 50% 8%, rgba(20, 184, 166, 0.56) 0%, rgba(13, 148, 136, 0.14) 48%, transparent 76%), radial-gradient(95% 65% at 20% 92%, rgba(0, 229, 163, 0.35) 0%, transparent 66%), linear-gradient(168deg, #041b1a 0%, #060b0b 58%, #041a13 100%)',
-    ambientGlow: 'rgba(20, 184, 166, 0.28)',
-    accent: '#2DD4BF',
-    accentSoft: 'rgba(45, 212, 191, 0.18)',
+    gradient: '#06070B',
+    ambientGlow: 'rgba(99, 102, 241, 0.12)',
+    accent: '#38BDF8',
+    accentSoft: 'rgba(56, 189, 248, 0.12)',
+    isEditorial: true,
+    baseBg: '#06070B',
+    lightSpots: [
+      'radial-gradient(ellipse 72% 30% at 50% 48%, rgba(56, 189, 248, 0.14) 0%, rgba(124, 58, 237, 0.10) 32%, rgba(30, 27, 75, 0.04) 55%, transparent 72%)',
+      'radial-gradient(ellipse 52% 32% at 18% 8%, rgba(79, 70, 229, 0.14) 0%, rgba(30, 27, 75, 0.05) 38%, transparent 68%)',
+    ],
   },
   replies: {
     id: 'replies',

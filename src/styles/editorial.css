@@ -1,0 +1,498 @@
+/* =========================================
+   DARK EDITORIAL REDESIGN (Total, SignatureWords, Voice)
+   - 60–70% deep obsidian (#06070B)
+   - 1–2 local drifting soft radial-gradient light spots (zero giant filter: blur)
+   - Subtle inline SVG film grain (opacity ~0.04)
+   - Pure typography, hairlines rgba(255,255,255,0.08), zero glass cards / pills / boxes
+   - Pure white #FFFFFF hero numbers & titles (zero gradient text / neon shadow)
+   ========================================= */
+
+@keyframes ed-drift-a {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2.5%, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-1%, 3.5%, 0) scale(0.98);
+  }
+}
+
+@keyframes ed-drift-b {
+  0% {
+    transform: translate3d(2%, 1%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3%, -2%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(1.5%, -3%, 0) scale(0.97);
+  }
+}
+
+.ed-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ed-light-spot {
+  position: absolute;
+  inset: -16%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ed-drift-0 {
+  animation: ed-drift-a 16s ease-in-out infinite alternate;
+}
+
+.ed-drift-1 {
+  animation: ed-drift-b 19s ease-in-out infinite alternate;
+}
+
+.ed-backdrop.is-static .ed-light-spot {
+  animation: none;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.ed-film-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Editorial story frame chrome (minimal, borderless, crisp) */
+.story-frame.is-editorial {
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.78),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 600px) {
+  .story-frame.is-editorial {
+    box-shadow: none;
+  }
+}
+
+.story-frame.is-editorial .progress-seg-fill {
+  height: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.story-frame.is-editorial .progress-seg.done .progress-seg-fill,
+.story-frame.is-editorial .progress-seg.active .progress-seg-fill {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+.story-frame.is-editorial .story-counter {
+  font-size: 2.35cqw;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.48);
+  text-shadow: none;
+}
+
+.story-frame.is-editorial .story-tool-btn {
+  width: 7.4cqw;
+  height: 7.4cqw;
+  min-width: 30px;
+  min-height: 30px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: none;
+  color: rgba(255, 255, 255, 0.78);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.story-frame.is-editorial .story-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.story-frame.is-editorial .story-tool-btn.primary {
+  background: rgba(255, 255, 255, 0.92);
+  color: #06070b;
+  border-color: transparent;
+}
+
+.story-frame.is-editorial .story-tool-btn.active {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Shared editorial slide container (identical proportions at 390px and 1080×1920) */
+.ed-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 20.5cqw 7cqw 6.8cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 2;
+  overflow: hidden;
+  color: #f8fafc;
+}
+
+.export-stage-canvas .ed-slide {
+  padding: 10.5cqw 7.4cqw 8.2cqw;
+}
+
+.ed-eyebrow {
+  margin: 0;
+  font-size: 3.7cqw;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.6);
+  letter-spacing: -0.005em;
+}
+
+.ed-footnote {
+  font-size: 2.55cqw;
+  font-weight: 500;
+  line-height: 1.38;
+  color: rgba(248, 250, 252, 0.44);
+}
+
+.ed-word-dot {
+  color: rgba(248, 250, 252, 0.3);
+}
+
+/* =========================================
+   SLIDE 1: TOTAL (PURE WHITE MONUMENTAL)
+   ========================================= */
+.ed-total-header {
+  display: flex;
+  align-items: baseline;
+  gap: 2.4cqw;
+  min-width: 0;
+}
+
+.ed-total-year {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 3.2cqw;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #2dd4a0;
+}
+
+.ed-total-chat {
+  font-size: 3.3cqw;
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-total-hero {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+
+.ed-total-num {
+  font-family: var(--font-display);
+  font-size: 17.5cqw;
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+
+.ed-total-unit {
+  font-family: var(--font-display);
+  font-size: 8.1cqw;
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.ed-total-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4.8cqw;
+  padding-top: 5cqw;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ed-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.6cqw;
+}
+
+.ed-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
+}
+
+.ed-metric-val {
+  font-family: var(--font-mono);
+  font-size: 4.55cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.ed-metric-sub {
+  font-size: 2.85cqw;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.44);
+}
+
+.ed-metric-lbl {
+  font-size: 2.6cqw;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.54);
+}
+
+.ed-comparison {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+}
+
+.ed-comparison-lead {
+  font-size: 3.7cqw;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.ed-comparison-sub {
+  font-size: 2.8cqw;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.52);
+}
+
+/* =========================================
+   SLIDE 5: SIGNATURE WORDS (CLEAN LIST, NO PILLS)
+   ========================================= */
+.ed-words {
+  justify-content: flex-start;
+  gap: 3.6cqw;
+}
+
+.ed-words-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2cqw;
+}
+
+.ed-words-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 7.4cqw;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.ed-words-subtitle {
+  margin: 0;
+  font-size: 3.3cqw;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.56);
+}
+
+.ed-words-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-evenly;
+}
+
+.ed-word-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8cqw;
+  padding: 2.1cqw 0;
+}
+
+.ed-word-row.has-divider {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ed-word-author {
+  font-size: 2.9cqw;
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.56);
+}
+
+.ed-word-primary-line {
+  display: flex;
+  align-items: baseline;
+  gap: 2.2cqw;
+  min-width: 0;
+}
+
+.ed-word-primary {
+  font-family: var(--font-display);
+  font-size: 6.1cqw;
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+
+.ed-word-primary.is-long {
+  font-size: 5cqw;
+}
+
+.ed-word-primary-count {
+  font-family: var(--font-mono);
+  font-size: 3.3cqw;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.52);
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-word-secondary {
+  font-size: 3.25cqw;
+  font-weight: 500;
+  line-height: 1.3;
+  color: rgba(248, 250, 252, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-word-sec-count {
+  font-family: var(--font-mono);
+  font-size: 2.85cqw;
+  color: rgba(248, 250, 252, 0.44);
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================
+   SLIDE 7: VOICE (WAVEFORM + SLIM BARS)
+   ========================================= */
+.ed-voice-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+
+.ed-voice-num {
+  font-family: var(--font-display);
+  font-size: 16.5cqw;
+  font-weight: 900;
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: #ffffff;
+}
+
+.ed-voice-unit {
+  font-family: var(--font-display);
+  font-size: 6.2cqw;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.ed-voice-caption {
+  margin: 0.6cqw 0 0;
+  font-size: 3.25cqw;
+  font-weight: 500;
+  line-height: 1.38;
+  color: rgba(248, 250, 252, 0.58);
+}
+
+.ed-wave-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqw;
+  margin: auto 0;
+}
+
+.ed-waveform {
+  height: 29cqw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15cqw;
+}
+
+.ed-wave-bar {
+  flex: 1;
+  border-radius: 999px;
+  min-height: 6%;
+}
+
+.ed-voice-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.8cqw;
+  font-family: var(--font-mono);
+  font-size: 2.45cqw;
+  font-weight: 500;
+  color: rgba(248, 250, 252, 0.5);
+}
+
+.ed-voice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3.6cqw;
+  padding-top: 3.6cqw;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ed-voice-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+
+.ed-voice-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2cqw;
+}
+
+.ed-voice-name {
+  font-size: 3.3cqw;
+  font-weight: 600;
+  color: rgba(248, 250, 252, 0.86);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-voice-dur {
+  font-family: var(--font-mono);
+  font-size: 3.1cqw;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ed-voice-track {
+  width: 100%;
+  height: 1.55cqw;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.ed-voice-fill {
+  height: 100%;
+  border-radius: 999px;
+}

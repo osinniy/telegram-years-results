@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useSlideExport } from '../hooks/useSlideExport';
 import type { WrappedStats } from '../types/stats';
+import { SlideBackdrop } from './SlideBackdrop';
 import { ExportStage } from './ExportStage';
 import { SLIDE_COMPONENTS } from './slides';
 import { SLIDE_THEMES } from './slides/theme';
@@ -123,12 +124,12 @@ export function StoryViewer({
         </button>
 
         <div
-          className="story-frame"
-          style={{ background: theme.gradient }}
+          className={`story-frame ${theme.isEditorial ? 'is-editorial' : ''}`}
+          style={{ background: theme.isEditorial ? theme.baseBg : theme.gradient }}
           onPointerDown={onPointerDown}
           onPointerUp={onPointerUp}
         >
-          <div className="slide-noise" />
+          <SlideBackdrop theme={theme} />
 
           {/* Top progress bar & controls */}
           <div className="story-chrome">
