@@ -124,6 +124,7 @@ export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
                 background: bar.color,
                 height: `${bar.h}%`,
                 transformOrigin: 'center',
+                boxShadow: `0 0 12px ${bar.color}55`,
               }}
               initial={staticMode ? { scaleY: 1, opacity: 1 } : { scaleY: 0.14, opacity: 0.35 }}
               animate={{ scaleY: 1, opacity: 1 }}
@@ -162,6 +163,7 @@ export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
                     className="ed-voice-fill-ref"
                     style={{
                       background: RANK_GRADIENTS[idx % RANK_GRADIENTS.length],
+                      boxShadow: `0 0 10px ${RANK_COLORS[idx % RANK_COLORS.length]}52`,
                     }}
                     initial={staticMode ? { width: `${widthPct}%` } : { width: 0 }}
                     animate={{ width: `${widthPct}%` }}

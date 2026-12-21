@@ -209,12 +209,11 @@
   font-weight: 900;
   line-height: 0.94;
   letter-spacing: -0.045em;
-  background: linear-gradient(108deg, #ffffff 18%, #6ee7b7 92%);
+  background: linear-gradient(108deg, #ffffff 16%, #6ee7b7 90%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  /* Restrained soft glow matching cohesive style */
-  filter: drop-shadow(0 0 18px rgba(52, 211, 153, 0.22));
+  filter: drop-shadow(0 0 26px rgba(52, 211, 153, 0.34));
 }
 
 .ed-total-unit {
@@ -455,7 +454,7 @@
   line-height: 0.94;
   letter-spacing: -0.045em;
   color: #ffffff;
-  text-shadow: 0 0 18px rgba(255, 255, 255, 0.16);
+  text-shadow: 0 0 28px rgba(255, 255, 255, 0.28);
 }
 
 .ed-voice-unit {
@@ -494,7 +493,6 @@
   flex: 1;
   border-radius: 999px;
   min-height: 5%;
-  box-shadow: 0 0 6px rgba(139, 92, 246, 0.14);
 }
 
 .ed-voice-breakdown {
@@ -559,4 +557,96 @@
   min-width: 14cqw;
   text-align: right;
   font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 12px currentColor;
+}
+
+/* =========================================
+   SLIDE 10: AWARDS ("А · Тонкие иконки")
+   Flat thin linear SVG icons, zero card borders, zero square boxes
+   ========================================= */
+.ed-awards {
+  justify-content: flex-start;
+  gap: 5.5cqw;
+}
+
+.ed-awards-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4cqw;
+}
+
+.ed-awards-kicker {
+  font-size: 3.2cqw;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #d4b26a;
+}
+
+.ed-awards-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 7.4cqw;
+  font-weight: 900;
+  line-height: 1.07;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.ed-awards-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.ed-award-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 3.4cqw;
+  padding: 3.1cqw 0;
+}
+
+.ed-award-row.has-divider {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ed-award-icon {
+  flex-shrink: 0;
+  width: 6.2cqw;
+  height: 6.2cqw;
+  fill: none;
+}
+
+.ed-award-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9cqw;
+}
+
+.ed-award-title {
+  font-family: var(--font-display);
+  font-size: 3.45cqw;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ed-award-reason {
+  font-size: 2.55cqw;
+  font-weight: 500;
+  line-height: 1.32;
+  color: rgba(248, 250, 252, 0.56);
+}
+
+.ed-award-winner {
+  flex-shrink: 0;
+  font-size: 3.15cqw;
+  font-weight: 800;
+  white-space: nowrap;
+  text-align: right;
 }
