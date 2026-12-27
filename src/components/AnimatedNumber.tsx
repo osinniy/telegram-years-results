@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
 import { animate } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../i18n/locale';
 import { formatDecimal, formatInt } from '../utils/format';
 
 interface AnimatedNumberProps {
@@ -21,6 +23,8 @@ export function AnimatedNumber({
   staticMode = false,
   className,
 }: AnimatedNumberProps) {
+  const { i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const [display, setDisplay] = useState(staticMode ? value : 0);
 
   useEffect(() => {
@@ -38,7 +42,7 @@ export function AnimatedNumber({
     return () => controls.stop();
   }, [value, duration, staticMode]);
 
-  const formatted = decimals > 0 ? formatDecimal(display, decimals) : formatInt(display);
+  const formatted = decimals > 0 ? formatDecimal(display, decimals, locale) : formatInt(display, locale);
 
   return (
     <span className={className} style={{ fontVariantNumeric: 'tabular-nums' }}>

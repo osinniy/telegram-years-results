@@ -1,5 +1,7 @@
 import { motion } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
 import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
@@ -10,6 +12,8 @@ function padHour(h: number): string {
 }
 
 export function HoursSlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const hours = stats.hours;
   if (!hours) return null;
 
@@ -31,26 +35,26 @@ export function HoursSlide({ stats, blurNames, staticMode }: SlideProps) {
   return (
     <div className="slide slide-hours">
       <motion.div className="slide-kicker" {...anim(0.02)}>
-        <span className="slide-pill accent-violet">24 ЧАСА</span>
-        <span className="slide-kicker-text">Биоритм переписки</span>
+        <span className="slide-pill accent-violet">{t('slides.hours.pill')}</span>
+        <span className="slide-kicker-text">{t('slides.hours.kicker')}</span>
       </motion.div>
 
       <motion.div className="hours-headline-row" {...anim(0.08)}>
         <div>
-          <p className="slide-eyebrow">Самый громкий час</p>
+          <p className="slide-eyebrow">{t('slides.hours.peakHourLabel')}</p>
           <div className="hours-peak-time">
             {padHour(hours.peakHour)}
           </div>
         </div>
         <div className="hours-peak-count">
           <AnimatedNumber value={hours.countsByHour[hours.peakHour]} staticMode={staticMode} />
-          <span>сообщ. в этом часу</span>
+          <span>{t('slides.hours.peakCountAbbr')}</span>
         </div>
       </motion.div>
 
       {/* 24-hour Polar Radial Clock */}
       <motion.div className="hours-clock-wrap" {...anim(0.16)}>
-        <svg viewBox="0 0 320 320" className="hours-clock-svg" role="img" aria-label="Часы активности">
+        <svg viewBox="0 0 320 320" className="hours-clock-svg" role="img" aria-label={t('slides.hours.clockAria')}>
           {/* Concentric rings */}
           <circle cx={cx} cy={cy} r={innerR} fill="rgba(167,139,250,0.08)" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
           <circle cx={cx} cy={cy} r={innerR + maxBar * 0.5} fill="none" stroke="rgba(255,255,255,0.06)" strokeWidth="1" strokeDasharray="3 5" />
@@ -132,7 +136,7 @@ export function HoursSlide({ stats, blurNames, staticMode }: SlideProps) {
             fontFamily="Manrope, sans-serif"
             fontWeight="600"
           >
-            после 18:00
+            {t('slides.hours.after18')}
           </text>
         </svg>
       </motion.div>
@@ -144,13 +148,12 @@ export function HoursSlide({ stats, blurNames, staticMode }: SlideProps) {
               <Moon />
             </div>
             <div className="chrono-body">
-              <div className="chrono-tag">Полуночник</div>
+              <div className="chrono-tag">{t('slides.hours.nightOwlTag')}</div>
               <div className="chrono-name">
                 <SafeName name={hours.nightOwl.name} blur={blurNames} />
               </div>
               <div className="chrono-stat">
-                {formatInt(hours.nightOwl.nightCount)} ночью ·{' '}
-                {Math.round(hours.nightOwl.nightShare * 100)}%
+                {t('slides.hours.nightOwlStat', { formattedCount: formatInt(hours.nightOwl.nightCount, locale), pct: Math.round(hours.nightOwl.nightShare * 100) })}
               </div>
             </div>
           </div>
@@ -161,13 +164,12 @@ export function HoursSlide({ stats, blurNames, staticMode }: SlideProps) {
               <Sun />
             </div>
             <div className="chrono-body">
-              <div className="chrono-tag">Жаворонок</div>
+              <div className="chrono-tag">{t('slides.hours.earlyBirdTag')}</div>
               <div className="chrono-name">
                 <SafeName name={hours.earlyBird.name} blur={blurNames} />
               </div>
               <div className="chrono-stat">
-                {formatInt(hours.earlyBird.morningCount)} утром ·{' '}
-                {Math.round(hours.earlyBird.morningShare * 100)}%
+                {t('slides.hours.earlyBirdStat', { formattedCount: formatInt(hours.earlyBird.morningCount, locale), pct: Math.round(hours.earlyBird.morningShare * 100) })}
               </div>
             </div>
           </div>

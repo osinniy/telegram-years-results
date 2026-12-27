@@ -3,7 +3,7 @@ import { BookOpen } from 'lucide-react';
 import type { WrappedStats } from '../../types/stats';
 import { useTranslation } from 'react-i18next';
 import type { SupportedLocale } from '../../i18n/locale';
-import { formatInt, pluralizeRu } from '../../utils/format';
+import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
 
@@ -20,8 +20,6 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
   const book = totals.comparison.bookId;
   const bookLabel = t(`books.${book}.label`);
   const bookAuthor = t(`books.${book}.author`);
-  const wordLabel = pluralizeRu(totals.totalWords, 'слово', 'слова', 'слов');
-  const msgLabel = pluralizeRu(totals.totalMessages, 'сообщение', 'сообщения', 'сообщений');
 
   const anim = (delay: number) =>
     staticMode
@@ -45,19 +43,19 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
       <motion.header className="ed-total-header" {...anim(0.02)}>
         <span className="ed-total-year">{year}</span>
         <span className="ed-total-chat">
-          <SafeName name={chatName} blur={blurNames} />
+          <SafeName name={chatName || t('common.telegramChat')} blur={blurNames} />
         </span>
       </motion.header>
 
       <div className="ed-total-hero">
         <motion.p className="ed-eyebrow" {...anim(0.08)}>
-          За этот год вы написали
+          {t('slides.total.eyebrow')}
         </motion.p>
         <motion.div className="ed-total-num" {...anim(0.14)}>
           <AnimatedNumber value={totals.totalMessages} staticMode={staticMode} duration={1.1} />
         </motion.div>
         <motion.div className="ed-total-unit" {...anim(0.2)}>
-          {msgLabel}
+          {t('units.messages', { count: totals.totalMessages })}
         </motion.div>
       </div>
 
@@ -67,7 +65,7 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
             <span className="ed-metric-val">
               <AnimatedNumber value={totals.totalWords} staticMode={staticMode} duration={0.95} />
             </span>
-            <span className="ed-metric-lbl">{wordLabel}</span>
+            <span className="ed-metric-lbl">{t('units.words', { count: totals.totalWords })}</span>
           </div>
           <div className="ed-metric-vdiv" aria-hidden="true" />
           <div className="ed-metric">
@@ -75,7 +73,7 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
               <AnimatedNumber value={totals.activeDays} staticMode={staticMode} duration={0.85} />
               <span className="ed-metric-sub">/{totals.totalDaysInYear}</span>
             </span>
-            <span className="ed-metric-lbl">дней в эфире</span>
+            <span className="ed-metric-lbl">{t('slides.total.daysOnAir')}</span>
           </div>
           <div className="ed-metric-vdiv" aria-hidden="true" />
           <div className="ed-metric">
@@ -87,7 +85,7 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
                 duration={0.85}
               />
             </span>
-            <span className="ed-metric-lbl">в среднем/день</span>
+            <span className="ed-metric-lbl">{t('slides.total.avgPerDay')}</span>
           </div>
         </motion.div>
 
@@ -109,9 +107,7 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
 
         {totals.forwardedMessages > 0 && (
           <motion.div className="ed-footnote" {...anim(0.48)}>
-            {formatInt(totals.forwardedMessages)}{' '}
-            {pluralizeRu(totals.forwardedMessages, 'пересланное', 'пересланных', 'пересланных')}{' '}
-            не учтено в статистике слов
+            {t('slides.total.forwardedFootnote', { count: totals.forwardedMessages, formattedCount: formatInt(totals.forwardedMessages, locale) })}
           </motion.div>
         )}
       </div>
