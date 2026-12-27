@@ -1,11 +1,15 @@
 import { motion } from 'framer-motion';
 import { Ghost, Zap } from 'lucide-react';
-import { formatInt, pluralizeRu } from '../../utils/format';
+import { Trans, useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
+import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
 import type { SlideProps } from './TotalSlide';
 
 export function ReviverIgnoredSlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const data = stats.reviverIgnored;
   if (!data) return null;
 
@@ -24,15 +28,15 @@ export function ReviverIgnoredSlide({ stats, blurNames, staticMode }: SlideProps
   return (
     <div className="slide slide-reviver">
       <motion.div className="slide-kicker" {...anim(0.02)}>
-        <span className="slide-pill accent-lime">ТИШИНА</span>
-        <span className="slide-kicker-text">Паузы от {data.silenceThresholdHours} часов</span>
+        <span className="slide-pill accent-lime">{t('slides.reviver.pill')}</span>
+        <span className="slide-kicker-text">{t('slides.reviver.kicker', { hours: data.silenceThresholdHours })}</span>
       </motion.div>
 
       <div className="duel-stack">
         {topReviver && (
           <motion.div className="duel-panel revive" {...anim(0.1)}>
             <div className="duel-tag">
-              <Zap /> Оживляет чат
+              <Zap /> {t('slides.reviver.reviverTag')}
             </div>
             <div className="duel-name">
               <SafeName name={topReviver.name} blur={blurNames} />
@@ -40,16 +44,11 @@ export function ReviverIgnoredSlide({ stats, blurNames, staticMode }: SlideProps
             <div className="duel-number">
               <AnimatedNumber value={topReviver.revivals} staticMode={staticMode} duration={1.0} />
               <span>
-                {pluralizeRu(
-                  topReviver.revivals,
-                  'выход из тишины',
-                  'выхода из тишины',
-                  'выходов из тишины'
-                )}
+                {t('slides.reviver.revivalsUnit', { count: topReviver.revivals })}
               </span>
             </div>
             <div className="duel-sub">
-              Рекорд паузы: <strong>{formatInt(topReviver.longestGapHours)} ч</strong> молчания
+              <Trans i18nKey="slides.reviver.gapRecord" parent={null} components={{ strong: <strong /> }} values={{ formattedHours: formatInt(topReviver.longestGapHours, locale) }} />
             </div>
             {data.revivers.length > 1 && (
               <div className="duel-runners">
@@ -70,7 +69,7 @@ export function ReviverIgnoredSlide({ stats, blurNames, staticMode }: SlideProps
         {topIgnored && (
           <motion.div className="duel-panel ignore" {...anim(0.28)}>
             <div className="duel-tag">
-              <Ghost /> Чаще всех игнорят
+              <Ghost /> {t('slides.reviver.ignoredTag')}
             </div>
             <div className="duel-name">
               <SafeName name={topIgnored.name} blur={blurNames} />
@@ -83,8 +82,7 @@ export function ReviverIgnoredSlide({ stats, blurNames, staticMode }: SlideProps
                 duration={1.0}
               />
               <span>
-                сообщений остались в тишине ({formatInt(topIgnored.ignoredCount)} из{' '}
-                {formatInt(topIgnored.eligibleCount)})
+                {t('slides.reviver.ignoredStat', { formattedIgnored: formatInt(topIgnored.ignoredCount, locale), formattedEligible: formatInt(topIgnored.eligibleCount, locale) })}
               </span>
             </div>
             {data.ignored.length > 1 && (
@@ -101,7 +99,7 @@ export function ReviverIgnoredSlide({ stats, blurNames, staticMode }: SlideProps
       </div>
 
       <motion.div className="slide-footnote" {...anim(0.46)}>
-        Всего {formatInt(data.totalSilences)} длинных пауз ({data.silenceThresholdHours}+ ч без сообщений)
+        {t('slides.reviver.footnote', { formattedTotal: formatInt(data.totalSilences, locale), threshold: data.silenceThresholdHours })}
       </motion.div>
     </div>
   );

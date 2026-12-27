@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import type { SupportedLocale } from '../../i18n/locale';
-import { formatDateRu, formatInt, formatMinutesCompact, MONTHS_SHORT, pluralizeRu } from '../../utils/format';
+import { formatDate, formatInt, formatMinutesCompact, formatMonthShort } from '../../utils/format';
 import { SafeName } from '../SafeName';
 import type { SlideProps } from './TotalSlide';
 
@@ -23,25 +23,25 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
   const highlights: Array<{ label: string; value: string; blur?: boolean }> = [];
   if (calendar) {
     highlights.push({
-      label: 'Безумный день',
-      value: `${formatDateRu(calendar.craziestDay.dateKey)} · ${formatInt(calendar.craziestDay.count)}`,
+      label: t('slides.summary.highlightCrazyDay'),
+      value: `${formatDate(calendar.craziestDay.dateKey, locale)} · ${formatInt(calendar.craziestDay.count, locale)}`,
     });
   }
   if (voice) {
     highlights.push({
-      label: 'Голосом и кружками',
-      value: formatMinutesCompact(voice.totalSeconds),
+      label: t('slides.summary.highlightVoice'),
+      value: formatMinutesCompact(voice.totalSeconds, locale),
     });
   }
   if (media && media.topReactions.length > 0) {
     highlights.push({
-      label: 'Главная реакция',
-      value: `${media.topReactions[0].emoji} ${formatInt(media.topReactions[0].count)}`,
+      label: t('slides.summary.highlightTopReaction'),
+      value: `${media.topReactions[0].emoji} ${formatInt(media.topReactions[0].count, locale)}`,
     });
   }
   if (hours?.nightOwl) {
     highlights.push({
-      label: 'Полуночник',
+      label: t('slides.summary.highlightNightOwl'),
       value: hours.nightOwl.name,
       blur: blurNames,
     });
@@ -59,20 +59,22 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
   return (
     <div className="slide slide-summary">
       <motion.div className="summary-top-bar" {...anim(0.02)}>
-        <span className="summary-year-stamp">WRAPPED {year}</span>
-        <span className="summary-local-badge">100% ЛОКАЛЬНО</span>
+        <span className="summary-year-stamp">{t('common.wrappedYear', { year })}</span>
+        <span className="summary-local-badge">{t('slides.summary.localBadge')}</span>
       </motion.div>
 
       <motion.h2 className="summary-chat-title" {...anim(0.08)}>
-        <SafeName name={chatName} blur={blurNames} />
+        <SafeName name={chatName || t('common.telegramChat')} blur={blurNames} />
       </motion.h2>
 
       <motion.div className="summary-hero-card" {...anim(0.14)}>
-        <div className="summary-hero-num">{formatInt(totals.totalMessages)}</div>
+        <div className="summary-hero-num">{formatInt(totals.totalMessages, locale)}</div>
         <div className="summary-hero-caption">
-          {pluralizeRu(totals.totalMessages, 'сообщение', 'сообщения', 'сообщений')} ·{' '}
-          {formatInt(totals.totalWords)} {pluralizeRu(totals.totalWords, 'слово', 'слова', 'слов')} ·{' '}
-          {formatInt(totals.activeDays)} дн.
+          {formatInt(totals.totalMessages, locale)} {t('units.messages', { count: totals.totalMessages })}
+          {' · '}
+          {formatInt(totals.totalWords, locale)} {t('units.words', { count: totals.totalWords })}
+          {' · '}
+          {t('slides.summary.daysAbbr', { formattedCount: formatInt(totals.activeDays, locale) })}
         </div>
 
         {calendar && (
@@ -85,7 +87,7 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
                     style={{ height: `${Math.max(8, (val / maxMonth) * 100)}%` }}
                   />
                 </div>
-                <span className="spark-label">{MONTHS_SHORT[i][0].toUpperCase()}</span>
+                <span className="spark-label">{formatMonthShort(i, locale)[0].toUpperCase()}</span>
               </div>
             ))}
           </div>
@@ -94,7 +96,7 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
 
       {top3.length > 0 && (
         <motion.div className="summary-top3" {...anim(0.24)}>
-          <div className="summary-section-label">ТОП УЧАСТНИКОВ</div>
+          <div className="summary-section-label">{t('slides.summary.topParticipants')}</div>
           <div className="summary-podium-list">
             {top3.map((p, idx) => (
               <div className="summary-podium-row" key={p.id}>
@@ -104,7 +106,7 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
                 <span className="summary-name">
                   <SafeName name={p.displayName} blur={blurNames} />
                 </span>
-                <span className="summary-count">{formatInt(p.messageCount)}</span>
+                <span className="summary-count">{formatInt(p.messageCount, locale)}</span>
               </div>
             ))}
           </div>
@@ -125,7 +127,7 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
       )}
 
       <motion.div className="summary-footer" {...anim(0.4)}>
-        <span>Итоги года чата · {year}</span>
+        <span>{t('slides.summary.footerLeft', { year })}</span>
         <span>
           {totals.comparison.unit === 'times'
             ? t('slides.summary.footerComparisonTimes', { formattedRatio: totals.comparison.count.toLocaleString(locale), book: bookLabel })
