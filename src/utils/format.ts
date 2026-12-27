@@ -20,61 +20,94 @@ export function pluralizeRu(n: number, one: string, few: string, many: string): 
   return many;
 }
 
-export function formatInt(n: number): string {
-  return Math.round(n).toLocaleString('ru-RU');
+export function formatInt(n: number, locale = 'ru'): string {
+  return Math.round(n).toLocaleString(locale);
 }
 
-export function formatDecimal(n: number, digits = 1): string {
-  return n.toLocaleString('ru-RU', {
+export function formatDecimal(n: number, digits = 1, locale = 'ru'): string {
+  return n.toLocaleString(locale, {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });
 }
 
-export function formatDurationRu(totalSeconds: number): string {
+function formatUnit(value: number, locale: string, unit: 'hour' | 'minute' | 'second'): string {
+  return new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'short' }).format(value);
+}
+
+export function formatDuration(totalSeconds: number, locale = 'ru'): string {
   const sec = Math.max(0, Math.round(totalSeconds));
   const hours = Math.floor(sec / 3600);
   const mins = Math.floor((sec % 3600) / 60);
   const remSec = sec % 60;
   if (hours > 0) {
-    return `${hours} ч ${mins} мин`;
+    return `${formatUnit(hours, locale, 'hour')} ${formatUnit(mins, locale, 'minute')}`;
   }
   if (mins > 0) {
-    return remSec > 0 ? `${mins} мин ${remSec} с` : `${mins} мин`;
+    return remSec > 0
+      ? `${formatUnit(mins, locale, 'minute')} ${formatUnit(remSec, locale, 'second')}`
+      : formatUnit(mins, locale, 'minute');
   }
-  return `${remSec} с`;
+  return formatUnit(remSec, locale, 'second');
 }
 
-export function formatMinutesCompact(totalSeconds: number): string {
+export function formatDurationRu(totalSeconds: number): string {
+  return formatDuration(totalSeconds, 'ru');
+}
+
+export function formatMinutesCompact(totalSeconds: number, locale = 'ru'): string {
   const mins = totalSeconds / 60;
-  if (mins >= 100) return `${formatInt(mins)} мин`;
-  if (mins >= 1) return `${formatDecimal(mins, 1)} мин`;
-  return `${Math.round(totalSeconds)} с`;
+  if (mins >= 100) return formatUnit(Math.round(mins), locale, 'minute');
+  if (mins >= 1) {
+    return new Intl.NumberFormat(locale, {
+      style: 'unit',
+      unit: 'minute',
+      unitDisplay: 'short',
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(mins);
+  }
+  return formatUnit(Math.round(totalSeconds), locale, 'second');
 }
-
-const MONTHS_GENITIVE = [
-  'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
-  'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
-];
 
 export const MONTHS_SHORT = [
   'янв', 'фев', 'мар', 'апр', 'май', 'июн',
   'июл', 'авг', 'сен', 'окт', 'ноя', 'дек',
 ];
 
-export function formatDateRu(dateKey: string): string {
+export function formatDate(dateKey: string, locale = 'ru'): string {
   const parts = dateKey.split('-');
   if (parts.length !== 3) return dateKey;
+  const y = Number(parts[0]);
   const m = Number(parts[1]) - 1;
   const d = Number(parts[2]);
-  if (m < 0 || m > 11 || !Number.isFinite(d)) return dateKey;
-  return `${d} ${MONTHS_GENITIVE[m]}`;
+  if (!Number.isFinite(y) || m < 0 || m > 11 || !Number.isFinite(d)) return dateKey;
+  return new Intl.DateTimeFormat(locale, {
+    day: 'numeric',
+    month: 'long',
+    timeZone: 'UTC',
+  }).format(new Date(Date.UTC(y, m, d)));
 }
 
-export function formatFileSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} Б`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} КБ`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} МБ`;
+export function formatDateRu(dateKey: string): string {
+  return formatDate(dateKey, 'ru');
+}
+
+export function formatMonthShort(monthIndex0Based: number, locale = 'ru'): string {
+  return new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(2026, monthIndex0Based, 1)),
+  );
+}
+
+export function formatFileSize(bytes: number, locale = 'ru'): string {
+  const nf = (v: number, unit: 'byte' | 'kilobyte' | 'megabyte') =>
+    new Intl.NumberFormat(locale, {
+      style: 'unit', unit, unitDisplay: 'short',
+      minimumFractionDigits: 1, maximumFractionDigits: 1,
+    }).format(v);
+  if (bytes < 1024) return new Intl.NumberFormat(locale, { style: 'unit', unit: 'byte', unitDisplay: 'short' }).format(bytes);
+  if (bytes < 1024 * 1024) return nf(bytes / 1024, 'kilobyte');
+  return nf(bytes / (1024 * 1024), 'megabyte');
 }
 
 export function isLikelyBot(fromId: string, names: string[]): boolean {
