@@ -38,11 +38,12 @@ describe('computeStatsFromMessages', () => {
     ];
     const stats = computeStatsFromMessages(
       msgs,
-      { chatName: 'Мини', chatType: 'saved_messages', totalRawObjects: 1, totalServiceSkipped: 0 },
+      { chatName: '', chatType: 'saved_messages', totalRawObjects: 1, totalServiceSkipped: 0 },
       createDefaultSettings(2026)
     );
 
     expect(stats.totals.totalMessages).toBe(1);
+    expect(stats.chatName).toBe('');
     expect(stats.availableSlides).toEqual(['total', 'summary']);
     expect(stats.voice).toBeNull();
     expect(stats.media).toBeNull();

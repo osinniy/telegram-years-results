@@ -771,7 +771,7 @@ export function computeWrappedStats(
   if (totalMessages > 0) availableSlides.push('summary');
 
   return {
-    chatName: meta.chatName || 'Чат Telegram',
+    chatName: meta.chatName,
     chatType: meta.chatType || 'group',
     year: acc.year,
     totalRawObjects: meta.totalRawObjects,

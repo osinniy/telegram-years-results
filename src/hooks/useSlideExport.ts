@@ -6,6 +6,7 @@ export function useSlideExport(year: number) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [isExporting, setIsExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
+  const [exportErrorCode, setExportErrorCode] = useState<string | null>(null);
 
   const downloadSlidePng = useCallback(
     async (slideId: SlideId) => {
@@ -14,6 +15,7 @@ export function useSlideExport(year: number) {
 
       setIsExporting(true);
       setExportError(null);
+      setExportErrorCode(null);
       try {
         if (typeof document !== 'undefined' && document.fonts?.ready) {
           await document.fonts.ready;
@@ -37,7 +39,8 @@ export function useSlideExport(year: number) {
         document.body.removeChild(link);
       } catch (err) {
         console.error('PNG export failed:', err);
-        setExportError('Не удалось сохранить PNG. Попробуйте ещё раз.');
+        setExportErrorCode('pngExportFailed');
+        setExportError(null);
       } finally {
         setIsExporting(false);
       }
@@ -49,6 +52,7 @@ export function useSlideExport(year: number) {
     stageRef,
     isExporting,
     exportError,
+    exportErrorCode,
     downloadSlidePng,
   };
 }
