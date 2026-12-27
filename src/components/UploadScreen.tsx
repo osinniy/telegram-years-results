@@ -1,13 +1,19 @@
 import { useCallback, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { AlertCircle, ArrowUpFromLine, Lock, Sparkles, X } from 'lucide-react';
+import { Trans, useTranslation } from 'react-i18next';
 import type { ParseProgress } from '../types/telegram';
+import { DEFAULT_YEAR } from '../types/settings';
+import type { WorkerErrorCode } from '../worker/protocol';
 import { formatFileSize, formatInt } from '../utils/format';
+import { LanguageSwitcher } from './LanguageSwitcher';
+import type { SupportedLocale } from '../i18n/locale';
 
 interface UploadScreenProps {
   isParsing: boolean;
   progress: ParseProgress | null;
   error: string | null;
+  errorCode: WorkerErrorCode | null;
   onFileSelected: (file: File) => void;
   onDemoClick: () => void;
   onCancel: () => void;
@@ -17,10 +23,13 @@ export function UploadScreen({
   isParsing,
   progress,
   error,
+  errorCode,
   onFileSelected,
   onDemoClick,
   onCancel,
 }: UploadScreenProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -47,27 +56,29 @@ export function UploadScreen({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="brand-badge">
-          <span className="brand-dot" />
-          <span>WRAPPED 2026</span>
+        <div className="upload-header-row">
+          <div className="brand-badge">
+            <span className="brand-dot" />
+            <span>{t('common.wrappedYear', { year: DEFAULT_YEAR })}</span>
+          </div>
+          <LanguageSwitcher />
         </div>
 
         <h1 className="upload-title">
-          Итоги года
+          {t('upload.titleLine1')}
           <br />
-          <span className="upload-title-accent">вашего чата</span>
+          <span className="upload-title-accent">{t('upload.titleAccent')}</span>
         </h1>
 
         <p className="upload-subtitle">
-          Превратите <code>result.json</code> из Telegram в историю со слайдами,
-          которую захочется переслать обратно в чат.
+          <Trans i18nKey="upload.subtitle" parent={null} components={{ code: <code /> }} />
         </p>
 
         <div
           className={`dropzone ${isDragging ? 'dragging' : ''} ${isParsing ? 'parsing' : ''}`}
           role="button"
           tabIndex={0}
-          aria-label="Загрузить result.json"
+          aria-label={t('upload.dropzoneAria')}
           onClick={() => !isParsing && inputRef.current?.click()}
           onKeyDown={(e) => {
             if (!isParsing && (e.key === 'Enter' || e.key === ' ')) {
@@ -102,8 +113,8 @@ export function UploadScreen({
               <div className="parse-progress-head">
                 <span className="parse-phase">
                   {progress?.phase === 'computing'
-                    ? 'Собираем статистику…'
-                    : 'Потоковый разбор файла…'}
+                    ? t('upload.computingPhase')
+                    : t('upload.parsingPhase')}
                 </span>
                 <span className="parse-pct">{pct}%</span>
               </div>
@@ -113,15 +124,15 @@ export function UploadScreen({
               <div className="parse-meta">
                 <span>
                   {progress && progress.totalBytes > 100
-                    ? `${formatFileSize(progress.bytesRead)} / ${formatFileSize(progress.totalBytes)}`
-                    : 'Подготовка данных'}
+                    ? `${formatFileSize(progress.bytesRead, locale)} / ${formatFileSize(progress.totalBytes, locale)}`
+                    : t('upload.preparingData')}
                 </span>
                 <span>
-                  {progress ? `${formatInt(progress.messagesKept)} сообщ.` : ''}
+                  {progress ? t('upload.messagesKeptAbbr', { formattedCount: formatInt(progress.messagesKept, locale) }) : ''}
                 </span>
               </div>
               <button type="button" className="btn-cancel-parse" onClick={onCancel}>
-                <X size={15} /> Отменить
+                <X size={15} /> {t('common.cancel')}
               </button>
             </div>
           ) : (
@@ -129,18 +140,16 @@ export function UploadScreen({
               <div className="dropzone-icon">
                 <ArrowUpFromLine size={28} strokeWidth={2.2} />
               </div>
-              <div className="dropzone-title">Перетащите result.json сюда</div>
-              <div className="dropzone-hint">
-                или нажмите, чтобы выбрать файл · 200+ МБ без зависаний
-              </div>
+              <div className="dropzone-title">{t('upload.dropzoneTitle')}</div>
+              <div className="dropzone-hint">{t('upload.dropzoneHint')}</div>
             </>
           )}
         </div>
 
-        {error && (
+        {(error || errorCode) && (
           <div className="upload-error" role="alert">
             <AlertCircle size={18} />
-            <span>{error}</span>
+            <span>{errorCode ? t(`errors.${errorCode}`) : error ?? t('errors.processingFailed')}</span>
           </div>
         )}
 
@@ -151,44 +160,40 @@ export function UploadScreen({
           onClick={onDemoClick}
         >
           <Sparkles size={18} />
-          <span>Посмотреть на демо-данных</span>
+          <span>{t('upload.demoButton')}</span>
         </button>
 
         <div className="privacy-banner">
           <Lock size={16} />
-          <span>
-            100% локально в браузере. Переписка никуда не отправляется —
-            без бэкенда и аналитики.
-          </span>
+          <span>{t('upload.privacyNote')}</span>
         </div>
 
-        <section className="export-guide" aria-label="Как экспортировать чат">
-          <h2 className="guide-title">Как выгрузить result.json из Telegram Desktop</h2>
+        <section className="export-guide" aria-label={t('upload.guideAria')}>
+          <h2 className="guide-title">{t('upload.guideTitle')}</h2>
           <ol className="guide-steps">
             <li>
               <span className="step-num">1</span>
-              <span>Откройте нужный чат → меню <strong>⋮</strong> → <strong>Экспорт истории чата</strong>.</span>
+              <span><Trans i18nKey="upload.guideStep1" parent={null} components={{ strong: <strong /> }} /></span>
             </li>
             <li>
               <span className="step-num">2</span>
-              <span>Снимите галочки с фото/видео (чтобы файл был лёгким), формат выберите <strong>JSON</strong>.</span>
+              <span><Trans i18nKey="upload.guideStep2" parent={null} components={{ strong: <strong /> }} /></span>
             </li>
             <li>
               <span className="step-num">3</span>
-              <span>Нажмите <strong>Экспортировать</strong> и загрузите полученный <code>result.json</code> выше.</span>
+              <span><Trans i18nKey="upload.guideStep3" parent={null} components={{ strong: <strong />, code: <code /> }} /></span>
             </li>
           </ol>
           <p className="guide-macos-note">
-            <strong>macOS:</strong> нужен именно <strong>Telegram Desktop</strong> с{' '}
-            <a
-              href="https://desktop.telegram.org"
-              target="_blank"
-              rel="noreferrer"
-            >
-              desktop.telegram.org
-            </a>
-            , а не версия из Mac App Store — в ней часто нет выбора JSON и выгружается{' '}
-            <code>messages.html</code>.
+            <Trans
+              i18nKey="upload.guideMacosNote"
+              parent={null}
+              components={{
+                strong: <strong />,
+                a: <a href="https://desktop.telegram.org" target="_blank" rel="noreferrer">desktop.telegram.org</a>,
+                code: <code />,
+              }}
+            />
           </p>
         </section>
       </motion.main>

@@ -9,7 +9,9 @@ import {
   Loader2,
   SlidersHorizontal,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useSlideExport } from '../hooks/useSlideExport';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import type { WrappedStats } from '../types/stats';
 import { SlideBackdrop } from './SlideBackdrop';
 import { ExportStage } from './ExportStage';
@@ -29,6 +31,7 @@ export function StoryViewer({
   onToggleBlur,
   onBackToSetup,
 }: StoryViewerProps) {
+  const { t } = useTranslation();
   const slides = stats.availableSlides;
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -38,9 +41,10 @@ export function StoryViewer({
   const safeIndex = Math.min(index, Math.max(0, slides.length - 1));
   const currentSlideId = slides[safeIndex];
   const theme = SLIDE_THEMES[currentSlideId];
+  const slideLabel = t('slideLabels.' + currentSlideId);
   const SlideComponent = SLIDE_COMPONENTS[currentSlideId];
 
-  const { stageRef, isExporting, exportError, downloadSlidePng } = useSlideExport(stats.year);
+  const { stageRef, isExporting, exportErrorCode, downloadSlidePng } = useSlideExport(stats.year);
 
   const goTo = useCallback(
     (next: number) => {
@@ -118,7 +122,7 @@ export function StoryViewer({
           className="story-side-btn"
           disabled={safeIndex === 0}
           onClick={goPrev}
-          aria-label="Предыдущий слайд"
+          aria-label={t('story.previousSlide')}
         >
           <ChevronLeft size={28} />
         </button>
@@ -133,14 +137,14 @@ export function StoryViewer({
 
           {/* Top progress bar & controls */}
           <div className="story-chrome">
-            <div className="story-progress-bars" role="tablist" aria-label="Слайды">
+            <div className="story-progress-bars" role="tablist" aria-label={t('story.slidesAria')}>
               {slides.map((id, i) => (
                 <button
                   key={id}
                   type="button"
                   role="tab"
                   aria-selected={i === safeIndex}
-                  aria-label={`Слайд ${i + 1}: ${SLIDE_THEMES[id].label}`}
+                  aria-label={t('story.slideAria', { index: i + 1, label: t('slideLabels.' + id) })}
                   className={`progress-seg ${i < safeIndex ? 'done' : i === safeIndex ? 'active' : ''}`}
                   onClick={() => goTo(i)}
                 >
@@ -154,14 +158,14 @@ export function StoryViewer({
                 type="button"
                 className="story-tool-btn"
                 onClick={onBackToSetup}
-                title="Настройки участников"
-                aria-label="Настройки участников"
+                title={t('story.participantSettings')}
+                aria-label={t('story.participantSettings')}
               >
                 <SlidersHorizontal size={17} />
               </button>
 
               <span className="story-counter">
-                {safeIndex + 1} / {slides.length} · {theme.label}
+                {safeIndex + 1} / {slides.length} · {slideLabel}
               </span>
 
               <div className="story-toolbar-right">
@@ -169,8 +173,8 @@ export function StoryViewer({
                   type="button"
                   className={`story-tool-btn ${blurNames ? 'active' : ''}`}
                   onClick={onToggleBlur}
-                  title={blurNames ? 'Показать имена' : 'Заблюрить имена'}
-                  aria-label={blurNames ? 'Показать имена' : 'Заблюрить имена'}
+                  title={blurNames ? t('story.showNames') : t('story.blurNames')}
+                  aria-label={blurNames ? t('story.showNames') : t('story.blurNames')}
                 >
                   {blurNames ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
@@ -179,8 +183,8 @@ export function StoryViewer({
                   className="story-tool-btn primary"
                   disabled={isExporting}
                   onClick={() => downloadSlidePng(currentSlideId)}
-                  title="Сохранить слайд как PNG 1080×1920"
-                  aria-label="Сохранить слайд как PNG 1080×1920"
+                  title={t('story.saveSlidePng')}
+                  aria-label={t('story.saveSlidePng')}
                 >
                   {isExporting ? (
                     <Loader2 size={17} className="spin" />
@@ -206,7 +210,7 @@ export function StoryViewer({
             </motion.div>
           </AnimatePresence>
 
-          {exportError && <div className="story-toast-error">{exportError}</div>}
+          {exportErrorCode && <div className="story-toast-error">{t(`errors.${exportErrorCode}`)}</div>}
         </div>
 
         <button
@@ -214,7 +218,7 @@ export function StoryViewer({
           className="story-side-btn"
           disabled={safeIndex === slides.length - 1}
           onClick={goNext}
-          aria-label="Следующий слайд"
+          aria-label={t('story.nextSlide')}
         >
           <ChevronRight size={28} />
         </button>
@@ -222,7 +226,8 @@ export function StoryViewer({
 
       {/* Bottom quick bar for desktop/mobile accessibility */}
       <div className="story-bottom-hint">
-        <span>Тап, свайп или ← → для навигации</span>
+        <span>{t('story.bottomHint')}</span>
+        <LanguageSwitcher />
         <button
           type="button"
           className="hint-export-btn"
@@ -230,7 +235,7 @@ export function StoryViewer({
           onClick={() => downloadSlidePng(currentSlideId)}
         >
           <Download size={14} />
-          {isExporting ? 'Сохраняем…' : 'PNG 1080×1920'}
+          {isExporting ? t('story.exporting') : t('story.exportPng')}
         </button>
       </div>
 

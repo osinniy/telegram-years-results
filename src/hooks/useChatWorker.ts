@@ -46,7 +46,7 @@ export function useChatWorker() {
         setStatus('idle');
       } else if (msg.type === 'error') {
         setErrorCode(msg.code);
-        setError(msg.message ?? msg.code);
+        setError(msg.message ?? null);
         setProgress(null);
         setStatus('error');
       }

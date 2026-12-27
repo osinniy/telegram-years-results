@@ -80,6 +80,7 @@ export function App() {
       isParsing={worker.status === 'parsing' || worker.status === 'computing'}
       progress={worker.progress}
       error={worker.error}
+      errorCode={worker.errorCode}
       onFileSelected={(file) => worker.loadFile(file, DEFAULT_YEAR)}
       onDemoClick={() => worker.loadDemo(DEFAULT_YEAR)}
       onCancel={worker.cancel}
