@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "title": "Telegram Chat Wrapped 2026 — your year in Telegram, online",
+    "description": "Your Telegram chat year in review (Spotify Wrapped for Telegram) for 2026. Upload result.json from Telegram Desktop and get 11 animated slides exported as PNG 1080×1920. 100% local in your browser, no backend."
+  },
+  "common": {
+    "language": "Language",
+    "telegramChat": "Telegram chat",
+    "botTag": "BOT",
+    "wrappedYear": "WRAPPED {{year}}",
+    "cancel": "Cancel"
+  }
+}

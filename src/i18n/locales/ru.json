@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "title": "Итоги года чата Telegram 2026 — Telegram Wrapped онлайн",
+    "description": "Итоги года чата Telegram (Spotify Wrapped для Telegram) за 2026 год. Загрузите result.json из Telegram Desktop и получите 11 анимированных слайдов с сохранением в PNG 1080×1920. 100% локально в браузере, без бэкенда."
+  },
+  "common": {
+    "language": "Язык",
+    "telegramChat": "Чат Telegram",
+    "botTag": "BOT",
+    "wrappedYear": "WRAPPED {{year}}",
+    "cancel": "Отменить"
+  }
+}
