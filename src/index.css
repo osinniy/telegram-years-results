@@ -653,7 +653,8 @@ code {
   cursor: pointer;
 }
 
-.btn-unmerge {
+.btn-unmerge,
+.btn-merge-toggle {
   display: inline-flex;
   align-items: center;
   gap: 5px;
