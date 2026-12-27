@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { SetupScreen } from './components/SetupScreen';
 import { StoryViewer } from './components/StoryViewer';
 import { UploadScreen } from './components/UploadScreen';
@@ -8,6 +9,7 @@ import { createDefaultSettings, type ChatSettings, DEFAULT_YEAR } from './types/
 type Screen = 'upload' | 'setup' | 'story';
 
 export function App() {
+  const { i18n } = useTranslation();
   const worker = useChatWorker();
   const [screen, setScreen] = useState<Screen>('upload');
   const [settings, setSettings] = useState<ChatSettings>(() => createDefaultSettings(DEFAULT_YEAR));
@@ -82,7 +84,7 @@ export function App() {
       error={worker.error}
       errorCode={worker.errorCode}
       onFileSelected={(file) => worker.loadFile(file, DEFAULT_YEAR)}
-      onDemoClick={() => worker.loadDemo(DEFAULT_YEAR)}
+      onDemoClick={() => worker.loadDemo(DEFAULT_YEAR, i18n.language === 'en' ? 'en' : 'ru')}
       onCancel={worker.cancel}
     />
   );

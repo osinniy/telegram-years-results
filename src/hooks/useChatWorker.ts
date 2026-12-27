@@ -3,6 +3,7 @@ import type { ChatSettings } from '../types/settings';
 import type { WrappedStats } from '../types/stats';
 import type { ChatMetadata, ParseProgress } from '../types/telegram';
 import type { WorkerErrorCode, WorkerRequest, WorkerResponse } from '../worker/protocol';
+import type { SupportedLocale } from '../i18n/locale';
 
 export type WorkerStatus = 'idle' | 'parsing' | 'computing' | 'ready' | 'error';
 
@@ -90,7 +91,7 @@ export function useChatWorker() {
   );
 
   const loadDemo = useCallback(
-    (targetYear = 2026) => {
+    (targetYear = 2026, locale: SupportedLocale = 'ru') => {
       setError(null);
       setErrorCode(null);
       setAutoYearSwitchedFrom(null);
@@ -104,7 +105,7 @@ export function useChatWorker() {
         messagesKept: 0,
         phase: 'parsing',
       });
-      send({ type: 'load_demo', targetYear, locale: 'ru' });
+      send({ type: 'load_demo', targetYear, locale });
     },
     [send]
   );

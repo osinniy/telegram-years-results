@@ -40,4 +40,16 @@ describe('demoGenerator', () => {
     expect(msgs2026.some((m) => m.reactions.length > 0)).toBe(true);
     expect(msgs2026.some((m) => m.replyToId > 0)).toBe(true);
   });
+
+  it('generates an English demo fixture on request', () => {
+    const en = generateDemoChatExport(20260401, 'en');
+    expect(en.name).toBe('Three in a Boat, Not Counting the Deadline');
+    const fromNames = en.messages?.map((m) => m.from).filter((n): n is string => Boolean(n)) ?? [];
+    const expected = new Set(['Anna', 'Dima', 'Katya', 'Max', 'Olga', 'Sasha', 'ReminderBot']);
+    for (const name of fromNames) expect(expected.has(name)).toBe(true);
+    expect(fromNames.some((n) => /[А-Яа-яЁё]/.test(n))).toBe(false);
+    const dimaIds = new Set(en.messages?.filter((m) => m.from === 'Dima').map((m) => m.from_id));
+    expect(dimaIds.size).toBe(2);
+    expect(generateDemoChatJson(20260401, 'en')).not.toContain('Трое в лодке');
+  });
 });

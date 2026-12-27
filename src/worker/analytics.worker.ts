@@ -136,7 +136,7 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
 
     if (req.type === 'load_demo') {
       cachedFile = null;
-      cachedDemoJson = generateDemoChatJson();
+      cachedDemoJson = generateDemoChatJson(20260401, req.locale === 'en' ? 'en' : 'ru');
       await runParseSource(req.targetYear ?? DEFAULT_YEAR, { json: cachedDemoJson });
       return;
     }
