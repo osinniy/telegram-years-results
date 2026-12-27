@@ -1,3 +1,5 @@
+import type { BookComparison, BookId } from '../types/stats';
+
 export const PARTICIPANT_COLORS = [
   '#FF4D6D', // coral rose
   '#00E5A3', // neon mint
@@ -10,15 +12,6 @@ export const PARTICIPANT_COLORS = [
   '#38BDF8', // sky pulse
   '#FACC15', // solar yellow
 ] as const;
-
-export function pluralizeRu(n: number, one: string, few: string, many: string): string {
-  const abs = Math.abs(Math.trunc(n)) % 100;
-  const last = abs % 10;
-  if (abs > 10 && abs < 20) return many;
-  if (last === 1) return one;
-  if (last >= 2 && last <= 4) return few;
-  return many;
-}
 
 export function formatInt(n: number, locale = 'ru'): string {
   return Math.round(n).toLocaleString(locale);
@@ -51,10 +44,6 @@ export function formatDuration(totalSeconds: number, locale = 'ru'): string {
   return formatUnit(remSec, locale, 'second');
 }
 
-export function formatDurationRu(totalSeconds: number): string {
-  return formatDuration(totalSeconds, 'ru');
-}
-
 export function formatMinutesCompact(totalSeconds: number, locale = 'ru'): string {
   const mins = totalSeconds / 60;
   if (mins >= 100) return formatUnit(Math.round(mins), locale, 'minute');
@@ -70,11 +59,6 @@ export function formatMinutesCompact(totalSeconds: number, locale = 'ru'): strin
   return formatUnit(Math.round(totalSeconds), locale, 'second');
 }
 
-export const MONTHS_SHORT = [
-  'янв', 'фев', 'мар', 'апр', 'май', 'июн',
-  'июл', 'авг', 'сен', 'окт', 'ноя', 'дек',
-];
-
 export function formatDate(dateKey: string, locale = 'ru'): string {
   const parts = dateKey.split('-');
   if (parts.length !== 3) return dateKey;
@@ -87,10 +71,6 @@ export function formatDate(dateKey: string, locale = 'ru'): string {
     month: 'long',
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(y, m, d)));
-}
-
-export function formatDateRu(dateKey: string): string {
-  return formatDate(dateKey, 'ru');
 }
 
 export function formatMonthShort(monthIndex0Based: number, locale = 'ru'): string {
@@ -122,8 +102,6 @@ export function isLikelyBot(fromId: string, names: string[]): boolean {
     );
   });
 }
-
-import type { BookComparison, BookId } from '../types/stats';
 
 export function getBookComparisons(totalWords: number, totalChars: number): { pagesEquivalent: number; comparison: BookComparison } {
   // Real word/char counts of well-known Russian books
