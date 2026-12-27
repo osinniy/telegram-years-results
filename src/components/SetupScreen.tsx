@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -46,6 +46,21 @@ export function SetupScreen({
   onBackToUpload,
 }: SetupScreenProps) {
   const hiddenSet = useMemo(() => new Set(settings.hiddenIds), [settings.hiddenIds]);
+
+  const [mergingSourceId, setMergingSourceId] = useState<string | null>(null);
+  // When the picker closes via Cancel/merge, restore focus to a row's toggle
+  // button instead of dropping it to <body> (the focused select unmounts).
+  const mergeFocusRestoreRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (mergingSourceId !== null || !mergeFocusRestoreRef.current) return;
+    const targetId = mergeFocusRestoreRef.current;
+    mergeFocusRestoreRef.current = null;
+    document
+      .querySelector<HTMLButtonElement>(
+        `[data-merge-toggle="${CSS.escape(targetId)}"]`
+      )
+      ?.focus();
+  }, [mergingSourceId]);
 
   // Group raw participants by canonical target id
   const groups = useMemo(() => {
@@ -106,7 +121,25 @@ export function SetupScreen({
     return Array.from(byName.values()).filter((list) => list.length >= 2);
   }, [metadata.participants, settings.mergeMap, hiddenSet]);
 
-  const activeGroups = groups.filter((g) => !g.isHidden);
+  const activeGroups = useMemo(() => groups.filter((g) => !g.isHidden), [groups]);
+
+  // The merge target picker is rendered for a single row at a time (see below):
+  // rendering one <select> with every other participant inside every row is O(P^2)
+  // DOM nodes (~1M options for a 1,000-participant chat) and crashes the tab.
+  // Self-heal stale picker state: if the source row is currently hidden or
+  // gone (merged away, year switched), treat the picker as closed.
+  const activeMergingSourceId =
+    mergingSourceId !== null &&
+    activeGroups.some((g) => g.canonicalId === mergingSourceId)
+      ? mergingSourceId
+      : null;
+  const mergeTargets = useMemo(
+    () =>
+      activeMergingSourceId === null
+        ? []
+        : activeGroups.filter((g) => g.canonicalId !== activeMergingSourceId),
+    [activeGroups, activeMergingSourceId]
+  );
   const botIds = useMemo(
     () => metadata.participants.filter((p) => p.isLikelyBot).map((p) => p.fromId),
     [metadata.participants]
@@ -114,6 +147,9 @@ export function SetupScreen({
   const allBotsHidden = botIds.length > 0 && botIds.every((id) => hiddenSet.has(id));
 
   const toggleHideGroup = (rawIds: string[], hide: boolean) => {
+    if (hide && mergingSourceId && rawIds.includes(mergingSourceId)) {
+      setMergingSourceId(null);
+    }
     const next = new Set(settings.hiddenIds);
     for (const id of rawIds) {
       if (hide) next.add(id);
@@ -153,6 +189,7 @@ export function SetupScreen({
   };
 
   const mergeAllSuggestions = () => {
+    setMergingSourceId(null);
     const nextMerge = { ...settings.mergeMap };
     for (const dupGroup of duplicateSuggestions) {
       const sorted = [...dupGroup].sort((a, b) => b.messageCount - a.messageCount);
@@ -209,7 +246,11 @@ export function SetupScreen({
                 key={y.year}
                 type="button"
                 className={`year-pill ${y.year === metadata.selectedYear ? 'active' : ''}`}
-                onClick={() => onSwitchYear(y.year)}
+                onClick={() => {
+                  mergeFocusRestoreRef.current = null;
+                  setMergingSourceId(null);
+                  onSwitchYear(y.year);
+                }}
               >
                 {y.year} <span>{formatInt(y.count)}</span>
               </button>
@@ -248,7 +289,7 @@ export function SetupScreen({
         <div className="participants-list">
           {groups.map((group) => {
             const isMerged = group.rawMembers.length > 1;
-            const otherTargets = activeGroups.filter((g) => g.canonicalId !== group.canonicalId);
+            const isMergingThis = activeMergingSourceId === group.canonicalId;
             const rawIds = group.rawMembers.map((m) => m.fromId);
             return (
               <div
@@ -294,24 +335,50 @@ export function SetupScreen({
                       maxLength={28}
                       onChange={(e) => setNickname(group.canonicalId, e.target.value)}
                     />
-                    {otherTargets.length > 0 && (
-                      <select
-                        className="select-merge"
-                        defaultValue=""
+                    {activeGroups.length > 1 && !isMergingThis && (
+                      <button
+                        type="button"
+                        className="btn-merge-toggle"
+                        data-merge-toggle={group.canonicalId}
                         aria-label={`Объединить ${group.primaryName} с другим участником`}
-                        onChange={(e) => {
-                          if (e.target.value) mergeInto(group.canonicalId, e.target.value);
-                          e.target.value = '';
-                        }}
+                        onClick={() => setMergingSourceId(group.canonicalId)}
                       >
-                        <option value="">Объединить с…</option>
-                        {otherTargets.map((t) => (
-                          <option key={t.canonicalId} value={t.canonicalId}>
-                            {settings.nicknames[t.canonicalId]?.trim() || t.primaryName} (
-                            {t.canonicalId})
-                          </option>
-                        ))}
-                      </select>
+                        <Merge size={14} /> Объединить с…
+                      </button>
+                    )}
+                    {isMergingThis && (
+                      <>
+                        <select
+                          className="select-merge"
+                          defaultValue=""
+                          autoFocus
+                          aria-label={`Объединить ${group.primaryName} с другим участником`}
+                          onChange={(e) => {
+                            const target = e.target.value;
+                            if (target) mergeFocusRestoreRef.current = target;
+                            setMergingSourceId(null);
+                            if (target) mergeInto(group.canonicalId, target);
+                          }}
+                        >
+                          <option value="">Объединить с…</option>
+                          {mergeTargets.map((t) => (
+                            <option key={t.canonicalId} value={t.canonicalId}>
+                              {settings.nicknames[t.canonicalId]?.trim() || t.primaryName} (
+                              {t.canonicalId})
+                            </option>
+                          ))}
+                        </select>
+                        <button
+                          type="button"
+                          className="btn-unmerge"
+                          onClick={() => {
+                            mergeFocusRestoreRef.current = group.canonicalId;
+                            setMergingSourceId(null);
+                          }}
+                        >
+                          Отмена
+                        </button>
+                      </>
                     )}
                     {isMerged && (
                       <button
