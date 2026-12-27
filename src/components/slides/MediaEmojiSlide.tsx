@@ -1,10 +1,15 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
 import { formatDateRu, formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
 import type { SlideProps } from './TotalSlide';
 
 export function MediaEmojiSlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  void locale;
   const media = stats.media;
   if (!media) return null;
 
@@ -18,6 +23,14 @@ export function MediaEmojiSlide({ stats, blurNames, staticMode }: SlideProps) {
         };
 
   const heroTotal = media.totalStickers + media.totalReactions + media.totalTextEmojis;
+  const snippet = media.mostReactedMessage?.snippet;
+  const snippetText = !snippet
+    ? ''
+    : snippet.kind === 'text'
+      ? snippet.text
+      : snippet.kind === 'sticker'
+        ? t('mediaSnippets.sticker', { emoji: snippet.emoji })
+        : t(`mediaSnippets.${snippet.kind}`);
 
   return (
     <div className="slide slide-media">
@@ -109,7 +122,7 @@ export function MediaEmojiSlide({ stats, blurNames, staticMode }: SlideProps) {
               </strong>
               <span>{formatDateRu(media.mostReactedMessage.dateKey)}</span>
             </div>
-            <p className="tg-quote-text">{media.mostReactedMessage.snippet}</p>
+            <p className="tg-quote-text">{snippetText}</p>
             <div className="tg-quote-badge">
               🔥 {formatInt(media.mostReactedMessage.reactionsCount)} реакций
             </div>

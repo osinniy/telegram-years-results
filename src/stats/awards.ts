@@ -1,22 +1,17 @@
 import type {
   Award,
+  AwardId,
+  AwardParams,
   HoursStats,
   MediaEmojiStats,
   ParticipantSummary,
   ReviverIgnoredStats,
   VoiceStats,
 } from '../types/stats';
-import {
-  formatDecimal,
-  formatDurationRu,
-  formatInt,
-  pluralizeRu,
-} from '../utils/format';
 
 interface AwardCandidate {
-  id: string;
-  title: string;
-  subtitle: string;
+  id: AwardId;
+  params: AwardParams;
   emoji: string;
   participantId: string;
   participantName: string;
@@ -45,8 +40,7 @@ export function computeAwards(params: {
     if (top.messageCount >= 20) {
       candidates.push({
         id: 'monopolist',
-        title: 'Монополист эфира',
-        subtitle: `${formatInt(top.messageCount)} ${pluralizeRu(top.messageCount, 'сообщение', 'сообщения', 'сообщений')} — ${Math.round(top.share * 100)}% всего чата`,
+        params: { count: top.messageCount, sharePct: Math.round(top.share * 100) },
         emoji: '👑',
         participantId: top.id,
         participantName: top.displayName,
@@ -62,8 +56,7 @@ export function computeAwards(params: {
     const top = voice.participants[0];
     candidates.push({
       id: 'voice_lord',
-      title: 'Подкастер года',
-      subtitle: `Аудио и кружков на ${formatDurationRu(top.totalSeconds)}`,
+      params: { totalSeconds: top.totalSeconds },
       emoji: '🎙️',
       participantId: top.id,
       participantName: top.name,
@@ -81,8 +74,7 @@ export function computeAwards(params: {
     const top = circleLeaders[0];
     candidates.push({
       id: 'circle_director',
-      title: 'Режиссёр кружков',
-      subtitle: `${formatInt(top.videoNoteCount)} ${pluralizeRu(top.videoNoteCount, 'кружок', 'кружка', 'кружков')} на ${formatDurationRu(top.videoNoteSeconds)}`,
+      params: { count: top.videoNoteCount, totalSeconds: top.videoNoteSeconds },
       emoji: '🎬',
       participantId: top.id,
       participantName: top.displayName,
@@ -97,8 +89,7 @@ export function computeAwards(params: {
     const owl = hours.nightOwl;
     candidates.push({
       id: 'night_owl',
-      title: 'Ночной философ',
-      subtitle: `${formatInt(owl.nightCount)} ${pluralizeRu(owl.nightCount, 'сообщение', 'сообщения', 'сообщений')} с 00:00 до 06:00 (${Math.round(owl.nightShare * 100)}%)`,
+      params: { count: owl.nightCount, sharePct: Math.round(owl.nightShare * 100) },
       emoji: '🦉',
       participantId: owl.id,
       participantName: owl.name,
@@ -113,8 +104,7 @@ export function computeAwards(params: {
     const bird = hours.earlyBird;
     candidates.push({
       id: 'early_bird',
-      title: 'Амбассадор утра',
-      subtitle: `${formatInt(bird.morningCount)} ${pluralizeRu(bird.morningCount, 'сообщение', 'сообщения', 'сообщений')} с 06:00 до 11:00 (${Math.round(bird.morningShare * 100)}%)`,
+      params: { count: bird.morningCount, sharePct: Math.round(bird.morningShare * 100) },
       emoji: '🌅',
       participantId: bird.id,
       participantName: bird.name,
@@ -129,8 +119,7 @@ export function computeAwards(params: {
     const sk = media.stickerKing;
     candidates.push({
       id: 'sticker_king',
-      title: 'Повелитель стикеров',
-      subtitle: `${formatInt(sk.count)} ${pluralizeRu(sk.count, 'стикер', 'стикера', 'стикеров')} за год`,
+      params: { count: sk.count },
       emoji: '🎭',
       participantId: sk.id,
       participantName: sk.name,
@@ -145,8 +134,7 @@ export function computeAwards(params: {
     const rev = reviverIgnored.revivers[0];
     candidates.push({
       id: 'reviver',
-      title: 'Реаниматор тишины',
-      subtitle: `${formatInt(rev.revivals)} ${pluralizeRu(rev.revivals, 'возвращение', 'возвращения', 'возвращений')} после ${reviverIgnored.silenceThresholdHours}+ ч тишины`,
+      params: { count: rev.revivals, threshold: reviverIgnored.silenceThresholdHours },
       emoji: '⚡',
       participantId: rev.id,
       participantName: rev.name,
@@ -161,8 +149,7 @@ export function computeAwards(params: {
     const ig = reviverIgnored.ignored[0];
     candidates.push({
       id: 'ignored',
-      title: 'Голос в пустоту',
-      subtitle: `${Math.round(ig.ignoredRate * 100)}% его сообщений остались без ответа (${formatInt(ig.ignoredCount)} из ${formatInt(ig.eligibleCount)})`,
+      params: { ignoredPct: Math.round(ig.ignoredRate * 100), ignored: ig.ignoredCount, eligible: ig.eligibleCount },
       emoji: '🫥',
       participantId: ig.id,
       participantName: ig.name,
@@ -180,8 +167,7 @@ export function computeAwards(params: {
     if (essayist.avgWordsPerMsg >= 8) {
       candidates.push({
         id: 'essayist',
-        title: 'Автор лонгридов',
-        subtitle: `В среднем ${formatDecimal(essayist.avgWordsPerMsg, 1)} ${pluralizeRu(Math.round(essayist.avgWordsPerMsg), 'слово', 'слова', 'слов')} в одном сообщении`,
+        params: { avgWords: essayist.avgWordsPerMsg },
         emoji: '📜',
         participantId: essayist.id,
         participantName: essayist.displayName,
@@ -195,8 +181,7 @@ export function computeAwards(params: {
     if (laconic.id !== essayist.id && laconic.avgWordsPerMsg < essayist.avgWordsPerMsg * 0.75) {
       candidates.push({
         id: 'laconic',
-        title: 'Снайпер лаконичности',
-        subtitle: `Всего ${formatDecimal(laconic.avgWordsPerMsg, 1)} слова на сообщение — только по делу`,
+        params: { avgWords: laconic.avgWordsPerMsg },
         emoji: '🎯',
         participantId: laconic.id,
         participantName: laconic.displayName,
@@ -221,8 +206,7 @@ export function computeAwards(params: {
     if (p) {
       candidates.push({
         id: 'forwarder',
-        title: 'Главный репостер',
-        subtitle: `Пересланных постов и новостей: ${formatInt(bestFwdCount)}`,
+        params: { count: bestFwdCount },
         emoji: '📨',
         participantId: p.id,
         participantName: p.displayName,
@@ -238,8 +222,7 @@ export function computeAwards(params: {
     const rm = media.reactionMagnet;
     candidates.push({
       id: 'reaction_magnet',
-      title: 'Душа реакций',
-      subtitle: `${formatInt(rm.received)} ${pluralizeRu(rm.received, 'реакция', 'реакции', 'реакций')} получено (${formatDecimal(rm.avgPerMsg, 1)} на сообщение)`,
+      params: { count: rm.received, avgPerMsg: rm.avgPerMsg },
       emoji: '🧲',
       participantId: rm.id,
       participantName: rm.name,
@@ -260,8 +243,7 @@ export function computeAwards(params: {
     if (usedParticipants.has(c.participantId)) continue;
     selected.push({
       id: c.id,
-      title: c.title,
-      subtitle: c.subtitle,
+      params: c.params,
       emoji: c.emoji,
       participantId: c.participantId,
       participantName: c.participantName,
@@ -282,8 +264,7 @@ export function computeAwards(params: {
       if ((countPerParticipant.get(c.participantId) ?? 0) >= 2) continue;
       selected.push({
         id: c.id,
-        title: c.title,
-        subtitle: c.subtitle,
+        params: c.params,
         emoji: c.emoji,
         participantId: c.participantId,
         participantName: c.participantName,

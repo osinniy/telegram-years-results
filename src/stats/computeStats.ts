@@ -751,7 +751,7 @@ export function computeWrappedStats(
   });
 
   // Totals & comparisons
-  const { pagesEquivalent, comparison, secondaryComparison } = getBookComparisons(
+  const { pagesEquivalent, comparison } = getBookComparisons(
     totalWords,
     totalChars
   );
@@ -790,7 +790,6 @@ export function computeWrappedStats(
       peakMessagesPerMinuteOrDay: maxDayCount,
       pagesEquivalent,
       comparison,
-      secondaryComparison,
     },
     calendar,
     hours,

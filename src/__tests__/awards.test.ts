@@ -52,6 +52,8 @@ describe('computeAwards', () => {
     // Must not invent voice_lord or sticker_king without data
     expect(awards.some((a) => a.id === 'voice_lord')).toBe(false);
     expect(awards.some((a) => a.id === 'sticker_king')).toBe(false);
+    const mono = awards.find((a) => a.id === 'monopolist');
+    expect(mono?.params).toMatchObject({ count: 200, sharePct: 67 });
   });
 
   it('returns empty awards when chat has no qualifying thresholds', () => {

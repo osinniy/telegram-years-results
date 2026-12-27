@@ -1,10 +1,16 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
 import { formatDateRu, formatInt, formatMinutesCompact, MONTHS_SHORT, pluralizeRu } from '../../utils/format';
 import { SafeName } from '../SafeName';
 import type { SlideProps } from './TotalSlide';
 
 export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const { totals, chatName, year, participants, calendar, voice, media, hours } = stats;
+  const book = totals.comparison.bookId;
+  const bookLabel = t(`books.${book}.label`);
   const top3 = participants.slice(0, 3);
 
   // 12-month sparkline bars computed strictly from real calendar days
@@ -122,8 +128,8 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
         <span>Итоги года чата · {year}</span>
         <span>
           {totals.comparison.unit === 'times'
-            ? `${totals.comparison.count.toLocaleString('ru-RU')}× ${totals.comparison.label}`
-            : `~${formatInt(totals.pagesEquivalent)} стр.`}
+            ? t('slides.summary.footerComparisonTimes', { formattedRatio: totals.comparison.count.toLocaleString(locale), book: bookLabel })
+            : t('slides.summary.footerPagesAbbr', { formattedPages: formatInt(totals.pagesEquivalent, locale) })}
         </span>
       </motion.div>
     </div>

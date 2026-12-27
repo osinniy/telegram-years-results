@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { BookOpen } from 'lucide-react';
 import type { WrappedStats } from '../../types/stats';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
 import { formatInt, pluralizeRu } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
@@ -12,7 +14,12 @@ export interface SlideProps {
 }
 
 export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const { totals, chatName, year } = stats;
+  const book = totals.comparison.bookId;
+  const bookLabel = t(`books.${book}.label`);
+  const bookAuthor = t(`books.${book}.author`);
   const wordLabel = pluralizeRu(totals.totalWords, 'слово', 'слова', 'слов');
   const msgLabel = pluralizeRu(totals.totalMessages, 'сообщение', 'сообщения', 'сообщений');
 
@@ -89,18 +96,13 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
           <div className="ed-comparison">
             <div className="ed-comparison-lead">
               {totals.comparison.unit === 'times' ? (
-                <>
-                  Это как {totals.comparison.count.toLocaleString('ru-RU')}× {totals.comparison.label}
-                </>
+                <>{t('slides.total.comparisonTimes', { formattedRatio: totals.comparison.count.toLocaleString(locale), book: bookLabel })}</>
               ) : (
-                <>
-                  Примерно {formatInt(totals.comparison.count)} {totals.comparison.label}
-                </>
+                <>{t('slides.total.comparisonPagesSentence', { count: totals.comparison.count, formattedCount: formatInt(totals.comparison.count, locale) })}</>
               )}
             </div>
             <div className="ed-comparison-sub">
-              {totals.comparison.author} · ~{formatInt(totals.pagesEquivalent)}{' '}
-              {pluralizeRu(totals.pagesEquivalent, 'страница', 'страницы', 'страниц')}
+              {t('slides.total.pagesEquivalentLine', { count: totals.pagesEquivalent, author: bookAuthor, formattedPages: formatInt(totals.pagesEquivalent, locale) })}
             </div>
           </div>
         </motion.div>

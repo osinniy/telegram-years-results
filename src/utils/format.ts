@@ -123,28 +123,23 @@ export function isLikelyBot(fromId: string, names: string[]): boolean {
   });
 }
 
-export function getBookComparisons(totalWords: number, totalChars: number) {
+import type { BookComparison, BookId } from '../types/stats';
+
+export function getBookComparisons(totalWords: number, totalChars: number): { pagesEquivalent: number; comparison: BookComparison } {
   // Real word/char counts of well-known Russian books
   const pagesEquivalent = Math.max(1, Math.round(totalChars / 1800));
-  const books = [
-    { label: '«Евгений Онегин»', author: 'А. С. Пушкин', words: 22000 },
-    { label: '«Собачье сердце»', author: 'М. А. Булгаков', words: 31000 },
-    { label: '«Маленький принц»', author: 'А. де Сент-Экзюпери', words: 16500 },
-    { label: '«Мастер и Маргарита»', author: 'М. А. Булгаков', words: 130000 },
-    { label: '«Война и мир»', author: 'Л. Н. Толстой', words: 460000 },
+  const books: Array<{ id: BookId; words: number }> = [
+    { id: 'one_onegin', words: 22000 },
+    { id: 'heart_of_a_dog', words: 31000 },
+    { id: 'little_prince', words: 16500 },
+    { id: 'master_and_margarita', words: 130000 },
+    { id: 'war_and_peace', words: 460000 },
   ];
 
   if (totalWords < 1500) {
     return {
       pagesEquivalent,
-      comparison: {
-        label: 'страниц печатной книги',
-        author: 'по 1 800 знаков на страницу',
-        count: pagesEquivalent,
-        unit: 'pages' as const,
-        explanation: `${formatInt(pagesEquivalent)} ${pluralizeRu(pagesEquivalent, 'страница', 'страницы', 'страниц')} — отличный старт для рассказа.`,
-      },
-      secondaryComparison: null,
+      comparison: { bookId: 'pages', count: pagesEquivalent, unit: 'pages' as const },
     };
   }
 
@@ -159,19 +154,6 @@ export function getBookComparisons(totalWords: number, totalChars: number) {
 
   return {
     pagesEquivalent,
-    comparison: {
-      label: best.book.label,
-      author: best.book.author,
-      count: ratioRounded,
-      unit: 'times' as const,
-      explanation: `Как ${formatDecimal(ratioRounded, ratioRounded >= 10 ? 0 : 1)}× ${best.book.label} (~${formatInt(pagesEquivalent)} ${pluralizeRu(pagesEquivalent, 'страница', 'страницы', 'страниц')}).`,
-    },
-    secondaryComparison: {
-      label: 'страниц книги',
-      author: 'стандарт A5',
-      count: pagesEquivalent,
-      unit: 'pages' as const,
-      explanation: `Примерно ${formatInt(pagesEquivalent)} ${pluralizeRu(pagesEquivalent, 'страница', 'страницы', 'страниц')} плотного текста.`,
-    },
+    comparison: { bookId: best.book.id, count: ratioRounded, unit: 'times' as const },
   };
 }

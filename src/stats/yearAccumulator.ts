@@ -1,4 +1,5 @@
 import type { ParsedMessage } from '../types/telegram';
+import type { MediaSnippet } from '../types/stats';
 import { isLikelyBot } from '../utils/format';
 
 export const FLAG_FORWARDED = 1;
@@ -49,7 +50,7 @@ export interface TopReactedCandidate {
   authorIdx: number;
   dateKey: string;
   reactionsCount: number;
-  snippet: string;
+  snippet: MediaSnippet;
 }
 
 export function isLeapYear(year: number): boolean {
@@ -195,17 +196,17 @@ export class YearAccumulator {
     }
 
     if (reactionsCount > 0) {
-      const snippet = msg.plainText
-        ? msg.plainText.slice(0, 120)
+      const snippet: TopReactedCandidate['snippet'] = msg.plainText
+        ? { kind: 'text', text: msg.plainText.slice(0, 120) }
         : msg.mediaType === 'voice_message'
-          ? 'Голосовое сообщение'
+          ? { kind: 'voiceMessage' }
           : msg.mediaType === 'video_message'
-            ? 'Кружок'
+            ? { kind: 'videoNote' }
             : msg.mediaType === 'sticker'
-              ? `Стикер ${msg.stickerEmoji ?? ''}`.trim()
+              ? { kind: 'sticker', emoji: msg.stickerEmoji ?? '' }
               : msg.hasPhoto
-                ? 'Фото'
-                : 'Сообщение';
+                ? { kind: 'photo' }
+                : { kind: 'message' };
       this.topReacted.push({
         id: msg.id,
         authorIdx,
