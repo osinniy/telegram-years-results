@@ -54,7 +54,7 @@ export function ReviverIgnoredSlide({ stats, blurNames, staticMode }: SlideProps
               <div className="duel-runners">
                 {data.revivers.slice(1, 3).map((r) => (
                   <span className="duel-runner-chip" key={r.id}>
-                    <SafeName name={r.name} blur={blurNames} /> · {r.revivals}
+                    <SafeName name={r.name} blur={blurNames} /> · {formatInt(r.revivals, locale)}
                   </span>
                 ))}
               </div>

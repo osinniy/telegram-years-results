@@ -73,7 +73,7 @@ export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
               <AnimatedNumber value={totals.activeDays} staticMode={staticMode} duration={0.85} />
               <span className="ed-metric-sub">/{totals.totalDaysInYear}</span>
             </span>
-            <span className="ed-metric-lbl">{t('slides.total.daysOnAir')}</span>
+            <span className="ed-metric-lbl">{t('slides.total.daysOnAir', { count: totals.activeDays })}</span>
           </div>
           <div className="ed-metric-vdiv" aria-hidden="true" />
           <div className="ed-metric">

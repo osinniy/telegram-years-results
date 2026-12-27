@@ -74,7 +74,7 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
           {' · '}
           {formatInt(totals.totalWords, locale)} {t('units.words', { count: totals.totalWords })}
           {' · '}
-          {t('slides.summary.daysAbbr', { formattedCount: formatInt(totals.activeDays, locale) })}
+          {t('slides.summary.daysAbbr', { count: totals.activeDays, formattedCount: formatInt(totals.activeDays, locale) })}
         </div>
 
         {calendar && (
@@ -87,7 +87,7 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
                     style={{ height: `${Math.max(8, (val / maxMonth) * 100)}%` }}
                   />
                 </div>
-                <span className="spark-label">{formatMonthShort(i, locale)[0].toUpperCase()}</span>
+                <span className="spark-label">{formatMonthShort(i, locale).charAt(0).toUpperCase()}</span>
               </div>
             ))}
           </div>
@@ -131,7 +131,7 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
         <span>
           {totals.comparison.unit === 'times'
             ? t('slides.summary.footerComparisonTimes', { formattedRatio: totals.comparison.count.toLocaleString(locale), book: bookLabel })
-            : t('slides.summary.footerPagesAbbr', { formattedPages: formatInt(totals.pagesEquivalent, locale) })}
+            : t('slides.summary.footerPagesAbbr', { count: totals.pagesEquivalent, formattedPages: formatInt(totals.pagesEquivalent, locale) })}
         </span>
       </motion.div>
     </div>

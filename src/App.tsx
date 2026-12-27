@@ -69,6 +69,8 @@ export function App() {
         settings={settings}
         autoYearSwitchedFrom={worker.autoYearSwitchedFrom}
         isComputing={worker.status === 'computing'}
+        error={worker.error}
+        errorCode={worker.errorCode}
         onChangeSettings={setSettings}
         onSwitchYear={(y) => worker.switchYear(y)}
         onBuildWrapped={handleBuildWrapped}

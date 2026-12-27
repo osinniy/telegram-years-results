@@ -44,6 +44,8 @@ export function useChatWorker() {
         setStatus('ready');
       } else if (msg.type === 'cancelled') {
         setProgress(null);
+        setError(null);
+        setErrorCode(null);
         setStatus('idle');
       } else if (msg.type === 'error') {
         setErrorCode(msg.code);

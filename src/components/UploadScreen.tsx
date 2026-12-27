@@ -149,7 +149,7 @@ export function UploadScreen({
         {(error || errorCode) && (
           <div className="upload-error" role="alert">
             <AlertCircle size={18} />
-            <span>{errorCode ? t(`errors.${errorCode}`) : error ?? t('errors.processingFailed')}</span>
+            <span>{errorCode && i18n.exists(`errors.${errorCode}`) ? t(`errors.${errorCode}`) : error ?? t('errors.processingFailed')}</span>
           </div>
         )}
 

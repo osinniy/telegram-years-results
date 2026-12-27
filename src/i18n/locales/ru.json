@@ -65,7 +65,10 @@
     "metaAccounts_few": "{{formattedCount}} аккаунта",
     "metaAccounts_many": "{{formattedCount}} аккаунтов",
     "metaAccounts_other": "{{formattedCount}} аккаунтов",
-    "metaSkipped": " · пропущено {{formattedCount}} служебных",
+    "metaSkipped_one": " · пропущено {{formattedCount}} служебное",
+    "metaSkipped_few": " · пропущено {{formattedCount}} служебных",
+    "metaSkipped_many": " · пропущено {{formattedCount}} служебных",
+    "metaSkipped_other": " · пропущено {{formattedCount}} служебных",
     "yearSwitchNote": "За {{fromYear}} год сообщений не нашлось, поэтому выбран самый свежий год в файле — <strong>{{year}}</strong>.",
     "yearGroupAria": "Выбор года",
     "mergeDuplicates": "Объединить дубли ({{formattedCount}})",
@@ -115,7 +118,10 @@
   "slides": {
     "total": {
       "eyebrow": "За этот год вы написали",
-      "daysOnAir": "дней в эфире",
+      "daysOnAir_one": "день в эфире",
+      "daysOnAir_few": "дня в эфире",
+      "daysOnAir_many": "дней в эфире",
+      "daysOnAir_other": "дней в эфире",
       "avgPerDay": "в среднем/день",
       "comparisonTimes": "Это как {{formattedRatio}}× {{book}}",
       "comparisonPagesSentence_one": "Примерно {{formattedCount}} страница печатной книги",
@@ -195,7 +201,7 @@
       "heroMinutes_one": "минута голосом",
       "heroMinutes_few": "минуты голосом",
       "heroMinutes_many": "минут голосом",
-      "heroMinutes_other": "минут голосом",
+      "heroMinutes_other": "минуты голосом",
       "breakdownVoice": "Голосовые {{formattedCount}} · {{duration}}",
       "breakdownVideoNotes": "Кружки {{formattedCount}} · {{duration}}",
       "longestVideoNoteLabel": "Самый длинный кружок:",
@@ -207,7 +213,10 @@
       "sub": "прямых ответов друг другу",
       "graphAria": "Граф ответов",
       "duoTitle": "Главный дуэт года",
-      "duoMeta": "{{formattedTotal}} ответов друг другу ({{formattedA}} / {{formattedB}})"
+      "duoMeta_one": "{{formattedTotal}} ответ друг другу ({{formattedA}} / {{formattedB}})",
+      "duoMeta_few": "{{formattedTotal}} ответа друг другу ({{formattedA}} / {{formattedB}})",
+      "duoMeta_many": "{{formattedTotal}} ответов друг другу ({{formattedA}} / {{formattedB}})",
+      "duoMeta_other": "{{formattedTotal}} ответов друг другу ({{formattedA}} / {{formattedB}})"
     },
     "reviver": {
       "pill": "ТИШИНА",
@@ -229,7 +238,10 @@
     },
     "summary": {
       "localBadge": "100% ЛОКАЛЬНО",
-      "daysAbbr": "{{formattedCount}} дн.",
+      "daysAbbr_one": "{{formattedCount}} дн.",
+      "daysAbbr_few": "{{formattedCount}} дн.",
+      "daysAbbr_many": "{{formattedCount}} дн.",
+      "daysAbbr_other": "{{formattedCount}} дн.",
       "topParticipants": "ТОП УЧАСТНИКОВ",
       "highlightCrazyDay": "Безумный день",
       "highlightVoice": "Голосом и кружками",
@@ -237,7 +249,10 @@
       "highlightNightOwl": "Полуночник",
       "footerLeft": "Итоги года чата · {{year}}",
       "footerComparisonTimes": "{{formattedRatio}}× {{book}}",
-      "footerPagesAbbr": "~{{formattedPages}} стр."
+      "footerPagesAbbr_one": "~{{formattedPages}} стр.",
+      "footerPagesAbbr_few": "~{{formattedPages}} стр.",
+      "footerPagesAbbr_many": "~{{formattedPages}} стр.",
+      "footerPagesAbbr_other": "~{{formattedPages}} стр."
     }
   },
   "awards": {
@@ -296,14 +311,14 @@
       "subtitle_one": "В среднем {{formattedAvg}} слово в одном сообщении",
       "subtitle_few": "В среднем {{formattedAvg}} слова в одном сообщении",
       "subtitle_many": "В среднем {{formattedAvg}} слов в одном сообщении",
-      "subtitle_other": "В среднем {{formattedAvg}} слов в одном сообщении"
+      "subtitle_other": "В среднем {{formattedAvg}} слова в одном сообщении"
     },
     "laconic": {
       "title": "Снайпер лаконичности",
       "subtitle_one": "Всего {{formattedAvg}} слово на сообщение — только по делу",
       "subtitle_few": "Всего {{formattedAvg}} слова на сообщение — только по делу",
       "subtitle_many": "Всего {{formattedAvg}} слов на сообщение — только по делу",
-      "subtitle_other": "Всего {{formattedAvg}} слов на сообщение — только по делу"
+      "subtitle_other": "Всего {{formattedAvg}} слова на сообщение — только по делу"
     },
     "forwarder": {
       "title": "Главный репостер",

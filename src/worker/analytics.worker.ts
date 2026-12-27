@@ -187,7 +187,8 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
     }
     const code: WorkerErrorCode =
       err instanceof CodedParseError ? err.code : 'processingFailed';
-    const message = err instanceof Error ? err.message : undefined;
+    const message =
+      err instanceof Error && !(err instanceof CodedParseError) ? err.message : undefined;
     post({ type: 'error', code, message });
   }
 };

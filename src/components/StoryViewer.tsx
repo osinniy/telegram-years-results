@@ -31,7 +31,7 @@ export function StoryViewer({
   onToggleBlur,
   onBackToSetup,
 }: StoryViewerProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const slides = stats.availableSlides;
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
@@ -169,6 +169,7 @@ export function StoryViewer({
               </span>
 
               <div className="story-toolbar-right">
+                <LanguageSwitcher />
                 <button
                   type="button"
                   className={`story-tool-btn ${blurNames ? 'active' : ''}`}
@@ -210,7 +211,7 @@ export function StoryViewer({
             </motion.div>
           </AnimatePresence>
 
-          {exportErrorCode && <div className="story-toast-error">{t(`errors.${exportErrorCode}`)}</div>}
+          {exportErrorCode && <div className="story-toast-error">{i18n.exists(`errors.${exportErrorCode}`) ? t(`errors.${exportErrorCode}`) : t('errors.pngExportFailed')}</div>}
         </div>
 
         <button
@@ -227,7 +228,6 @@ export function StoryViewer({
       {/* Bottom quick bar for desktop/mobile accessibility */}
       <div className="story-bottom-hint">
         <span>{t('story.bottomHint')}</span>
-        <LanguageSwitcher />
         <button
           type="button"
           className="hint-export-btn"

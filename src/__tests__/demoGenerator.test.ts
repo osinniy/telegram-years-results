@@ -51,5 +51,6 @@ describe('demoGenerator', () => {
     const dimaIds = new Set(en.messages?.filter((m) => m.from === 'Dima').map((m) => m.from_id));
     expect(dimaIds.size).toBe(2);
     expect(generateDemoChatJson(20260401, 'en')).not.toContain('Трое в лодке');
+    expect(generateDemoChatJson(20260401, 'en')).not.toMatch(/[А-Яа-яЁё]/);
   });
 });

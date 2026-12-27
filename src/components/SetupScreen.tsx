@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Bot,
@@ -14,6 +15,7 @@ import type { ChatSettings } from '../types/settings';
 import type { ChatMetadata } from '../types/telegram';
 import { Trans, useTranslation } from 'react-i18next';
 import type { SupportedLocale } from '../i18n/locale';
+import type { WorkerErrorCode } from '../worker/protocol';
 import { formatInt } from '../utils/format';
 import { LanguageSwitcher } from './LanguageSwitcher';
 
@@ -22,6 +24,8 @@ interface SetupScreenProps {
   settings: ChatSettings;
   autoYearSwitchedFrom: number | null;
   isComputing: boolean;
+  error: string | null;
+  errorCode: WorkerErrorCode | null;
   onChangeSettings: (next: ChatSettings) => void;
   onSwitchYear: (year: number) => void;
   onBuildWrapped: () => void;
@@ -43,6 +47,8 @@ export function SetupScreen({
   settings,
   autoYearSwitchedFrom,
   isComputing,
+  error,
+  errorCode,
   onChangeSettings,
   onSwitchYear,
   onBuildWrapped,
@@ -233,7 +239,7 @@ export function SetupScreen({
           {' · '}
           {t('setup.metaAccounts', { count: metadata.participants.length, formattedCount: formatInt(metadata.participants.length, locale) })}
           {metadata.totalServiceSkipped > 0
-            ? t('setup.metaSkipped', { formattedCount: formatInt(metadata.totalServiceSkipped, locale) })
+            ? t('setup.metaSkipped', { count: metadata.totalServiceSkipped, formattedCount: formatInt(metadata.totalServiceSkipped, locale) })
             : ''}
         </p>
 
@@ -398,6 +404,13 @@ export function SetupScreen({
             );
           })}
         </div>
+
+        {(error || errorCode) && (
+          <div className="upload-error" role="alert">
+            <AlertCircle size={18} />
+            <span>{errorCode && i18n.exists(`errors.${errorCode}`) ? t(`errors.${errorCode}`) : error ?? t('errors.processingFailed')}</span>
+          </div>
+        )}
 
         <div className="setup-sticky-cta">
           <button

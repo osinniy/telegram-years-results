@@ -27,14 +27,13 @@ export function awardCopy(
         formattedEligible: formatInt(p.eligible, locale) }) };
     case 'essayist':
     case 'laconic': {
-      const rounded = Math.round(p.avgWords);
       return { title, subtitle: t(`${base}.subtitle`, {
-        count: rounded, formattedAvg: formatDecimal(p.avgWords, 1, locale) }) };
+        count: p.avgWords ?? 0, formattedAvg: formatDecimal(p.avgWords ?? 0, 1, locale) }) };
     }
     case 'reaction_magnet':
       return { title, subtitle: t(`${base}.subtitle`, {
         count: p.count, formattedCount: formatInt(p.count, locale),
-        formattedAvg: formatDecimal(p.avgPerMsg, 1, locale) }) };
+        formattedAvg: formatDecimal(p.avgPerMsg ?? 0, 1, locale) }) };
     case 'reviver':
       return { title, subtitle: t(`${base}.subtitle`, {
         count: p.count, formattedCount: formatInt(p.count, locale), threshold: p.threshold }) };

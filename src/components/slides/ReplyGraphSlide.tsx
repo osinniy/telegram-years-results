@@ -143,7 +143,7 @@ export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
             <SafeName name={graph.topDuo.bName} blur={blurNames} />
           </div>
           <div className="duo-meta">
-            {t('slides.replies.duoMeta', { formattedTotal: formatInt(graph.topDuo.total, locale), formattedA: formatInt(graph.topDuo.aToB, locale), formattedB: formatInt(graph.topDuo.bToA, locale) })}
+            {t('slides.replies.duoMeta', { count: graph.topDuo.total, formattedTotal: formatInt(graph.topDuo.total, locale), formattedA: formatInt(graph.topDuo.aToB, locale), formattedB: formatInt(graph.topDuo.bToA, locale) })}
           </div>
         </motion.div>
       )}

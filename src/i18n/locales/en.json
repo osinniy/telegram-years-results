@@ -55,7 +55,8 @@
     "metaMessages_other": "{{formattedCount}} messages in {{year}}",
     "metaAccounts_one": "{{formattedCount}} account",
     "metaAccounts_other": "{{formattedCount}} accounts",
-    "metaSkipped": " · {{formattedCount}} service messages skipped",
+    "metaSkipped_one": " · {{formattedCount}} service message skipped",
+    "metaSkipped_other": " · {{formattedCount}} service messages skipped",
     "yearSwitchNote": "No messages found for {{fromYear}}, so the most recent year in the file was selected — <strong>{{year}}</strong>.",
     "yearGroupAria": "Choose year",
     "mergeDuplicates": "Merge duplicates ({{formattedCount}})",
@@ -105,7 +106,8 @@
   "slides": {
     "total": {
       "eyebrow": "This year you wrote",
-      "daysOnAir": "days active",
+      "daysOnAir_one": "day active",
+      "daysOnAir_other": "days active",
       "avgPerDay": "per day on average",
       "comparisonTimes": "That's like {{formattedRatio}}× {{book}}",
       "comparisonPagesSentence_one": "About {{formattedCount}} printed page",
@@ -181,7 +183,8 @@
       "sub": "direct replies to each other",
       "graphAria": "Reply graph",
       "duoTitle": "Duo of the year",
-      "duoMeta": "{{formattedTotal}} replies to each other ({{formattedA}} / {{formattedB}})"
+      "duoMeta_one": "{{formattedTotal}} reply to each other ({{formattedA}} / {{formattedB}})",
+      "duoMeta_other": "{{formattedTotal}} replies to each other ({{formattedA}} / {{formattedB}})"
     },
     "reviver": {
       "pill": "SILENCE",
@@ -201,7 +204,8 @@
     },
     "summary": {
       "localBadge": "100% LOCAL",
-      "daysAbbr": "{{formattedCount}} days",
+      "daysAbbr_one": "{{formattedCount}} day",
+      "daysAbbr_other": "{{formattedCount}} days",
       "topParticipants": "TOP PARTICIPANTS",
       "highlightCrazyDay": "Wildest day",
       "highlightVoice": "Voice & video notes",
@@ -209,7 +213,8 @@
       "highlightNightOwl": "Night owl",
       "footerLeft": "Chat year in review · {{year}}",
       "footerComparisonTimes": "{{formattedRatio}}× {{book}}",
-      "footerPagesAbbr": "~{{formattedPages}} pages"
+      "footerPagesAbbr_one": "~{{formattedPages}} page",
+      "footerPagesAbbr_other": "~{{formattedPages}} pages"
     }
   },
   "awards": {

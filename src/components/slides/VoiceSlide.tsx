@@ -86,7 +86,7 @@ export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
       ? Math.round(totalMinutes)
       : totalMinutes;
   const heroUnit = t(showSeconds ? 'slides.voice.heroSeconds' : 'slides.voice.heroMinutes', {
-    count: showSeconds ? Math.round(voice.totalSeconds) : totalMinutes,
+    count: showSeconds ? Math.round(voice.totalSeconds) : totalMinutes >= 10 ? Math.round(totalMinutes) : totalMinutes,
   });
 
   const maxPersonSec = voice.participants[0]?.totalSeconds ?? 1;
