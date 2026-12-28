@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react';
+import { useTranslation } from 'react-i18next';
 
 interface SafeNameProps {
   name: string;
@@ -15,6 +16,7 @@ const REDACT_CHARS = '████████████';
  * bar of matching visual width so the privacy mask cannot be undone in screenshots or PNGs.
  */
 export function SafeName({ name, blur = false, className, style }: SafeNameProps) {
+  const { t } = useTranslation();
   if (!blur) {
     return (
       <span className={className} style={style}>
@@ -30,7 +32,7 @@ export function SafeName({ name, blur = false, className, style }: SafeNameProps
     <span
       className={`safe-name-blurred ${className ?? ''}`}
       style={style}
-      aria-label="Скрытое имя"
+      aria-label={t('safeName.hidden')}
     >
       {masked}
     </span>

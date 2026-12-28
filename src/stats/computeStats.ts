@@ -751,7 +751,7 @@ export function computeWrappedStats(
   });
 
   // Totals & comparisons
-  const { pagesEquivalent, comparison, secondaryComparison } = getBookComparisons(
+  const { pagesEquivalent, comparison } = getBookComparisons(
     totalWords,
     totalChars
   );
@@ -771,7 +771,7 @@ export function computeWrappedStats(
   if (totalMessages > 0) availableSlides.push('summary');
 
   return {
-    chatName: meta.chatName || 'Чат Telegram',
+    chatName: meta.chatName,
     chatType: meta.chatType || 'group',
     year: acc.year,
     totalRawObjects: meta.totalRawObjects,
@@ -790,7 +790,6 @@ export function computeWrappedStats(
       peakMessagesPerMinuteOrDay: maxDayCount,
       pagesEquivalent,
       comparison,
-      secondaryComparison,
     },
     calendar,
     hours,

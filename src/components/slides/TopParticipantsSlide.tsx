@@ -1,11 +1,15 @@
 import { motion } from 'framer-motion';
 import { Crown } from 'lucide-react';
-import { formatInt, pluralizeRu } from '../../utils/format';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
+import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
 import type { SlideProps } from './TotalSlide';
 
 export function TopParticipantsSlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const top = stats.participants.slice(0, 6);
   const leader = top[0];
   const rest = top.slice(1);
@@ -23,8 +27,8 @@ export function TopParticipantsSlide({ stats, blurNames, staticMode }: SlideProp
   return (
     <div className="slide slide-top">
       <motion.div className="slide-kicker" {...anim(0.02)}>
-        <span className="slide-pill accent-coral">ТОП {top.length}</span>
-        <span className="slide-kicker-text">Кто держал чат на себе</span>
+        <span className="slide-pill accent-coral">{t('slides.top.pill', { formattedCount: formatInt(top.length, locale) })}</span>
+        <span className="slide-kicker-text">{t('slides.top.kicker')}</span>
       </motion.div>
 
       {leader && (
@@ -47,7 +51,7 @@ export function TopParticipantsSlide({ stats, blurNames, staticMode }: SlideProp
             </span>
             <span className="top-leader-count">
               <AnimatedNumber value={leader.messageCount} staticMode={staticMode} duration={1} />{' '}
-              {pluralizeRu(leader.messageCount, 'сообщение', 'сообщения', 'сообщений')}
+              {t('units.messages', { count: leader.messageCount })}
             </span>
           </div>
           <div className="top-leader-bar-track">
@@ -72,7 +76,7 @@ export function TopParticipantsSlide({ stats, blurNames, staticMode }: SlideProp
                 <span className="top-name">
                   <SafeName name={p.displayName} blur={blurNames} />
                 </span>
-                <span className="top-num">{formatInt(p.messageCount)}</span>
+                <span className="top-num">{formatInt(p.messageCount, locale)}</span>
                 <span className="top-pct">{Math.round(p.share * 100)}%</span>
               </div>
               <div className="top-bar-track">
@@ -95,13 +99,7 @@ export function TopParticipantsSlide({ stats, blurNames, staticMode }: SlideProp
 
       {stats.participants.length > top.length && (
         <motion.div className="slide-footnote" {...anim(0.65)}>
-          И ещё {stats.participants.length - top.length}{' '}
-          {pluralizeRu(
-            stats.participants.length - top.length,
-            'участник',
-            'участника',
-            'участников'
-          )}
+          {t('slides.top.andMore', { count: stats.participants.length - top.length, formattedCount: formatInt(stats.participants.length - top.length, locale) })}
         </motion.div>
       )}
     </div>

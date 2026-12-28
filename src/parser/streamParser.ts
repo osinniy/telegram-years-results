@@ -5,6 +5,16 @@ import type {
   RawTelegramMessage,
 } from '../types/telegram';
 import { extractTelegramText, normalizeEmoji } from './textExtractor';
+import type { ParseErrorCode } from '../worker/protocol';
+
+export class CodedParseError extends Error {
+  readonly code: ParseErrorCode;
+  constructor(code: ParseErrorCode) {
+    super(code);
+    this.name = 'CodedParseError';
+    this.code = code;
+  }
+}
 
 export interface StreamParseMeta {
   name: string;
@@ -404,7 +414,7 @@ export class TelegramStreamParser {
           i++;
           continue;
         }
-        throw new Error('Файл не похож на экспорт Telegram: ожидается JSON-объект в корне.');
+        throw new CodedParseError('notTelegramExport');
       }
 
       // Already exited root object
@@ -613,16 +623,14 @@ export class TelegramStreamParser {
 
   finish(): StreamParseResult {
     if (!this.sawRootObject) {
-      throw new Error('Пустой файл или некорректный JSON.');
+      throw new CodedParseError('emptyOrInvalidJson');
     }
     if (!this.sawMessagesArray) {
-      throw new Error(
-        'В файле не найден массив "messages". Убедитесь, что вы экспортировали чат из Telegram Desktop в формате JSON.'
-      );
+      throw new CodedParseError('missingMessagesArray');
     }
     this.emitMeta();
     return {
-      name: this.name || 'Чат Telegram',
+      name: this.name,
       type: this.type || 'group',
       messagesScanned: this.messagesScanned,
       messagesKept: this.messagesKept,

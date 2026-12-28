@@ -1,10 +1,10 @@
 import { generateDemoChatJson } from '../parser/demoGenerator';
-import { parseTelegramBlob, parseTelegramJsonString } from '../parser/streamParser';
+import { CodedParseError, parseTelegramBlob, parseTelegramJsonString } from '../parser/streamParser';
 import { computeWrappedStats } from '../stats/computeStats';
 import { YearAccumulator } from '../stats/yearAccumulator';
 import { DEFAULT_YEAR } from '../types/settings';
 import type { ChatMetadata } from '../types/telegram';
-import type { WorkerRequest, WorkerResponse } from './protocol';
+import type { WorkerErrorCode, WorkerRequest, WorkerResponse } from './protocol';
 
 let activeAbortController: AbortController | null = null;
 let cachedFile: File | null = null;
@@ -96,7 +96,7 @@ async function runParseSource(targetYear: number, source: { file: File } | { jso
   }
 
   const metadata: ChatMetadata = {
-    name: chatName || res.name || 'Чат Telegram',
+    name: chatName || res.name,
     type: chatType || res.type || 'group',
     totalRawObjects: res.messagesScanned,
     totalServiceSkipped: res.serviceSkipped,
@@ -136,7 +136,7 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
 
     if (req.type === 'load_demo') {
       cachedFile = null;
-      cachedDemoJson = generateDemoChatJson();
+      cachedDemoJson = generateDemoChatJson(20260401, req.locale === 'en' ? 'en' : 'ru');
       await runParseSource(req.targetYear ?? DEFAULT_YEAR, { json: cachedDemoJson });
       return;
     }
@@ -147,14 +147,14 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       } else if (cachedDemoJson) {
         await runParseSource(req.year, { json: cachedDemoJson });
       } else {
-        post({ type: 'error', message: 'Сначала загрузите файл экспорта.' });
+        post({ type: 'error', code: 'exportNotLoaded' });
       }
       return;
     }
 
     if (req.type === 'compute_stats') {
       if (!cachedAccumulator || !cachedMeta) {
-        post({ type: 'error', message: 'Данные чата ещё не загружены.' });
+        post({ type: 'error', code: 'chatDataNotLoaded' });
         return;
       }
       post({
@@ -185,7 +185,10 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
       post({ type: 'cancelled' });
       return;
     }
-    const message = err instanceof Error ? err.message : 'Не удалось обработать файл.';
-    post({ type: 'error', message });
+    const code: WorkerErrorCode =
+      err instanceof CodedParseError ? err.code : 'processingFailed';
+    const message =
+      err instanceof Error && !(err instanceof CodedParseError) ? err.message : undefined;
+    post({ type: 'error', code, message });
   }
 };

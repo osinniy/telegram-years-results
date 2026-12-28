@@ -1,11 +1,15 @@
 import { motion } from 'framer-motion';
 import { ArrowLeftRight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
 import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
 import type { SlideProps } from './TotalSlide';
 
 export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const graph = stats.replies;
   if (!graph) return null;
 
@@ -39,19 +43,19 @@ export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
   return (
     <div className="slide slide-replies">
       <motion.div className="slide-kicker" {...anim(0.02)}>
-        <span className="slide-pill accent-orange">СВЯЗИ</span>
-        <span className="slide-kicker-text">Кто кому отвечает</span>
+        <span className="slide-pill accent-orange">{t('slides.replies.pill')}</span>
+        <span className="slide-kicker-text">{t('slides.replies.kicker')}</span>
       </motion.div>
 
       <motion.div className="replies-head" {...anim(0.08)}>
         <div className="replies-big-num">
           <AnimatedNumber value={graph.totalCrossReplies} staticMode={staticMode} duration={1} />
         </div>
-        <div className="replies-sub">прямых ответов друг другу</div>
+        <div className="replies-sub">{t('slides.replies.sub')}</div>
       </motion.div>
 
       <motion.div className="replies-graph-wrap" {...anim(0.18)}>
-        <svg viewBox="0 0 360 360" className="replies-graph-svg" role="img" aria-label="Граф ответов">
+        <svg viewBox="0 0 360 360" className="replies-graph-svg" role="img" aria-label={t('slides.replies.graphAria')}>
           <circle cx={cx} cy={cy} r={radius} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="1" strokeDasharray="4 7" />
 
           {/* Curved edges drawn toward center */}
@@ -108,7 +112,7 @@ export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
                   fontFamily="JetBrains Mono, monospace"
                   fontWeight="700"
                 >
-                  {formatInt(node.total)}
+                  {formatInt(node.total, locale)}
                 </text>
                 <text
                   x={lx}
@@ -131,7 +135,7 @@ export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
       {graph.topDuo && (
         <motion.div className="duo-spotlight" {...anim(0.38)}>
           <div className="duo-label">
-            <ArrowLeftRight /> Главный дуэт года
+            <ArrowLeftRight /> {t('slides.replies.duoTitle')}
           </div>
           <div className="duo-names">
             <SafeName name={graph.topDuo.aName} blur={blurNames} />
@@ -139,8 +143,7 @@ export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
             <SafeName name={graph.topDuo.bName} blur={blurNames} />
           </div>
           <div className="duo-meta">
-            {formatInt(graph.topDuo.total)} ответов друг другу ({formatInt(graph.topDuo.aToB)} /{' '}
-            {formatInt(graph.topDuo.bToA)})
+            {t('slides.replies.duoMeta', { count: graph.topDuo.total, formattedTotal: formatInt(graph.topDuo.total, locale), formattedA: formatInt(graph.topDuo.aToB, locale), formattedB: formatInt(graph.topDuo.bToA, locale) })}
           </div>
         </motion.div>
       )}

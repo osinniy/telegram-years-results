@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChatSettings } from '../types/settings';
 import type { WrappedStats } from '../types/stats';
 import type { ChatMetadata, ParseProgress } from '../types/telegram';
-import type { WorkerRequest, WorkerResponse } from '../worker/protocol';
+import type { WorkerErrorCode, WorkerRequest, WorkerResponse } from '../worker/protocol';
+import type { SupportedLocale } from '../i18n/locale';
 
 export type WorkerStatus = 'idle' | 'parsing' | 'computing' | 'ready' | 'error';
 
@@ -14,6 +15,7 @@ export function useChatWorker() {
   const [stats, setStats] = useState<WrappedStats | null>(null);
   const [autoYearSwitchedFrom, setAutoYearSwitchedFrom] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [errorCode, setErrorCode] = useState<WorkerErrorCode | null>(null);
 
   useEffect(() => {
     const worker = new Worker(new URL('../worker/analytics.worker.ts', import.meta.url), {
@@ -32,24 +34,30 @@ export function useChatWorker() {
         setStats(null);
         setProgress(null);
         setError(null);
+        setErrorCode(null);
         setStatus('ready');
       } else if (msg.type === 'stats') {
         setStats(msg.stats);
         setProgress(null);
         setError(null);
+        setErrorCode(null);
         setStatus('ready');
       } else if (msg.type === 'cancelled') {
         setProgress(null);
+        setError(null);
+        setErrorCode(null);
         setStatus('idle');
       } else if (msg.type === 'error') {
-        setError(msg.message);
+        setErrorCode(msg.code);
+        setError(msg.message ?? null);
         setProgress(null);
         setStatus('error');
       }
     };
 
     worker.onerror = (ev) => {
-      setError(ev.message || 'Ошибка в фоновом обработчике файла.');
+      setErrorCode('workerFailed');
+      setError(ev.message || 'workerFailed');
       setProgress(null);
       setStatus('error');
     };
@@ -67,6 +75,7 @@ export function useChatWorker() {
   const loadFile = useCallback(
     (file: File, targetYear = 2026) => {
       setError(null);
+      setErrorCode(null);
       setAutoYearSwitchedFrom(null);
       setStats(null);
       setMetadata(null);
@@ -84,8 +93,9 @@ export function useChatWorker() {
   );
 
   const loadDemo = useCallback(
-    (targetYear = 2026) => {
+    (targetYear = 2026, locale: SupportedLocale = 'ru') => {
       setError(null);
+      setErrorCode(null);
       setAutoYearSwitchedFrom(null);
       setStats(null);
       setMetadata(null);
@@ -97,7 +107,7 @@ export function useChatWorker() {
         messagesKept: 0,
         phase: 'parsing',
       });
-      send({ type: 'load_demo', targetYear });
+      send({ type: 'load_demo', targetYear, locale });
     },
     [send]
   );
@@ -105,6 +115,7 @@ export function useChatWorker() {
   const switchYear = useCallback(
     (year: number) => {
       setError(null);
+      setErrorCode(null);
       setAutoYearSwitchedFrom(null);
       setStatus('parsing');
       setProgress({
@@ -122,6 +133,7 @@ export function useChatWorker() {
   const computeStats = useCallback(
     (settings: ChatSettings) => {
       setError(null);
+      setErrorCode(null);
       setStatus('computing');
       send({ type: 'compute_stats', settings });
     },
@@ -138,6 +150,7 @@ export function useChatWorker() {
     setStats(null);
     setProgress(null);
     setError(null);
+    setErrorCode(null);
     setAutoYearSwitchedFrom(null);
     setStatus('idle');
   }, [send]);
@@ -149,6 +162,7 @@ export function useChatWorker() {
     stats,
     autoYearSwitchedFrom,
     error,
+    errorCode,
     loadFile,
     loadDemo,
     switchYear,

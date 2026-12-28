@@ -1,4 +1,5 @@
 import type { RawTelegramExport, RawTelegramMessage, TelegramText } from '../types/telegram';
+import type { SupportedLocale } from '../i18n/locale';
 
 function createRng(seed: number): () => number {
   let state = seed >>> 0;
@@ -189,16 +190,120 @@ const PERSONAS: DemoPersona[] = [
   },
 ];
 
-const FORWARD_SNIPPETS = [
-  'эксклюзив инвестиции стартап раунд криптовалюта блокчейн капитализация',
-  'срочная новость аналитика прогноз котировки инфляция биржа дивиденды',
-  'мегаскидка промокод распродажа доставка купон кэшбэк',
-];
+const EN_PERSONA_TEXT: Record<string, { name: string; signatureWords: string[]; templates: string[] }> = {
+  user1001: {
+    name: 'Anna',
+    signatureWords: ['latte', 'figma', 'mockups', 'edits', 'dawn', 'croissant', 'walk', 'typography'],
+    templates: [
+      "Good morning! Grabbed a {w1} and opened {w2} — now it'll be beautiful",
+      'Tweaked the {w1}, please take a look, pulled in {w2} too',
+      'What a lovely {w1} today, let’s not sit in {w2}',
+      'Up at 7am already for {w1} and {w2} ☕',
+      'No way, {w1} really saves the day, especially when {w2} is on fire',
+      'Who’s up for {w1} before the call? Then we’ll tackle {w2}',
+    ],
+  },
+  user1002: {
+    name: 'Dima',
+    signatureWords: ['prod', 'hotfix', 'docker', 'refactoring', 'shawarma', 'logs', 'release', 'k8s'],
+    templates: [
+      'Guys, I dropped {w1} at 2am, rolling out {w2} now',
+      'Anyone know why {w1} keeps asking for {w2}?',
+      'Let me finish the {w1} and ship a proper {w2}, promise',
+      'Four hours later I realized the problem was {w1}, not {w2} 💀',
+      "Don't touch {w1} until Monday, it's fragile in there",
+      "Shipped {w1}, nothing's on fire, watching {w2}",
+    ],
+  },
+  user1002_old: {
+    name: 'Dima',
+    signatureWords: ['prod', 'shawarma', 'docker', 'hotfix'],
+    templates: [
+      'Writing from my old account, forgot the password for {w1}',
+      'Anyway, {w1} and {w2} are still on me, will forward them later',
+      'Testing the connection, ordering {w1} now',
+    ],
+  },
+  user1003: {
+    name: 'Katya',
+    signatureWords: ['no way', 'cat', 'tickets', 'vacation', "let's go", 'series', 'gig guide', 'airport'],
+    templates: [
+      "This is absolute {w1}, I even closed {w2} 😂",
+      'Stop being silent! Found cheap {w1} — {w2}?',
+      'My {w1} just judged your {w2}',
+      'Urgent question about {w1}, who is in the know?',
+      "Okay that's it, after this we grab {w1} and leave for {w2}",
+    ],
+  },
+  user1004: {
+    name: 'Max',
+    signatureWords: ['hypothesis', 'context', 'run', 'training', 'podcast', 'philosophy', 'principle', 'architecture'],
+    templates: [
+      'Important {w1}: viewed broadly, my {w2} holds a hundred percent, because a long conversation always brings clarity',
+      'After a morning {w1} I suddenly caught a thought about {w2}, let me lay it out point by point, no fuss',
+      'Any {w1} breaks against real {w2}. Heard a great episode about it, they dissected a similar story for almost an hour',
+      'Fix the {w1} and it becomes obvious {w2} matters more than it seems',
+    ],
+  },
+  user1005: {
+    name: 'Olga',
+    signatureWords: ['spreadsheet', 'budget', 'booking', 'pizza', 'revenue', 'list', 'receipt'],
+    templates: [
+      'Reconciled the {w1}, chip in for {w2}',
+      'Booked the {w1}. Who is with us?',
+      'Updated the {w1}, check the {w2}',
+      'Ordered {w1}, waiting for the transfer',
+    ],
+  },
+  user1006: {
+    name: 'Sasha',
+    signatureWords: ['board games', 'guys', 'take a look', 'racket', 'ping pong', 'Friday', 'billiards'],
+    templates: [
+      'Guys, {w1} on Saturday or forget it? {w2}',
+      'Play {w1}? I already brought {w2}',
+      'Hey, has anyone seen my {w1} message about {w2}?',
+      'Plan for {w1}: grab {w2} and relax',
+    ],
+  },
+};
+const PERSONAS_EN: DemoPersona[] = PERSONAS.map((p) => {
+  const en = EN_PERSONA_TEXT[p.id];
+  return en ? { ...p, name: en.name, signatureWords: en.signatureWords, templates: en.templates } : p;
+});
+
+const DEMO_STRINGS = {
+  ru: {
+    chatName: 'Трое в лодке, не считая дедлайна',
+    boldWords: ['супер!', 'срочно', 'обязательно', 'точно!'],
+    forwardSnippets: [
+      'эксклюзив инвестиции стартап раунд криптовалюта блокчейн капитализация',
+      'срочная новость аналитика прогноз котировки инфляция биржа дивиденды',
+      'мегаскидка промокод распродажа доставка купон кэшбэк',
+    ],
+    channelName: 'Новости дня и тренды',
+    botName: 'НапоминалкаBot',
+    botText: 'Напоминание: не забудьте обновить статусы по задачам и попить воды!',
+    newYearText: 'С наступающим 2026 годом! Надеюсь, в новом году без багов на проде',
+  },
+  en: {
+    chatName: 'Three in a Boat, Not Counting the Deadline',
+    boldWords: ['great!', 'urgent', 'definitely', 'for sure'],
+    forwardSnippets: [
+      'exclusive investments startup round cryptocurrency blockchain market cap',
+      'breaking news analytics forecast quotes inflation exchange dividends',
+      'mega sale promo code delivery coupon cashback',
+    ],
+    channelName: 'News of the Day and Trends',
+    botName: 'ReminderBot',
+    botText: 'Reminder: do not forget to update your task statuses and drink some water!',
+    newYearText: 'Happy 2026! Hoping for a bug-free prod this year',
+  },
+} as const;
 
 const REACTION_POOL = ['🔥', '😂', '❤️', '👍', '🤯', '👏', '😭', '🥰'];
 const TEXT_EMOJIS = ['😂', '🔥', '😎', '✨', '🫠', '💀', '❤️', '☕', '🥲', '🫡'];
 
-function buildDemoText(rng: () => number, persona: DemoPersona): TelegramText {
+function buildDemoText(rng: () => number, persona: DemoPersona, boldWords: readonly string[]): TelegramText {
   const w1 = pick(rng, persona.signatureWords);
   const w2 = pick(rng, persona.signatureWords.filter((w) => w !== w1));
   const raw = pick(rng, persona.templates).replace('{w1}', w1).replace('{w2}', w2);
@@ -208,7 +313,7 @@ function buildDemoText(rng: () => number, persona: DemoPersona): TelegramText {
   if (roll < 0.14) {
     return [
       raw + ' ',
-      { type: 'bold', text: pick(rng, ['супер!', 'срочно', 'обязательно', 'точно!']) },
+      { type: 'bold', text: pick(rng, boldWords) },
       ' ',
       { type: 'link', text: 'https://example.org/demo-link' },
     ];
@@ -241,7 +346,10 @@ function buildReactions(rng: () => number, forceHigh = false) {
   return reactions;
 }
 
-export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
+export function generateDemoChatExport(seed = 20260401, locale: SupportedLocale = 'ru'): RawTelegramExport {
+  const personas = locale === 'en' ? PERSONAS_EN : PERSONAS;
+  const personaById = new Map(personas.map((p) => [p.id, p]));
+  const strings = DEMO_STRINGS[locale];
   const rng = createRng(seed);
   const messages: RawTelegramMessage[] = [];
   let nextId = 100;
@@ -253,7 +361,7 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
     '2025-12-31T23:55:10',
   ];
   for (const iso of late2025) {
-    const persona = pick(rng, PERSONAS.slice(0, 4));
+    const persona = pick(rng, personas.slice(0, 4));
     const ms = Date.parse(`${iso}Z`);
     messages.push({
       id: nextId++,
@@ -262,7 +370,7 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
       date_unixtime: String(Math.floor(ms / 1000)),
       from: persona.name,
       from_id: persona.id,
-      text: 'С наступающим 2026 годом! Надеюсь, в новом году без багов на проде',
+      text: strings.newYearText,
     });
   }
 
@@ -272,13 +380,13 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
     type: 'service',
     date: '2026-01-01T00:00:05',
     date_unixtime: String(Math.floor(Date.parse('2026-01-01T00:00:05Z') / 1000)),
-    actor: 'Аня',
+    actor: personaById.get('user1001')!.name,
     actor_id: 'user1001',
     action: 'pin_message',
   });
 
   const weightedPool: DemoPersona[] = [];
-  for (const p of PERSONAS) {
+  for (const p of personas) {
     for (let i = 0; i < p.weight; i++) weightedPool.push(p);
   }
 
@@ -314,9 +422,9 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
     for (let m = 0; m < dailyCount; m++) {
       let persona: DemoPersona;
       if (isCraziest && m === 40) {
-        persona = PERSONAS[1]; // Dima causes outage drama
+        persona = personas[1]; // Dima causes outage drama
       } else if (m === 0 && prevWasQuiet && rng() < 0.55) {
-        persona = PERSONAS[3]; // Katya frequently revives after quiet gaps
+        persona = personas[3]; // Katya frequently revives after quiet gaps
       } else {
         persona = pick(rng, weightedPool);
       }
@@ -359,8 +467,8 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
       }
 
       if (roll < persona.forwardChance) {
-        baseMsg.forwarded_from = 'Новости дня и тренды';
-        baseMsg.text = pick(rng, FORWARD_SNIPPETS);
+        baseMsg.forwarded_from = strings.channelName;
+        baseMsg.text = pick(rng, strings.forwardSnippets);
       } else if (roll < persona.forwardChance + persona.stickerChance) {
         baseMsg.media_type = 'sticker';
         baseMsg.sticker_emoji = pick(rng, persona.stickers);
@@ -388,9 +496,9 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
           persona.photoChance
       ) {
         baseMsg.photo = '(File not included. Change data exporting settings to download.)';
-        baseMsg.text = buildDemoText(rng, persona);
+        baseMsg.text = buildDemoText(rng, persona, strings.boldWords);
       } else {
-        baseMsg.text = buildDemoText(rng, persona);
+        baseMsg.text = buildDemoText(rng, persona, strings.boldWords);
       }
 
       const reactions = buildReactions(rng, isCraziest && rng() < 0.25);
@@ -408,7 +516,7 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
 
     // Add occasional Sasha unanswered message right before bedtime gap (guaranteed >= 7h quiet!)
     if (!isCraziest && rng() < 0.26) {
-      const sasha = PERSONAS[6];
+      const sasha = personas[6];
       const d = new Date(yearStart + dayOffset * 86400 * 1000);
       d.setUTCHours(23, 48 + Math.floor(rng() * 10), Math.floor(rng() * 60), 0);
       messages.push({
@@ -433,9 +541,9 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
         type: 'message',
         date: formatLocalIso(d),
         date_unixtime: String(Math.floor(d.getTime() / 1000)),
-        from: 'НапоминалкаBot',
+        from: strings.botName,
         from_id: 'user9999',
-        text: 'Напоминание: не забудьте обновить статусы по задачам и попить воды!',
+        text: strings.botText,
       });
     }
 
@@ -448,7 +556,7 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
         type: 'service',
         date: formatLocalIso(d),
         date_unixtime: String(Math.floor(d.getTime() / 1000)),
-        actor: 'Катя',
+        actor: personaById.get('user1003')!.name,
         actor_id: 'user1003',
         action: 'edit_group_title',
       });
@@ -464,7 +572,7 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
     type: 'message',
     date: '2026-08-14T22:18:00',
     date_unixtime: String(Math.floor(Date.parse('2026-08-14T22:18:00Z') / 1000)),
-    from: 'Дима',
+    from: personaById.get('user1002')!.name,
     from_id: 'user1002',
     media_type: 'voice_message',
     duration_seconds: 347,
@@ -480,13 +588,13 @@ export function generateDemoChatExport(seed = 20260401): RawTelegramExport {
   messages.sort((a, b) => Number(a.date_unixtime ?? 0) - Number(b.date_unixtime ?? 0));
 
   return {
-    name: 'Трое в лодке, не считая дедлайна',
+    name: strings.chatName,
     type: 'private_supergroup',
     id: 202600042,
     messages,
   };
 }
 
-export function generateDemoChatJson(seed = 20260401): string {
-  return JSON.stringify(generateDemoChatExport(seed));
+export function generateDemoChatJson(seed = 20260401, locale: SupportedLocale = 'ru'): string {
+  return JSON.stringify(generateDemoChatExport(seed, locale));
 }

@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import { Flame } from 'lucide-react';
-import { formatDateRu, formatInt, MONTHS_SHORT, pluralizeRu } from '../../utils/format';
+import { Trans, useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
+import { formatDate, formatInt, formatMonthShort } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
 import type { SlideProps } from './TotalSlide';
@@ -16,6 +18,8 @@ function getHeatColor(count: number, max: number): string {
 }
 
 export function CalendarSlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const cal = stats.calendar;
   if (!cal) return null;
 
@@ -32,7 +36,7 @@ export function CalendarSlide({ stats, blurNames, staticMode }: SlideProps) {
     const col = Math.floor(absIdx / 7);
     const row = absIdx % 7;
     if (day.month !== prevMonth) {
-      monthCols.push({ col, label: MONTHS_SHORT[day.month - 1] });
+      monthCols.push({ col, label: formatMonthShort(day.month - 1, locale) });
       prevMonth = day.month;
     }
     cells.push({
@@ -76,45 +80,48 @@ export function CalendarSlide({ stats, blurNames, staticMode }: SlideProps) {
   return (
     <div className="slide slide-calendar">
       <motion.div className="slide-kicker" {...anim(0.02)}>
-        <span className="slide-pill accent-lime">ПУЛЬС {cal.year}</span>
-        <span className="slide-kicker-text">Каждый день года</span>
+        <span className="slide-pill accent-lime">{t('slides.calendar.pill', { year: cal.year })}</span>
+        <span className="slide-kicker-text">{t('slides.calendar.kicker')}</span>
       </motion.div>
 
       <motion.h2 className="slide-headline" {...anim(0.08)}>
-        Самый безумный
+        {t('slides.calendar.headlineLine1')}
         <br />
-        день года
+        {t('slides.calendar.headlineLine2')}
       </motion.h2>
 
       <motion.div className="crazy-day-card" {...anim(0.16)}>
         <div className="crazy-day-date">
           <Flame className="crazy-flame" />
-          <span>{formatDateRu(cal.craziestDay.dateKey)}</span>
+          <span>{formatDate(cal.craziestDay.dateKey, locale)}</span>
         </div>
         <div className="crazy-day-num">
           <AnimatedNumber value={cal.craziestDay.count} staticMode={staticMode} duration={1.1} />
           <span className="crazy-day-unit">
-            {pluralizeRu(cal.craziestDay.count, 'сообщение', 'сообщения', 'сообщений')}
+            {t('units.messages', { count: cal.craziestDay.count })}
           </span>
         </div>
         <div className="crazy-day-meta">
-          В <strong>{cal.craziestDay.multiplier.toLocaleString('ru-RU')}×</strong> больше обычного
-          дня
+          <Trans
+            i18nKey="slides.calendar.crazyDayMeta"
+            parent={null}
+            components={{ strong: <strong /> }}
+            values={{ formattedMultiplier: cal.craziestDay.multiplier.toLocaleString(locale) }}
+          />
           {cal.craziestDay.topAuthorName && (
             <>
-              {' '}
-              · Главный:{' '}
+              {' · '}{t('slides.calendar.crazyDayTopAuthorLabel')}{' '}
               <strong>
                 <SafeName name={cal.craziestDay.topAuthorName} blur={blurNames} />
               </strong>{' '}
-              ({formatInt(cal.craziestDay.topAuthorCount)})
+              ({formatInt(cal.craziestDay.topAuthorCount, locale)})
             </>
           )}
         </div>
       </motion.div>
 
       <motion.div className="heatmap-wrap" {...anim(0.28)}>
-        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="heatmap-svg" role="img" aria-label="Календарь активности">
+        <svg viewBox={`0 0 ${svgW} ${svgH}`} className="heatmap-svg" role="img" aria-label={t('slides.calendar.heatmapAria')}>
           {monthCols.map((m, idx) =>
             idx % 2 === 0 ? (
               <text
@@ -151,14 +158,14 @@ export function CalendarSlide({ stats, blurNames, staticMode }: SlideProps) {
             <AnimatedNumber value={cal.longestStreakDays} staticMode={staticMode} duration={0.85} />
           </span>
           <span className="calendar-stat-lbl">
-            {pluralizeRu(cal.longestStreakDays, 'день подряд', 'дня подряд', 'дней подряд')}
-            {cal.streakStart && cal.streakEnd ? ` · ${formatDateRu(cal.streakStart)}` : ''}
+            {t('slides.calendar.streakUnit', { count: cal.longestStreakDays })}
+            {cal.streakStart && cal.streakEnd ? ` · ${formatDate(cal.streakStart, locale)}` : ''}
           </span>
         </div>
         <div className="calendar-stat-pill">
-          <span className="calendar-stat-val">{MONTHS_SHORT[peakMonthIdx].toUpperCase()}</span>
+          <span className="calendar-stat-val">{formatMonthShort(peakMonthIdx, locale).toUpperCase()}</span>
           <span className="calendar-stat-lbl">
-            пик года · {formatInt(monthTotals[peakMonthIdx])}
+            {t('slides.calendar.peakYear', { formattedCount: formatInt(monthTotals[peakMonthIdx], locale) })}
           </span>
         </div>
       </motion.div>

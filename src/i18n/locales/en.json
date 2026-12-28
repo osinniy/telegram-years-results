@@ -1,0 +1,297 @@
+{
+  "meta": {
+    "title": "Telegram Chat Wrapped 2026 — your year in Telegram, online",
+    "description": "Your Telegram chat year in review (Spotify Wrapped for Telegram) for 2026. Upload result.json from Telegram Desktop and get 11 animated slides exported as PNG 1080×1920. 100% local in your browser, no backend."
+  },
+  "common": {
+    "language": "Language",
+    "telegramChat": "Telegram chat",
+    "botTag": "BOT",
+    "wrappedYear": "WRAPPED {{year}}",
+    "cancel": "Cancel"
+  },
+  "units": {
+    "messages_one": "message",
+    "messages_other": "messages",
+    "words_one": "word",
+    "words_other": "words",
+    "reactions_one": "reaction",
+    "reactions_other": "reactions"
+  },
+  "errors": {
+    "notTelegramExport": "This file doesn't look like a Telegram export: a JSON object is expected at the root.",
+    "emptyOrInvalidJson": "Empty file or invalid JSON.",
+    "missingMessagesArray": "No \"messages\" array found in this file. Make sure you exported the chat from Telegram Desktop in JSON format.",
+    "exportNotLoaded": "Upload an export file first.",
+    "chatDataNotLoaded": "Chat data hasn't been loaded yet.",
+    "processingFailed": "Could not process the file.",
+    "workerFailed": "Something went wrong in the background file processor.",
+    "pngExportFailed": "Couldn't save the PNG. Please try again."
+  },
+  "upload": {
+    "titleLine1": "Your year in",
+    "titleAccent": "numbers",
+    "subtitle": "Turn <code>result.json</code> from Telegram into a slide story you'll want to share back to the chat.",
+    "dropzoneAria": "Upload result.json",
+    "computingPhase": "Crunching the stats…",
+    "parsingPhase": "Streaming through the file…",
+    "preparingData": "Preparing data",
+    "messagesKeptAbbr": "{{formattedCount}} msgs",
+    "dropzoneTitle": "Drop result.json here",
+    "dropzoneHint": "or click to choose a file · 200+ MB without freezing",
+    "demoButton": "View with demo data",
+    "privacyNote": "100% local in your browser. Your messages never leave this device — no backend, no analytics.",
+    "guideAria": "How to export a chat",
+    "guideTitle": "How to export result.json from Telegram Desktop",
+    "guideStep1": "Open the chat → menu <strong>⋮</strong> → <strong>Export chat history</strong>.",
+    "guideStep2": "Uncheck photos/videos (to keep the file light) and pick <strong>JSON</strong> as the format.",
+    "guideStep3": "Click <strong>Export</strong> and upload the resulting <code>result.json</code> above.",
+    "guideMacosNote": "<strong>macOS:</strong> you need <strong>Telegram Desktop</strong> from <a>desktop.telegram.org</a>, not the Mac App Store version — it often has no JSON option and exports <code>messages.html</code> instead."
+  },
+  "setup": {
+    "otherFile": "Different file",
+    "stepBadge": "Step 2 of 2",
+    "metaMessages_one": "{{formattedCount}} message in {{year}}",
+    "metaMessages_other": "{{formattedCount}} messages in {{year}}",
+    "metaAccounts_one": "{{formattedCount}} account",
+    "metaAccounts_other": "{{formattedCount}} accounts",
+    "metaSkipped_one": " · {{formattedCount}} service message skipped",
+    "metaSkipped_other": " · {{formattedCount}} service messages skipped",
+    "yearSwitchNote": "No messages found for {{fromYear}}, so the most recent year in the file was selected — <strong>{{year}}</strong>.",
+    "yearGroupAria": "Choose year",
+    "mergeDuplicates": "Merge duplicates ({{formattedCount}})",
+    "hideBots": "Hide bots ({{formattedCount}})",
+    "botsHidden": "Bots hidden",
+    "blurOn": "Names blurred",
+    "blurOff": "Blur names",
+    "mergedTag": "{{formattedCount}} accts",
+    "messagesAbbr": "{{formattedCount}} msgs",
+    "showParticipant": "Show participant",
+    "hideParticipant": "Hide participant",
+    "nicknamePlaceholder": "Nickname (default: {{name}})",
+    "mergeParticipantAria": "Merge {{name}} with another participant",
+    "mergeWith": "Merge with…",
+    "cancelMerge": "Cancel",
+    "unmergeTitle": "Unmerge",
+    "unmerge": "Unmerge",
+    "computing": "Crunching the year…",
+    "buildCta": "Build my year in review"
+  },
+  "story": {
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "slidesAria": "Slides",
+    "slideAria": "Slide {{index}}: {{label}}",
+    "participantSettings": "Participant settings",
+    "showNames": "Show names",
+    "blurNames": "Blur names",
+    "saveSlidePng": "Save slide as PNG 1080×1920",
+    "bottomHint": "Tap, swipe, or ← → to navigate",
+    "exporting": "Saving…",
+    "exportPng": "PNG 1080×1920"
+  },
+  "slideLabels": {
+    "total": "Scale",
+    "top": "Leaders",
+    "calendar": "Calendar",
+    "hours": "Rhythm",
+    "words": "Words",
+    "media": "Emoji",
+    "voice": "Voice",
+    "replies": "Connections",
+    "reviver": "Silence",
+    "awards": "Awards",
+    "summary": "Summary"
+  },
+  "slides": {
+    "total": {
+      "eyebrow": "This year you wrote",
+      "daysOnAir_one": "day active",
+      "daysOnAir_other": "days active",
+      "avgPerDay": "per day on average",
+      "comparisonTimes": "That's like {{formattedRatio}}× {{book}}",
+      "comparisonPagesSentence_one": "About {{formattedCount}} printed page",
+      "comparisonPagesSentence_other": "About {{formattedCount}} printed pages",
+      "pagesEquivalentLine_one": "{{author}} · ~{{formattedPages}} page",
+      "pagesEquivalentLine_other": "{{author}} · ~{{formattedPages}} pages",
+      "forwardedFootnote_one": "{{formattedCount}} forwarded message excluded from word stats",
+      "forwardedFootnote_other": "{{formattedCount}} forwarded messages excluded from word stats"
+    },
+    "top": {
+      "pill": "TOP {{formattedCount}}",
+      "kicker": "Who carried this chat",
+      "andMore_one": "And {{formattedCount}} more participant",
+      "andMore_other": "And {{formattedCount}} more participants"
+    },
+    "calendar": {
+      "pill": "PULSE {{year}}",
+      "kicker": "Every day of the year",
+      "headlineLine1": "The wildest",
+      "headlineLine2": "day of the year",
+      "crazyDayMeta": "<strong>{{formattedMultiplier}}×</strong> more than a usual day",
+      "crazyDayTopAuthorLabel": "Top poster:",
+      "heatmapAria": "Activity calendar",
+      "streakUnit_one": "day in a row",
+      "streakUnit_other": "days in a row",
+      "peakYear": "peak of the year · {{formattedCount}}"
+    },
+    "hours": {
+      "pill": "24 HOURS",
+      "kicker": "The chat's biorhythm",
+      "peakHourLabel": "Loudest hour",
+      "peakCountAbbr": "msgs in this hour",
+      "clockAria": "Activity clock",
+      "after18": "after 18:00",
+      "nightOwlTag": "Night owl",
+      "nightOwlStat": "{{formattedCount}} at night · {{pct}}%",
+      "earlyBirdTag": "Early bird",
+      "earlyBirdStat": "{{formattedCount}} in the morning · {{pct}}%"
+    },
+    "words": {
+      "titleLine1": "Signature",
+      "titleLine2": "words of the year",
+      "subtitle": "Only their own little words",
+      "footnote": "Words each person uses noticeably more than the rest · forwards excluded"
+    },
+    "media": {
+      "pill": "EMOTIONS",
+      "kicker": "Stickers, emoji and reactions",
+      "heroSub": "emotions sent and received",
+      "topReactions": "Top reactions",
+      "favoriteStickers": "Favorite stickers",
+      "textEmojis": "Emoji in text",
+      "stickerMasterLabel": "Sticker master:"
+    },
+    "voice": {
+      "commentaryAlmostHours_one": "Almost {{formattedCount}} hour. You could have written instead.",
+      "commentaryAlmostHours_other": "Almost {{formattedCount}} hours. You could have written instead.",
+      "commentaryPodcastSeason": "{{duration}} — that's a whole podcast season.",
+      "commentaryLiveVoice": "{{duration}} of live voice.",
+      "commentaryShort": "{{duration}} — short and to the point.",
+      "heroSeconds_one": "second of voice",
+      "heroSeconds_other": "seconds of voice",
+      "heroMinutes_one": "minute of voice",
+      "heroMinutes_other": "minutes of voice",
+      "breakdownVoice": "Voice messages {{formattedCount}} · {{duration}}",
+      "breakdownVideoNotes": "Video notes {{formattedCount}} · {{duration}}",
+      "longestVideoNoteLabel": "Longest video note:",
+      "longestVoiceLabel": "Longest voice message:"
+    },
+    "replies": {
+      "pill": "CONNECTIONS",
+      "kicker": "Who replies to whom",
+      "sub": "direct replies to each other",
+      "graphAria": "Reply graph",
+      "duoTitle": "Duo of the year",
+      "duoMeta_one": "{{formattedTotal}} reply to each other ({{formattedA}} / {{formattedB}})",
+      "duoMeta_other": "{{formattedTotal}} replies to each other ({{formattedA}} / {{formattedB}})"
+    },
+    "reviver": {
+      "pill": "SILENCE",
+      "kicker": "Pauses of {{hours}}+ hours",
+      "reviverTag": "Revives the chat",
+      "revivalsUnit_one": "return from silence",
+      "revivalsUnit_other": "returns from silence",
+      "gapRecord": "Longest pause: <strong>{{formattedHours}}h</strong> of silence",
+      "ignoredTag": "Most often ignored",
+      "ignoredStat": "of their messages went unanswered ({{formattedIgnored}} of {{formattedEligible}})",
+      "footnote": "{{formattedTotal}} long pauses in total ({{threshold}}+ h without messages)"
+    },
+    "awards": {
+      "kicker": "Awards {{year}}",
+      "titleLine1": "Who became",
+      "titleLine2": "what in this chat"
+    },
+    "summary": {
+      "localBadge": "100% LOCAL",
+      "daysAbbr_one": "{{formattedCount}} day",
+      "daysAbbr_other": "{{formattedCount}} days",
+      "topParticipants": "TOP PARTICIPANTS",
+      "highlightCrazyDay": "Wildest day",
+      "highlightVoice": "Voice & video notes",
+      "highlightTopReaction": "Top reaction",
+      "highlightNightOwl": "Night owl",
+      "footerLeft": "Chat year in review · {{year}}",
+      "footerComparisonTimes": "{{formattedRatio}}× {{book}}",
+      "footerPagesAbbr_one": "~{{formattedPages}} page",
+      "footerPagesAbbr_other": "~{{formattedPages}} pages"
+    }
+  },
+  "awards": {
+    "monopolist": {
+      "title": "Airwaves monopolist",
+      "subtitle_one": "{{formattedCount}} message — {{sharePct}}% of the whole chat",
+      "subtitle_other": "{{formattedCount}} messages — {{sharePct}}% of the whole chat"
+    },
+    "voice_lord": {
+      "title": "Podcaster of the year",
+      "subtitle": "{{duration}} of audio and video notes"
+    },
+    "circle_director": {
+      "title": "Video-note director",
+      "subtitle_one": "{{formattedCount}} video note totalling {{duration}}",
+      "subtitle_other": "{{formattedCount}} video notes totalling {{duration}}"
+    },
+    "night_owl": {
+      "title": "Night philosopher",
+      "subtitle_one": "{{formattedCount}} message between 00:00 and 06:00 ({{sharePct}}%)",
+      "subtitle_other": "{{formattedCount}} messages between 00:00 and 06:00 ({{sharePct}}%)"
+    },
+    "early_bird": {
+      "title": "Ambassador of dawn",
+      "subtitle_one": "{{formattedCount}} message between 06:00 and 11:00 ({{sharePct}}%)",
+      "subtitle_other": "{{formattedCount}} messages between 06:00 and 11:00 ({{sharePct}}%)"
+    },
+    "sticker_king": {
+      "title": "Lord of stickers",
+      "subtitle_one": "{{formattedCount}} sticker this year",
+      "subtitle_other": "{{formattedCount}} stickers this year"
+    },
+    "reviver": {
+      "title": "Silence reviver",
+      "subtitle_one": "{{formattedCount}} return after {{threshold}}+ hours of silence",
+      "subtitle_other": "{{formattedCount}} returns after {{threshold}}+ hours of silence"
+    },
+    "ignored": {
+      "title": "Voice into the void",
+      "subtitle": "{{ignoredPct}}% of messages went unanswered ({{formattedIgnored}} of {{formattedEligible}})"
+    },
+    "essayist": {
+      "title": "Longread author",
+      "subtitle_one": "On average {{formattedAvg}} word in a single message",
+      "subtitle_other": "On average {{formattedAvg}} words in a single message"
+    },
+    "laconic": {
+      "title": "Sniper of brevity",
+      "subtitle_one": "Just {{formattedAvg}} word per message — strictly to the point",
+      "subtitle_other": "Just {{formattedAvg}} words per message — strictly to the point"
+    },
+    "forwarder": {
+      "title": "Chief reposter",
+      "subtitle": "Forwarded posts and news: {{formattedCount}}"
+    },
+    "reaction_magnet": {
+      "title": "Soul of reactions",
+      "subtitle_one": "{{formattedCount}} reaction received ({{formattedAvg}} per message)",
+      "subtitle_other": "{{formattedCount}} reactions received ({{formattedAvg}} per message)"
+    }
+  },
+  "books": {
+    "one_onegin": { "label": "\"Eugene Onegin\"", "author": "A. S. Pushkin" },
+    "heart_of_a_dog": { "label": "\"Heart of a Dog\"", "author": "M. Bulgakov" },
+    "little_prince": { "label": "\"The Little Prince\"", "author": "A. de Saint-Exupéry" },
+    "master_and_margarita": { "label": "\"The Master and Margarita\"", "author": "M. Bulgakov" },
+    "war_and_peace": { "label": "\"War and Peace\"", "author": "L. Tolstoy" },
+    "pages": { "label": "printed pages", "author": "at 1,800 characters per page" }
+  },
+  "mediaSnippets": {
+    "voiceMessage": "Voice message",
+    "videoNote": "Video note",
+    "sticker": "Sticker {{emoji}}",
+    "photo": "Photo",
+    "message": "Message"
+  },
+  "safeName": {
+    "hidden": "Hidden name"
+  }
+}

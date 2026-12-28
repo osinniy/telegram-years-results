@@ -15,7 +15,10 @@ import {
   Sunrise,
   Zap,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
 import { SafeName } from '../SafeName';
+import { awardCopy } from './awardCopy';
 import type { SlideProps } from './TotalSlide';
 
 interface LinearIconProps {
@@ -41,6 +44,8 @@ const AWARD_ICON_MAP: Record<string, ComponentType<LinearIconProps>> = {
 };
 
 export function AwardsSlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const awards = stats.awards.slice(0, 8);
   if (awards.length === 0) return null;
 
@@ -56,16 +61,18 @@ export function AwardsSlide({ stats, blurNames, staticMode }: SlideProps) {
   return (
     <div className="ed-slide ed-awards">
       <motion.header className="ed-awards-header" {...anim(0.02)}>
-        <span className="ed-awards-kicker">Звания {stats.year}</span>
+        <span className="ed-awards-kicker">{t('slides.awards.kicker', { year: stats.year })}</span>
         <h2 className="ed-awards-title">
-          Кто кем стал
-          <br />в этом чате
+          {t('slides.awards.titleLine1')}
+          <br />
+          {t('slides.awards.titleLine2')}
         </h2>
       </motion.header>
 
       <div className="ed-awards-list">
         {awards.map((award, idx) => {
           const IconComponent = AWARD_ICON_MAP[award.id] ?? AwardFallbackIcon;
+          const copy = awardCopy(award, (key, opts) => t(key, opts as never) as unknown as string, locale);
           return (
             <motion.div
               className={`ed-award-row ${idx < awards.length - 1 ? 'has-divider' : ''}`}
@@ -78,8 +85,8 @@ export function AwardsSlide({ stats, blurNames, staticMode }: SlideProps) {
                 style={{ color: award.color }}
               />
               <div className="ed-award-copy">
-                <div className="ed-award-title">{award.title}</div>
-                <div className="ed-award-reason">{award.subtitle}</div>
+                <div className="ed-award-title">{copy.title}</div>
+                <div className="ed-award-reason">{copy.subtitle}</div>
               </div>
               <div className="ed-award-winner" style={{ color: award.color }}>
                 <SafeName name={award.participantName} blur={blurNames} />

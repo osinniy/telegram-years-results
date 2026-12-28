@@ -27,13 +27,18 @@ export interface ParticipantSummary {
   color: string;
 }
 
+export type BookId = 'one_onegin' | 'heart_of_a_dog' | 'little_prince' | 'master_and_margarita' | 'war_and_peace' | 'pages';
+
 export interface BookComparison {
-  label: string;
-  author: string;
-  count: number; // e.g. 1.4
+  bookId: BookId;
+  count: number; // ratio for 'times', pagesEquivalent for 'pages'
   unit: 'times' | 'pages';
-  explanation: string;
 }
+
+export type MediaSnippet =
+  | { kind: 'text'; text: string }
+  | { kind: 'voiceMessage' | 'videoNote' | 'photo' | 'message' }
+  | { kind: 'sticker'; emoji: string };
 
 export interface TotalStats {
   totalMessages: number;
@@ -47,7 +52,6 @@ export interface TotalStats {
   peakMessagesPerMinuteOrDay: number;
   pagesEquivalent: number;
   comparison: BookComparison;
-  secondaryComparison: BookComparison | null;
 }
 
 export interface CalendarDay {
@@ -151,7 +155,7 @@ export interface MediaEmojiStats {
     authorName: string;
     dateKey: string;
     reactionsCount: number;
-    snippet: string;
+    snippet: MediaSnippet;
   } | null;
 }
 
@@ -233,10 +237,11 @@ export interface ReviverIgnoredStats {
   }>;
 }
 
+export type AwardParams = Record<string, number>;
+export type AwardId = 'monopolist' | 'voice_lord' | 'circle_director' | 'night_owl' | 'early_bird' | 'sticker_king' | 'reviver' | 'ignored' | 'essayist' | 'laconic' | 'forwarder' | 'reaction_magnet';
 export interface Award {
-  id: string;
-  title: string;
-  subtitle: string; // concise explanation of why awarded, strictly using real numbers
+  id: AwardId;
+  params: AwardParams;
   emoji: string;
   participantId: string;
   participantName: string;

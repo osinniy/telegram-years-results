@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  AlertCircle,
   ArrowLeft,
   ArrowRight,
   Bot,
@@ -12,13 +13,19 @@ import {
 } from 'lucide-react';
 import type { ChatSettings } from '../types/settings';
 import type { ChatMetadata } from '../types/telegram';
-import { formatInt, pluralizeRu } from '../utils/format';
+import { Trans, useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../i18n/locale';
+import type { WorkerErrorCode } from '../worker/protocol';
+import { formatInt } from '../utils/format';
+import { LanguageSwitcher } from './LanguageSwitcher';
 
 interface SetupScreenProps {
   metadata: ChatMetadata;
   settings: ChatSettings;
   autoYearSwitchedFrom: number | null;
   isComputing: boolean;
+  error: string | null;
+  errorCode: WorkerErrorCode | null;
   onChangeSettings: (next: ChatSettings) => void;
   onSwitchYear: (year: number) => void;
   onBuildWrapped: () => void;
@@ -40,11 +47,15 @@ export function SetupScreen({
   settings,
   autoYearSwitchedFrom,
   isComputing,
+  error,
+  errorCode,
   onChangeSettings,
   onSwitchYear,
   onBuildWrapped,
   onBackToUpload,
 }: SetupScreenProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const hiddenSet = useMemo(() => new Set(settings.hiddenIds), [settings.hiddenIds]);
 
   const [mergingSourceId, setMergingSourceId] = useState<string | null>(null);
@@ -202,6 +213,8 @@ export function SetupScreen({
     onChangeSettings({ ...settings, mergeMap: nextMerge });
   };
 
+  const yearCount = metadata.availableYears.find((y) => y.year === metadata.selectedYear)?.count ?? 0;
+
   return (
     <div className="setup-shell">
       <div className="setup-ambient" aria-hidden="true" />
@@ -214,33 +227,30 @@ export function SetupScreen({
       >
         <div className="setup-header">
           <button type="button" className="btn-ghost" onClick={onBackToUpload}>
-            <ArrowLeft size={17} /> Другой файл
+            <ArrowLeft size={17} /> {t('setup.otherFile')}
           </button>
-          <span className="setup-badge">Шаг 2 из 2</span>
+          <span className="setup-badge">{t('setup.stepBadge')}</span>
+          <LanguageSwitcher />
         </div>
 
-        <h1 className="setup-title">{metadata.name}</h1>
+        <h1 className="setup-title">{metadata.name || t('common.telegramChat')}</h1>
         <p className="setup-meta">
-          {formatInt(
-            metadata.availableYears.find((y) => y.year === metadata.selectedYear)?.count ?? 0
-          )}{' '}
-          сообщений за {metadata.selectedYear} год ·{' '}
-          {formatInt(metadata.participants.length)}{' '}
-          {pluralizeRu(metadata.participants.length, 'аккаунт', 'аккаунта', 'аккаунтов')}
+          {t('setup.metaMessages', { count: yearCount, formattedCount: formatInt(yearCount, locale), year: metadata.selectedYear })}
+          {' · '}
+          {t('setup.metaAccounts', { count: metadata.participants.length, formattedCount: formatInt(metadata.participants.length, locale) })}
           {metadata.totalServiceSkipped > 0
-            ? ` · пропущено ${formatInt(metadata.totalServiceSkipped)} служебных`
+            ? t('setup.metaSkipped', { count: metadata.totalServiceSkipped, formattedCount: formatInt(metadata.totalServiceSkipped, locale) })
             : ''}
         </p>
 
         {autoYearSwitchedFrom !== null && (
           <div className="setup-note">
-            За {autoYearSwitchedFrom} год сообщений не нашлось, поэтому выбран самый свежий год
-            в файле — <strong>{metadata.selectedYear}</strong>.
+            <Trans i18nKey="setup.yearSwitchNote" parent={null} components={{ strong: <strong /> }} values={{ fromYear: autoYearSwitchedFrom, year: metadata.selectedYear }} />
           </div>
         )}
 
         {metadata.availableYears.length > 1 && (
-          <div className="year-pills" role="group" aria-label="Выбор года">
+          <div className="year-pills" role="group" aria-label={t('setup.yearGroupAria')}>
             {metadata.availableYears.slice(0, 6).map((y) => (
               <button
                 key={y.year}
@@ -252,7 +262,7 @@ export function SetupScreen({
                   onSwitchYear(y.year);
                 }}
               >
-                {y.year} <span>{formatInt(y.count)}</span>
+                {y.year} <span>{formatInt(y.count, locale)}</span>
               </button>
             ))}
           </div>
@@ -263,7 +273,7 @@ export function SetupScreen({
           {duplicateSuggestions.length > 0 && (
             <button type="button" className="chip-action suggest" onClick={mergeAllSuggestions}>
               <Merge size={15} />
-              Объединить дубли ({duplicateSuggestions.length})
+              {t('setup.mergeDuplicates', { formattedCount: formatInt(duplicateSuggestions.length, locale) })}
             </button>
           )}
           {botIds.length > 0 && (
@@ -273,7 +283,7 @@ export function SetupScreen({
               onClick={() => toggleHideGroup(botIds, !allBotsHidden)}
             >
               <Bot size={15} />
-              {allBotsHidden ? 'Боты скрыты' : `Скрыть ботов (${botIds.length})`}
+              {allBotsHidden ? t('setup.botsHidden') : t('setup.hideBots', { formattedCount: formatInt(botIds.length, locale) })}
             </button>
           )}
           <button
@@ -282,13 +292,14 @@ export function SetupScreen({
             onClick={() => onChangeSettings({ ...settings, blurNames: !settings.blurNames })}
           >
             {settings.blurNames ? <EyeOff size={15} /> : <Eye size={15} />}
-            {settings.blurNames ? 'Имена заблюрены' : 'Блюр имён'}
+            {settings.blurNames ? t('setup.blurOn') : t('setup.blurOff')}
           </button>
         </div>
 
         <div className="participants-list">
           {groups.map((group) => {
             const isMerged = group.rawMembers.length > 1;
+            const total = group.rawMembers.reduce((sum, m) => sum + m.messageCount, 0);
             const isMergingThis = activeMergingSourceId === group.canonicalId;
             const rawIds = group.rawMembers.map((m) => m.fromId);
             return (
@@ -300,25 +311,22 @@ export function SetupScreen({
                   <div className="participant-info">
                     <div className="participant-name-line">
                       <span className="participant-orig">{group.primaryName}</span>
-                      {group.hasBot && <span className="tag-bot">BOT</span>}
+                      {group.hasBot && <span className="tag-bot">{t('common.botTag')}</span>}
                       {isMerged && (
                         <span className="tag-merged">
-                          <Merge size={11} /> {group.rawMembers.length} акк.
+                          <Merge size={11} /> {t('setup.mergedTag', { formattedCount: formatInt(group.rawMembers.length, locale) })}
                         </span>
                       )}
                     </div>
                     <div className="participant-sub">
-                      {formatInt(
-                        group.rawMembers.reduce((sum, m) => sum + m.messageCount, 0)
-                      )}{' '}
-                      сообщ. · <code>{group.canonicalId}</code>
+                      {t('setup.messagesAbbr', { formattedCount: formatInt(total, locale) })} · <code>{group.canonicalId}</code>
                     </div>
                   </div>
 
                   <button
                     type="button"
                     className={`btn-eye-toggle ${group.isHidden ? 'is-off' : ''}`}
-                    title={group.isHidden ? 'Вернуть участника' : 'Скрыть участника'}
+                    title={group.isHidden ? t('setup.showParticipant') : t('setup.hideParticipant')}
                     onClick={() => toggleHideGroup(rawIds, !group.isHidden)}
                   >
                     {group.isHidden ? <EyeOff size={17} /> : <Eye size={17} />}
@@ -330,7 +338,7 @@ export function SetupScreen({
                     <input
                       type="text"
                       className="input-nick"
-                      placeholder={`Кличка (по умолчанию: ${group.primaryName})`}
+                      placeholder={t('setup.nicknamePlaceholder', { name: group.primaryName })}
                       value={settings.nicknames[group.canonicalId] ?? ''}
                       maxLength={28}
                       onChange={(e) => setNickname(group.canonicalId, e.target.value)}
@@ -340,10 +348,10 @@ export function SetupScreen({
                         type="button"
                         className="btn-merge-toggle"
                         data-merge-toggle={group.canonicalId}
-                        aria-label={`Объединить ${group.primaryName} с другим участником`}
+                        aria-label={t('setup.mergeParticipantAria', { name: group.primaryName })}
                         onClick={() => setMergingSourceId(group.canonicalId)}
                       >
-                        <Merge size={14} /> Объединить с…
+                        <Merge size={14} /> {t('setup.mergeWith')}
                       </button>
                     )}
                     {isMergingThis && (
@@ -352,7 +360,7 @@ export function SetupScreen({
                           className="select-merge"
                           defaultValue=""
                           autoFocus
-                          aria-label={`Объединить ${group.primaryName} с другим участником`}
+                          aria-label={t('setup.mergeParticipantAria', { name: group.primaryName })}
                           onChange={(e) => {
                             const target = e.target.value;
                             if (target) mergeFocusRestoreRef.current = target;
@@ -360,7 +368,7 @@ export function SetupScreen({
                             if (target) mergeInto(group.canonicalId, target);
                           }}
                         >
-                          <option value="">Объединить с…</option>
+                          <option value="">{t('setup.mergeWith')}</option>
                           {mergeTargets.map((t) => (
                             <option key={t.canonicalId} value={t.canonicalId}>
                               {settings.nicknames[t.canonicalId]?.trim() || t.primaryName} (
@@ -376,7 +384,7 @@ export function SetupScreen({
                             setMergingSourceId(null);
                           }}
                         >
-                          Отмена
+                          {t('setup.cancelMerge')}
                         </button>
                       </>
                     )}
@@ -384,10 +392,10 @@ export function SetupScreen({
                       <button
                         type="button"
                         className="btn-unmerge"
-                        title="Разъединить"
+                        title={t('setup.unmergeTitle')}
                         onClick={() => unmergeGroup(group.canonicalId)}
                       >
-                        <RotateCcw size={14} /> Разъединить
+                        <RotateCcw size={14} /> {t('setup.unmerge')}
                       </button>
                     )}
                   </div>
@@ -397,6 +405,13 @@ export function SetupScreen({
           })}
         </div>
 
+        {(error || errorCode) && (
+          <div className="upload-error" role="alert">
+            <AlertCircle size={18} />
+            <span>{errorCode && i18n.exists(`errors.${errorCode}`) ? t(`errors.${errorCode}`) : error ?? t('errors.processingFailed')}</span>
+          </div>
+        )}
+
         <div className="setup-sticky-cta">
           <button
             type="button"
@@ -405,7 +420,7 @@ export function SetupScreen({
             onClick={onBuildWrapped}
           >
             <Sparkles size={19} />
-            <span>{isComputing ? 'Считаем итоги…' : 'Собрать итоги года'}</span>
+            <span>{isComputing ? t('setup.computing') : t('setup.buildCta')}</span>
             <ArrowRight size={19} />
           </button>
         </div>

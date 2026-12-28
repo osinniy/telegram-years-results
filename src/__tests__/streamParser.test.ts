@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  CodedParseError,
   normalizeTelegramMessage,
   parseTelegramJsonString,
   parseTelegramStream,
@@ -149,9 +150,13 @@ describe('TelegramStreamParser', () => {
   });
 
   it('rejects files without a messages array', () => {
-    expect(() =>
-      parseTelegramJsonString('{"name": "oops", "items": []}', { onMessage: () => {} })
-    ).toThrow(/messages/);
+    try {
+      parseTelegramJsonString('{"name": "oops", "items": []}', { onMessage: () => {} });
+      expect.unreachable('should throw');
+    } catch (e) {
+      expect(e).toBeInstanceOf(CodedParseError);
+      expect((e as CodedParseError).code).toBe('missingMessagesArray');
+    }
   });
 
   it('skips corrupt single message object without crashing stream', () => {

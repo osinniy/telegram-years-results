@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
+import { useTranslation } from 'react-i18next';
+import type { SupportedLocale } from '../../i18n/locale';
 import {
-  formatDateRu,
-  formatDurationRu,
+  formatDate,
+  formatDuration,
   formatInt,
   formatMinutesCompact,
-  pluralizeRu,
 } from '../../utils/format';
+import type { TranslateFn } from './awardCopy';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
 import type { SlideProps } from './TotalSlide';
@@ -55,25 +57,24 @@ const RANK_GRADIENTS = [
   'linear-gradient(90deg, #7C3AED 0%, #C4B5FD 100%)',
 ];
 
-function buildVoiceCommentary(totalSeconds: number): string {
+function buildVoiceCommentary(totalSeconds: number, t: TranslateFn, locale: SupportedLocale): string {
   const mins = totalSeconds / 60;
-  if (mins >= 420 && mins < 510) {
-    return `Почти ${Math.round(mins / 60)} часов. Можно было написать.`;
-  }
   if (mins >= 510) {
-    return `${formatDurationRu(totalSeconds)} — уже полноценный подкаст-сезон.`;
+    return t('slides.voice.commentaryPodcastSeason', { duration: formatDuration(totalSeconds, locale) });
   }
   if (mins >= 120) {
     const hrs = Math.round(mins / 60);
-    return `Почти ${hrs} ${pluralizeRu(hrs, 'час', 'часа', 'часов')}. Можно было написать.`;
+    return t('slides.voice.commentaryAlmostHours', { count: hrs, formattedCount: formatInt(hrs, locale) });
   }
   if (mins >= 60) {
-    return `${formatDurationRu(totalSeconds)} живого голоса.`;
+    return t('slides.voice.commentaryLiveVoice', { duration: formatDuration(totalSeconds, locale) });
   }
-  return `${formatDurationRu(totalSeconds)} — коротко и без воды.`;
+  return t('slides.voice.commentaryShort', { duration: formatDuration(totalSeconds, locale) });
 }
 
 export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
+  const { t, i18n } = useTranslation();
+  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
   const voice = stats.voice;
   if (!voice) return null;
 
@@ -84,9 +85,9 @@ export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
     : totalMinutes >= 10
       ? Math.round(totalMinutes)
       : totalMinutes;
-  const heroUnit = showSeconds
-    ? `${pluralizeRu(Math.round(voice.totalSeconds), 'секунда', 'секунды', 'секунд')} голосом`
-    : `${pluralizeRu(Math.round(totalMinutes), 'минута', 'минуты', 'минут')} голосом`;
+  const heroUnit = t(showSeconds ? 'slides.voice.heroSeconds' : 'slides.voice.heroMinutes', {
+    count: showSeconds ? Math.round(voice.totalSeconds) : totalMinutes >= 10 ? Math.round(totalMinutes) : totalMinutes,
+  });
 
   const maxPersonSec = voice.participants[0]?.totalSeconds ?? 1;
 
@@ -111,7 +112,7 @@ export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
           />
         </div>
         <div className="ed-voice-unit">{heroUnit}</div>
-        <p className="ed-voice-caption">{buildVoiceCommentary(voice.totalSeconds)}</p>
+        <p className="ed-voice-caption">{buildVoiceCommentary(voice.totalSeconds, (key, opts) => t(key, opts as never) as unknown as string, locale)}</p>
       </motion.header>
 
       <div className="ed-wave-block">
@@ -139,11 +140,11 @@ export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
 
         <motion.div className="ed-voice-breakdown" {...anim(0.24)}>
           <span>
-            Голосовые {formatInt(voice.totalVoiceCount)} · {formatMinutesCompact(voice.totalVoiceSeconds)}
+            {t('slides.voice.breakdownVoice', { formattedCount: formatInt(voice.totalVoiceCount, locale), duration: formatMinutesCompact(voice.totalVoiceSeconds, locale) })}
           </span>
           <span className="ed-word-dot">·</span>
           <span>
-            Кружки {formatInt(voice.totalVideoNoteCount)} · {formatMinutesCompact(voice.totalVideoNoteSeconds)}
+            {t('slides.voice.breakdownVideoNotes', { formattedCount: formatInt(voice.totalVideoNoteCount, locale), duration: formatMinutesCompact(voice.totalVideoNoteSeconds, locale) })}
           </span>
         </motion.div>
       </div>
@@ -178,7 +179,7 @@ export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
                   className="ed-voice-dur-ref"
                   style={{ color: RANK_COLORS[idx % RANK_COLORS.length] }}
                 >
-                  {formatMinutesCompact(p.totalSeconds)}
+                  {formatMinutesCompact(p.totalSeconds, locale)}
                 </span>
               </div>
             </motion.div>
@@ -188,10 +189,9 @@ export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
 
       {voice.longestClip && (
         <motion.div className="ed-footnote" {...anim(0.56)}>
-          Самый длинный {voice.longestClip.mediaType === 'video_message' ? 'кружок' : 'подкаст'}:{' '}
+          {t(voice.longestClip.mediaType === 'video_message' ? 'slides.voice.longestVideoNoteLabel' : 'slides.voice.longestVoiceLabel')}{' '}
           <SafeName name={voice.longestClip.authorName} blur={blurNames} /> —{' '}
-          {formatDurationRu(voice.longestClip.durationSeconds)} ·{' '}
-          {formatDateRu(voice.longestClip.dateKey)}
+          {formatDuration(voice.longestClip.durationSeconds, locale)} · {formatDate(voice.longestClip.dateKey, locale)}
         </motion.div>
       )}
     </div>
