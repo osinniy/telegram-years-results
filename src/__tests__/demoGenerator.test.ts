@@ -53,4 +53,19 @@ describe('demoGenerator', () => {
     expect(generateDemoChatJson(20260401, 'en')).not.toContain('Трое в лодке');
     expect(generateDemoChatJson(20260401, 'en')).not.toMatch(/[А-Яа-яЁё]/);
   });
+
+  it('generates a Ukrainian demo fixture on request', () => {
+    const uk = generateDemoChatExport(20260401, 'uk');
+    expect(uk.name).toBe('Троє в човні, не рахуючи дедлайну');
+    const fromNames = uk.messages?.map((m) => m.from).filter((n): n is string => Boolean(n)) ?? [];
+    const expected = new Set(['Аня', 'Діма', 'Катя', 'Макс', 'Оля', 'Саша', 'НагадувалкаBot']);
+    for (const name of fromNames) expect(expected.has(name)).toBe(true);
+    // Ukrainian-specific letters present, Russian-only letters absent.
+    expect(fromNames.some((n) => n.includes('і'))).toBe(true);
+    expect(generateDemoChatJson(20260401, 'uk')).not.toMatch(/[ыэёъЫЭЁЪ]/);
+    expect(generateDemoChatJson(20260401, 'uk')).not.toContain('Трое в лодке');
+    expect(generateDemoChatJson(20260401, 'uk')).not.toContain('НапоминалкаBot');
+    const dimaIds = new Set(uk.messages?.filter((m) => m.from === 'Діма').map((m) => m.from_id));
+    expect(dimaIds.size).toBe(2);
+  });
 });

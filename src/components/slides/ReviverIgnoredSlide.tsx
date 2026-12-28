@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Ghost, Zap } from 'lucide-react';
 import { Trans, useTranslation } from 'react-i18next';
-import type { SupportedLocale } from '../../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../../i18n/locale';
 import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
@@ -9,7 +9,7 @@ import type { SlideProps } from './TotalSlide';
 
 export function ReviverIgnoredSlide({ stats, blurNames, staticMode }: SlideProps) {
   const { t, i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const data = stats.reviverIgnored;
   if (!data) return null;
 

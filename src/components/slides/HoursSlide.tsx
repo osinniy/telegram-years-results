@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Moon, Sun } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { SupportedLocale } from '../../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../../i18n/locale';
 import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
@@ -13,7 +13,7 @@ function padHour(h: number): string {
 
 export function HoursSlide({ stats, blurNames, staticMode }: SlideProps) {
   const { t, i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const hours = stats.hours;
   if (!hours) return null;
 

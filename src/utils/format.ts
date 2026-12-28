@@ -13,11 +13,11 @@ export const PARTICIPANT_COLORS = [
   '#FACC15', // solar yellow
 ] as const;
 
-export function formatInt(n: number, locale = 'ru'): string {
+export function formatInt(n: number, locale: string): string {
   return Math.round(n).toLocaleString(locale);
 }
 
-export function formatDecimal(n: number, digits = 1, locale = 'ru'): string {
+export function formatDecimal(n: number, digits = 1, locale: string): string {
   return n.toLocaleString(locale, {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
@@ -28,7 +28,7 @@ function formatUnit(value: number, locale: string, unit: 'hour' | 'minute' | 'se
   return new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'short' }).format(value);
 }
 
-export function formatDuration(totalSeconds: number, locale = 'ru'): string {
+export function formatDuration(totalSeconds: number, locale: string): string {
   const sec = Math.max(0, Math.round(totalSeconds));
   const hours = Math.floor(sec / 3600);
   const mins = Math.floor((sec % 3600) / 60);
@@ -44,7 +44,7 @@ export function formatDuration(totalSeconds: number, locale = 'ru'): string {
   return formatUnit(remSec, locale, 'second');
 }
 
-export function formatMinutesCompact(totalSeconds: number, locale = 'ru'): string {
+export function formatMinutesCompact(totalSeconds: number, locale: string): string {
   const mins = totalSeconds / 60;
   if (mins >= 100) return formatUnit(Math.round(mins), locale, 'minute');
   if (mins >= 1) {
@@ -59,7 +59,7 @@ export function formatMinutesCompact(totalSeconds: number, locale = 'ru'): strin
   return formatUnit(Math.round(totalSeconds), locale, 'second');
 }
 
-export function formatDate(dateKey: string, locale = 'ru'): string {
+export function formatDate(dateKey: string, locale: string): string {
   const parts = dateKey.split('-');
   if (parts.length !== 3) return dateKey;
   const y = Number(parts[0]);
@@ -73,13 +73,13 @@ export function formatDate(dateKey: string, locale = 'ru'): string {
   }).format(new Date(Date.UTC(y, m, d)));
 }
 
-export function formatMonthShort(monthIndex0Based: number, locale = 'ru'): string {
+export function formatMonthShort(monthIndex0Based: number, locale: string): string {
   return new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' }).format(
     new Date(Date.UTC(2026, monthIndex0Based, 1)),
   );
 }
 
-export function formatFileSize(bytes: number, locale = 'ru'): string {
+export function formatFileSize(bytes: number, locale: string): string {
   const nf = (v: number, unit: 'byte' | 'kilobyte' | 'megabyte') =>
     new Intl.NumberFormat(locale, {
       style: 'unit', unit, unitDisplay: 'short',

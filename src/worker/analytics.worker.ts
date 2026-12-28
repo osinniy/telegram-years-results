@@ -1,3 +1,4 @@
+import { resolveSupportedLocale } from '../i18n/locale';
 import { generateDemoChatJson } from '../parser/demoGenerator';
 import { CodedParseError, parseTelegramBlob, parseTelegramJsonString } from '../parser/streamParser';
 import { computeWrappedStats } from '../stats/computeStats';
@@ -136,7 +137,7 @@ self.onmessage = async (event: MessageEvent<WorkerRequest>) => {
 
     if (req.type === 'load_demo') {
       cachedFile = null;
-      cachedDemoJson = generateDemoChatJson(20260401, req.locale === 'en' ? 'en' : 'ru');
+      cachedDemoJson = generateDemoChatJson(20260401, resolveSupportedLocale(req.locale));
       await runParseSource(req.targetYear ?? DEFAULT_YEAR, { json: cachedDemoJson });
       return;
     }

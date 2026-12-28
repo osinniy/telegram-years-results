@@ -16,7 +16,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { SupportedLocale } from '../../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../../i18n/locale';
 import { SafeName } from '../SafeName';
 import { awardCopy } from './awardCopy';
 import type { SlideProps } from './TotalSlide';
@@ -45,7 +45,7 @@ const AWARD_ICON_MAP: Record<string, ComponentType<LinearIconProps>> = {
 
 export function AwardsSlide({ stats, blurNames, staticMode }: SlideProps) {
   const { t, i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const awards = stats.awards.slice(0, 8);
   if (awards.length === 0) return null;
 

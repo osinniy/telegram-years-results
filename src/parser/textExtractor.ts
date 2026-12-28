@@ -15,7 +15,7 @@ const SKIP_TOKEN_ENTITY_TYPES = new Set([
 ]);
 
 const URL_REGEX = /https?:\/\/\S+|www\.\S+/gi;
-const MENTION_OR_CMD_REGEX = /(?:^|\s)[@/][a-zA-Zа-яА-ЯёЁ0-9_]+/g;
+const MENTION_OR_CMD_REGEX = /(?:^|\s)[@/][a-zA-Zа-яА-ЯёЁіїєґІЇЄҐ0-9_]+/g;
 const EMAIL_REGEX = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
 
 // Handles flag pairs, variation selectors, skin tones, and ZWJ sequences.
