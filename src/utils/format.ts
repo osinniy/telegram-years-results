@@ -104,14 +104,15 @@ export function isLikelyBot(fromId: string, names: string[]): boolean {
 }
 
 export function getBookComparisons(totalWords: number, totalChars: number): { pagesEquivalent: number; comparison: BookComparison } {
-  // Real word/char counts of well-known Russian books
+  // Approximate word counts of well-known books (English editions)
   const pagesEquivalent = Math.max(1, Math.round(totalChars / 1800));
   const books: Array<{ id: BookId; words: number }> = [
-    { id: 'one_onegin', words: 22000 },
-    { id: 'heart_of_a_dog', words: 31000 },
-    { id: 'little_prince', words: 16500 },
-    { id: 'master_and_margarita', words: 130000 },
-    { id: 'war_and_peace', words: 460000 },
+    { id: 'old_man_and_sea', words: 27000 },
+    { id: 'great_gatsby', words: 47000 },
+    { id: 'nineteen_eighty_four', words: 88000 },
+    { id: 'pride_and_prejudice', words: 123000 },
+    { id: 'jane_eyre', words: 184000 },
+    { id: 'count_of_monte_cristo', words: 464000 },
   ];
 
   if (totalWords < 1500) {
@@ -121,13 +122,13 @@ export function getBookComparisons(totalWords: number, totalChars: number): { pa
     };
   }
 
-  // Pick the book with ratio closest to 0.5–3.0x so the comparison feels vivid
+  // Pick the book whose ratio is closest to 1.1x (ratios >= 0.15) so the comparison feels vivid
   const ranked = books
     .map((b) => ({ book: b, ratio: totalWords / b.words }))
     .filter((x) => x.ratio >= 0.15)
     .sort((a, b) => Math.abs(Math.log(a.ratio) - Math.log(1.1)) - Math.abs(Math.log(b.ratio) - Math.log(1.1)));
 
-  const best = ranked[0] ?? { book: books[2], ratio: totalWords / books[2].words };
+  const best = ranked[0] ?? { book: books[0], ratio: totalWords / books[0].words };
   const ratioRounded = best.ratio >= 10 ? Math.round(best.ratio) : Math.round(best.ratio * 10) / 10;
 
   return {

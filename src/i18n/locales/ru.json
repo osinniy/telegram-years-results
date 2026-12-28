@@ -333,11 +333,12 @@
     }
   },
   "books": {
-    "one_onegin": { "label": "«Евгений Онегин»", "author": "А. С. Пушкин" },
-    "heart_of_a_dog": { "label": "«Собачье сердце»", "author": "М. А. Булгаков" },
-    "little_prince": { "label": "«Маленький принц»", "author": "А. де Сент-Экзюпери" },
-    "master_and_margarita": { "label": "«Мастер и Маргарита»", "author": "М. А. Булгаков" },
-    "war_and_peace": { "label": "«Война и мир»", "author": "Л. Н. Толстой" },
+    "old_man_and_sea": { "label": "«Старик и море»", "author": "Эрнест Хемингуэй" },
+    "great_gatsby": { "label": "«Великий Гэтсби»", "author": "Ф. Скотт Фицджеральд" },
+    "nineteen_eighty_four": { "label": "«1984»", "author": "Джордж Оруэлл" },
+    "pride_and_prejudice": { "label": "«Гордость и предубеждение»", "author": "Джейн Остин" },
+    "jane_eyre": { "label": "«Джейн Эйр»", "author": "Шарлотта Бронте" },
+    "count_of_monte_cristo": { "label": "«Граф Монте-Кристо»", "author": "Александр Дюма" },
     "pages": { "label": "страниц печатной книги", "author": "по 1 800 знаков на страницу" }
   },
   "mediaSnippets": {
