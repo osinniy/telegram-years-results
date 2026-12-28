@@ -1,5 +1,6 @@
 import i18next from 'i18next';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import appI18n, { applyLocale } from '../i18n/config';
 import { resolveInitialLocale, resolveSupportedLocale } from '../i18n/locale';
 import ru from '../i18n/locales/ru.json';
 import en from '../i18n/locales/en.json';
@@ -167,5 +168,40 @@ describe('Ukrainian plural forms (CLDR uk via i18next)', () => {
     );
     expect(t('setup.metaAccounts', { count: 2, formattedCount: '2' })).toBe('2 акаунти');
     expect(t('setup.metaAccounts', { count: 1.5, formattedCount: '1,5' })).toBe('1,5 акаунта');
+  });
+});
+
+describe('applyLocale on an i18n instance missing a bundle (#9 regression: UK click fell back to RU)', () => {
+  afterAll(() => {
+    // Leave the shared singleton in its default ru state with all bundles present.
+    applyLocale('ru', false);
+  });
+
+  it('restores the uk catalog instead of resolving to the ru fallback', async () => {
+    await vi.waitFor(() => expect(appI18n.isInitialized).toBe(true));
+    appI18n.removeResourceBundle('uk', 'translation');
+    expect(appI18n.hasResourceBundle('uk', 'translation')).toBe(false);
+
+    applyLocale('uk', false);
+
+    await vi.waitFor(() => {
+      expect(appI18n.language).toBe('uk');
+      expect(appI18n.resolvedLanguage).toBe('uk');
+      expect(appI18n.t('upload.titleLine1')).toBe('Підсумки року');
+    });
+  });
+
+  it('still switches ru/en normally', async () => {
+    applyLocale('ru', false);
+    await vi.waitFor(() => {
+      expect(appI18n.resolvedLanguage).toBe('ru');
+      expect(appI18n.t('upload.titleLine1')).toBe('Итоги года');
+    });
+
+    applyLocale('en', false);
+    await vi.waitFor(() => {
+      expect(appI18n.resolvedLanguage).toBe('en');
+      expect(appI18n.t('upload.titleLine1')).toBe('Your year in');
+    });
   });
 });
