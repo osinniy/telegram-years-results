@@ -973,6 +973,46 @@ code {
   padding: 9cqw 6.6cqw 7.2cqw;
 }
 
+/* PNG export robustness (#7): html-to-image copies computed px widths into
+   the clone rendered inside an SVG <foreignObject>. If the embedded fonts
+   fall back there, wider glyph metrics must not wrap these one-line rows
+   (preview layout is unaffected — these rules only apply offscreen). */
+.export-stage-canvas .media-shelf-head > *,
+.export-stage-canvas .tg-quote-meta > *,
+.export-stage-canvas .summary-top-bar > *,
+.export-stage-canvas .summary-footer > *,
+.export-stage-canvas .hours-peak-count span,
+.export-stage-canvas .slide-pill,
+.export-stage-canvas .duel-runner-chip {
+  white-space: nowrap !important;
+}
+
+.export-stage-canvas .media-shelf-head > strong,
+.export-stage-canvas .tg-quote-meta > span {
+  flex: none !important;
+}
+
+.export-stage-canvas .tg-quote-meta > strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.export-stage-canvas .sticker-king-chip {
+  max-width: 100%;
+}
+
+.export-stage-canvas .sticker-king-chip > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+}
+
+.export-stage-canvas .tg-quote-badge {
+  white-space: nowrap !important;
+}
+
 .slide-kicker {
   display: flex;
   align-items: center;
