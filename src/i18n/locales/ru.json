@@ -184,7 +184,8 @@
       "topReactions": "Топ реакций",
       "favoriteStickers": "Любимые стикеры",
       "textEmojis": "Эмодзи в тексте",
-      "stickerMasterLabel": "Стикер-мастер:"
+      "stickerMasterLabel": "Стикер-мастер:",
+      "mostReactedLabel": "Сообщение с наибольшим числом реакций"
     },
     "voice": {
       "commentaryAlmostHours_one": "Почти {{formattedCount}} час. Можно было написать.",

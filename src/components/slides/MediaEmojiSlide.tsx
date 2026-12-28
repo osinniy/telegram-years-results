@@ -115,6 +115,7 @@ export function MediaEmojiSlide({ stats, blurNames, staticMode }: SlideProps) {
 
         {media.mostReactedMessage && media.mostReactedMessage.reactionsCount >= 2 && (
           <motion.div className="tg-quote-bubble" {...anim(0.44)}>
+            <div className="tg-quote-label">{t('slides.media.mostReactedLabel')}</div>
             <div className="tg-quote-meta">
               <strong style={{ color: '#FFD166' }}>
                 <SafeName name={media.mostReactedMessage.authorName} blur={blurNames} />

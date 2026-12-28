@@ -1628,6 +1628,12 @@ code {
   gap: 1.2cqw;
 }
 
+.tg-quote-label {
+  font-size: 2.5cqw;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+}
+
 .tg-quote-meta {
   display: flex;
   justify-content: space-between;
