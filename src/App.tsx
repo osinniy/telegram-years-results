@@ -4,6 +4,7 @@ import { SetupScreen } from './components/SetupScreen';
 import { StoryViewer } from './components/StoryViewer';
 import { UploadScreen } from './components/UploadScreen';
 import { useChatWorker } from './hooks/useChatWorker';
+import { resolveSupportedLocale } from './i18n/locale';
 import { createDefaultSettings, type ChatSettings, DEFAULT_YEAR } from './types/settings';
 
 type Screen = 'upload' | 'setup' | 'story';
@@ -86,7 +87,7 @@ export function App() {
       error={worker.error}
       errorCode={worker.errorCode}
       onFileSelected={(file) => worker.loadFile(file, DEFAULT_YEAR)}
-      onDemoClick={() => worker.loadDemo(DEFAULT_YEAR, i18n.language === 'en' ? 'en' : 'ru')}
+      onDemoClick={() => worker.loadDemo(DEFAULT_YEAR, resolveSupportedLocale(i18n.language))}
       onCancel={worker.cancel}
     />
   );

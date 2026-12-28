@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { animate } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import type { SupportedLocale } from '../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../i18n/locale';
 import { formatDecimal, formatInt } from '../utils/format';
 
 interface AnimatedNumberProps {
@@ -24,7 +24,7 @@ export function AnimatedNumber({
   className,
 }: AnimatedNumberProps) {
   const { i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const [display, setDisplay] = useState(staticMode ? value : 0);
 
   useEffect(() => {

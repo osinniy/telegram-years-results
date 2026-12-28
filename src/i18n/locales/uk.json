@@ -1,0 +1,354 @@
+{
+  "meta": {
+    "title": "Підсумки року чату Telegram 2026 — Telegram Wrapped онлайн",
+    "description": "Підсумки року чату Telegram (Spotify Wrapped для Telegram) за 2026 рік. Завантажте result.json із Telegram Desktop і отримайте 11 анімованих слайдів зі збереженням у PNG 1080×1920. 100% локально у браузері, без бекенду."
+  },
+  "common": {
+    "language": "Мова",
+    "telegramChat": "Чат Telegram",
+    "botTag": "BOT",
+    "wrappedYear": "WRAPPED {{year}}",
+    "cancel": "Скасувати"
+  },
+  "units": {
+    "messages_one": "повідомлення",
+    "messages_few": "повідомлення",
+    "messages_many": "повідомлень",
+    "messages_other": "повідомлення",
+    "words_one": "слово",
+    "words_few": "слова",
+    "words_many": "слів",
+    "words_other": "слова",
+    "reactions_one": "реакція",
+    "reactions_few": "реакції",
+    "reactions_many": "реакцій",
+    "reactions_other": "реакції"
+  },
+  "errors": {
+    "notTelegramExport": "Файл не схожий на експорт Telegram: очікується JSON-об'єкт у корені.",
+    "emptyOrInvalidJson": "Порожній файл або некоректний JSON.",
+    "missingMessagesArray": "У файлі не знайдено масив \"messages\". Переконайтеся, що ви експортували чат із Telegram Desktop у форматі JSON.",
+    "exportNotLoaded": "Спочатку завантажте файл експорту.",
+    "chatDataNotLoaded": "Дані чату ще не завантажено.",
+    "processingFailed": "Не вдалося обробити файл.",
+    "workerFailed": "Помилка у фоновому обробнику файлу.",
+    "pngExportFailed": "Не вдалося зберегти PNG. Спробуйте ще раз."
+  },
+  "upload": {
+    "titleLine1": "Підсумки року",
+    "titleAccent": "вашого чату",
+    "subtitle": "Перетворіть <code>result.json</code> із Telegram на історію зі слайдами, яку захочеться переслати назад у чат.",
+    "dropzoneAria": "Завантажити result.json",
+    "computingPhase": "Збираємо статистику…",
+    "parsingPhase": "Потоковий розбір файлу…",
+    "preparingData": "Підготовка даних",
+    "messagesKeptAbbr": "{{formattedCount}} повід.",
+    "dropzoneTitle": "Перетягніть result.json сюди",
+    "dropzoneHint": "або натисніть, щоб вибрати файл · 200+ МБ без зависань",
+    "demoButton": "Переглянути на демо-даних",
+    "privacyNote": "100% локально у браузері. Листування нікуди не надсилається — без бекенду й аналітики.",
+    "guideAria": "Як експортувати чат",
+    "guideTitle": "Як вивантажити result.json із Telegram Desktop",
+    "guideStep1": "Відкрийте потрібний чат → меню <strong>⋮</strong> → <strong>Експорт історії чату</strong>.",
+    "guideStep2": "Зніміть галочки з фото/відео (щоб файл був легким), формат виберіть <strong>JSON</strong>.",
+    "guideStep3": "Натисніть <strong>Експортувати</strong> й завантажте отриманий <code>result.json</code> вище.",
+    "guideMacosNote": "<strong>macOS:</strong> потрібен саме <strong>Telegram Desktop</strong> із <a>desktop.telegram.org</a>, а не версія з Mac App Store — у ній часто немає вибору JSON і вивантажується <code>messages.html</code>."
+  },
+  "setup": {
+    "otherFile": "Інший файл",
+    "stepBadge": "Крок 2 із 2",
+    "metaMessages_one": "{{formattedCount}} повідомлення за {{year}} рік",
+    "metaMessages_few": "{{formattedCount}} повідомлення за {{year}} рік",
+    "metaMessages_many": "{{formattedCount}} повідомлень за {{year}} рік",
+    "metaMessages_other": "{{formattedCount}} повідомлення за {{year}} рік",
+    "metaAccounts_one": "{{formattedCount}} акаунт",
+    "metaAccounts_few": "{{formattedCount}} акаунти",
+    "metaAccounts_many": "{{formattedCount}} акаунтів",
+    "metaAccounts_other": "{{formattedCount}} акаунта",
+    "metaSkipped_one": " · пропущено {{formattedCount}} службове",
+    "metaSkipped_few": " · пропущено {{formattedCount}} службових",
+    "metaSkipped_many": " · пропущено {{formattedCount}} службових",
+    "metaSkipped_other": " · пропущено {{formattedCount}} службового",
+    "yearSwitchNote": "За {{fromYear}} рік повідомлень не знайшлося, тому обрано найсвіжіший рік у файлі — <strong>{{year}}</strong>.",
+    "yearGroupAria": "Вибір року",
+    "mergeDuplicates": "Об'єднати дублі ({{formattedCount}})",
+    "hideBots": "Сховати ботів ({{formattedCount}})",
+    "botsHidden": "Ботів сховано",
+    "blurOn": "Імена розмито",
+    "blurOff": "Розмити імена",
+    "mergedTag": "{{formattedCount}} ак.",
+    "messagesAbbr": "{{formattedCount}} повід.",
+    "showParticipant": "Повернути учасника",
+    "hideParticipant": "Сховати учасника",
+    "nicknamePlaceholder": "Прізвисько (за замовчуванням: {{name}})",
+    "mergeParticipantAria": "Об'єднати {{name}} з іншим учасником",
+    "mergeWith": "Об'єднати з…",
+    "cancelMerge": "Скасування",
+    "unmergeTitle": "Роз'єднати",
+    "unmerge": "Роз'єднати",
+    "computing": "Рахуємо підсумки…",
+    "buildCta": "Зібрати підсумки року"
+  },
+  "story": {
+    "previousSlide": "Попередній слайд",
+    "nextSlide": "Наступний слайд",
+    "slidesAria": "Слайди",
+    "slideAria": "Слайд {{index}}: {{label}}",
+    "participantSettings": "Налаштування учасників",
+    "showNames": "Показати імена",
+    "blurNames": "Розмити імена",
+    "saveSlidePng": "Зберегти слайд як PNG 1080×1920",
+    "bottomHint": "Тап, свайп або ← → для навігації",
+    "exporting": "Зберігаємо…",
+    "exportPng": "PNG 1080×1920"
+  },
+  "slideLabels": {
+    "total": "Масштаб",
+    "top": "Лідери",
+    "calendar": "Календар",
+    "hours": "Ритм",
+    "words": "Слова",
+    "media": "Емодзі",
+    "voice": "Голос",
+    "replies": "Зв'язки",
+    "reviver": "Тиша",
+    "awards": "Звання",
+    "summary": "Підсумок"
+  },
+  "slides": {
+    "total": {
+      "eyebrow": "За цей рік ви написали",
+      "daysOnAir_one": "день в ефірі",
+      "daysOnAir_few": "дні в ефірі",
+      "daysOnAir_many": "днів в ефірі",
+      "daysOnAir_other": "дня в ефірі",
+      "avgPerDay": "у середньому/день",
+      "comparisonTimes": "Це як {{formattedRatio}}× {{book}}",
+      "comparisonPagesSentence_one": "Приблизно {{formattedCount}} сторінка друкованої книги",
+      "comparisonPagesSentence_few": "Приблизно {{formattedCount}} сторінки друкованої книги",
+      "comparisonPagesSentence_many": "Приблизно {{formattedCount}} сторінок друкованої книги",
+      "comparisonPagesSentence_other": "Приблизно {{formattedCount}} сторінки друкованої книги",
+      "pagesEquivalentLine_one": "{{author}} · ~{{formattedPages}} сторінка",
+      "pagesEquivalentLine_few": "{{author}} · ~{{formattedPages}} сторінки",
+      "pagesEquivalentLine_many": "{{author}} · ~{{formattedPages}} сторінок",
+      "pagesEquivalentLine_other": "{{author}} · ~{{formattedPages}} сторінки",
+      "forwardedFootnote_one": "{{formattedCount}} переслане не враховано в статистиці слів",
+      "forwardedFootnote_few": "{{formattedCount}} пересланих не враховано в статистиці слів",
+      "forwardedFootnote_many": "{{formattedCount}} пересланих не враховано в статистиці слів",
+      "forwardedFootnote_other": "{{formattedCount}} пересланого не враховано в статистиці слів"
+    },
+    "top": {
+      "pill": "ТОП {{formattedCount}}",
+      "kicker": "Хто тримав чат на собі",
+      "andMore_one": "І ще {{formattedCount}} учасник",
+      "andMore_few": "І ще {{formattedCount}} учасники",
+      "andMore_many": "І ще {{formattedCount}} учасників",
+      "andMore_other": "І ще {{formattedCount}} учасника"
+    },
+    "calendar": {
+      "pill": "ПУЛЬС {{year}}",
+      "kicker": "Кожен день року",
+      "headlineLine1": "Найшаленіший",
+      "headlineLine2": "день року",
+      "crazyDayMeta": "У <strong>{{formattedMultiplier}}×</strong> більше, ніж звичайний день",
+      "crazyDayTopAuthorLabel": "Головний:",
+      "heatmapAria": "Календар активності",
+      "streakUnit_one": "день поспіль",
+      "streakUnit_few": "дні поспіль",
+      "streakUnit_many": "днів поспіль",
+      "streakUnit_other": "дня поспіль",
+      "peakYear": "пік року · {{formattedCount}}"
+    },
+    "hours": {
+      "pill": "24 ГОДИНИ",
+      "kicker": "Біоритм листування",
+      "peakHourLabel": "Найгучніша година",
+      "peakCountAbbr": "повід. цієї години",
+      "clockAria": "Годинник активності",
+      "after18": "після 18:00",
+      "nightOwlTag": "Нічна сова",
+      "nightOwlStat": "{{formattedCount}} уночі · {{pct}}%",
+      "earlyBirdTag": "Жайворонок",
+      "earlyBirdStat": "{{formattedCount}} уранці · {{pct}}%"
+    },
+    "words": {
+      "titleLine1": "Фірмові",
+      "titleLine2": "слова року",
+      "subtitle": "Лише свої словечка",
+      "footnote": "Слова, які учасник пише помітно частіше за інших · без пересланих"
+    },
+    "media": {
+      "pill": "ЕМОЦІЇ",
+      "kicker": "Стікери, емодзі та реакції",
+      "heroSub": "емоцій надіслано й отримано",
+      "topReactions": "Топ реакцій",
+      "favoriteStickers": "Улюблені стікери",
+      "textEmojis": "Емодзі в тексті",
+      "stickerMasterLabel": "Стікер-майстер:",
+      "mostReactedLabel": "Повідомлення з найбільшою кількістю реакцій"
+    },
+    "voice": {
+      "commentaryAlmostHours_one": "Майже {{formattedCount}} година. Можна було написати.",
+      "commentaryAlmostHours_few": "Майже {{formattedCount}} години. Можна було написати.",
+      "commentaryAlmostHours_many": "Майже {{formattedCount}} годин. Можна було написати.",
+      "commentaryAlmostHours_other": "Майже {{formattedCount}} години. Можна було написати.",
+      "commentaryPodcastSeason": "{{duration}} — це вже повноцінний сезон подкастів.",
+      "commentaryLiveVoice": "{{duration}} живого голосу.",
+      "commentaryShort": "{{duration}} — коротко й без води.",
+      "heroSeconds_one": "секунда голосом",
+      "heroSeconds_few": "секунди голосом",
+      "heroSeconds_many": "секунд голосом",
+      "heroSeconds_other": "секунди голосом",
+      "heroMinutes_one": "хвилина голосом",
+      "heroMinutes_few": "хвилини голосом",
+      "heroMinutes_many": "хвилин голосом",
+      "heroMinutes_other": "хвилини голосом",
+      "breakdownVoice": "Голосові {{formattedCount}} · {{duration}}",
+      "breakdownVideoNotes": "Кружечки {{formattedCount}} · {{duration}}",
+      "longestVideoNoteLabel": "Найдовший кружечок:",
+      "longestVoiceLabel": "Найдовший подкаст:"
+    },
+    "replies": {
+      "pill": "ЗВ'ЯЗКИ",
+      "kicker": "Хто кому відповідає",
+      "sub": "прямих відповідей одне одному",
+      "graphAria": "Граф відповідей",
+      "duoTitle": "Головний дует року",
+      "duoMeta_one": "{{formattedTotal}} відповідь одне одному ({{formattedA}} / {{formattedB}})",
+      "duoMeta_few": "{{formattedTotal}} відповіді одне одному ({{formattedA}} / {{formattedB}})",
+      "duoMeta_many": "{{formattedTotal}} відповідей одне одному ({{formattedA}} / {{formattedB}})",
+      "duoMeta_other": "{{formattedTotal}} відповіді одне одному ({{formattedA}} / {{formattedB}})"
+    },
+    "reviver": {
+      "pill": "ТИША",
+      "kicker": "Паузи від {{hours}} годин",
+      "reviverTag": "Оживляє чат",
+      "revivalsUnit_one": "вихід із тиші",
+      "revivalsUnit_few": "виходи з тиші",
+      "revivalsUnit_many": "виходів із тиші",
+      "revivalsUnit_other": "виходу з тиші",
+      "gapRecord": "Рекорд паузи: <strong>{{formattedHours}} год</strong> тиші",
+      "ignoredTag": "Найчастіше ігнорують",
+      "ignoredStat": "повідомлень залишилося в тиші ({{formattedIgnored}} з {{formattedEligible}})",
+      "footnote": "Усього {{formattedTotal}} довгих пауз ({{threshold}}+ год без повідомлень)"
+    },
+    "awards": {
+      "kicker": "Звання {{year}}",
+      "titleLine1": "Хто ким став",
+      "titleLine2": "у цьому чаті"
+    },
+    "summary": {
+      "daysAbbr_one": "{{formattedCount}} дн.",
+      "daysAbbr_few": "{{formattedCount}} дн.",
+      "daysAbbr_many": "{{formattedCount}} дн.",
+      "daysAbbr_other": "{{formattedCount}} дн.",
+      "topParticipants": "ТОП УЧАСНИКІВ",
+      "highlightCrazyDay": "Найшаленіший день",
+      "highlightVoice": "Голос і кружечки",
+      "highlightTopReaction": "Головна реакція",
+      "highlightNightOwl": "Нічна сова",
+      "footerLeft": "Підсумки року чату · {{year}}",
+      "footerComparisonTimes": "{{formattedRatio}}× {{book}}",
+      "footerPagesAbbr_one": "~{{formattedPages}} стор.",
+      "footerPagesAbbr_few": "~{{formattedPages}} стор.",
+      "footerPagesAbbr_many": "~{{formattedPages}} стор.",
+      "footerPagesAbbr_other": "~{{formattedPages}} стор."
+    }
+  },
+  "awards": {
+    "monopolist": {
+      "title": "Монополіст ефіру",
+      "subtitle_one": "{{formattedCount}} повідомлення — {{sharePct}}% усього чату",
+      "subtitle_few": "{{formattedCount}} повідомлення — {{sharePct}}% усього чату",
+      "subtitle_many": "{{formattedCount}} повідомлень — {{sharePct}}% усього чату",
+      "subtitle_other": "{{formattedCount}} повідомлення — {{sharePct}}% усього чату"
+    },
+    "voice_lord": {
+      "title": "Подкастер року",
+      "subtitle": "Аудіо та кружечків на {{duration}}"
+    },
+    "circle_director": {
+      "title": "Режисер кружечків",
+      "subtitle_one": "{{formattedCount}} кружечок на {{duration}}",
+      "subtitle_few": "{{formattedCount}} кружечки на {{duration}}",
+      "subtitle_many": "{{formattedCount}} кружечків на {{duration}}",
+      "subtitle_other": "{{formattedCount}} кружечка на {{duration}}"
+    },
+    "night_owl": {
+      "title": "Нічний філософ",
+      "subtitle_one": "{{formattedCount}} повідомлення з 00:00 до 06:00 ({{sharePct}}%)",
+      "subtitle_few": "{{formattedCount}} повідомлення з 00:00 до 06:00 ({{sharePct}}%)",
+      "subtitle_many": "{{formattedCount}} повідомлень з 00:00 до 06:00 ({{sharePct}}%)",
+      "subtitle_other": "{{formattedCount}} повідомлення з 00:00 до 06:00 ({{sharePct}}%)"
+    },
+    "early_bird": {
+      "title": "Амбасадор ранку",
+      "subtitle_one": "{{formattedCount}} повідомлення з 06:00 до 11:00 ({{sharePct}}%)",
+      "subtitle_few": "{{formattedCount}} повідомлення з 06:00 до 11:00 ({{sharePct}}%)",
+      "subtitle_many": "{{formattedCount}} повідомлень з 06:00 до 11:00 ({{sharePct}}%)",
+      "subtitle_other": "{{formattedCount}} повідомлення з 06:00 до 11:00 ({{sharePct}}%)"
+    },
+    "sticker_king": {
+      "title": "Володар стікерів",
+      "subtitle_one": "{{formattedCount}} стікер за рік",
+      "subtitle_few": "{{formattedCount}} стікери за рік",
+      "subtitle_many": "{{formattedCount}} стікерів за рік",
+      "subtitle_other": "{{formattedCount}} стікера за рік"
+    },
+    "reviver": {
+      "title": "Реаніматор тиші",
+      "subtitle_one": "{{formattedCount}} повернення після {{threshold}}+ год тиші",
+      "subtitle_few": "{{formattedCount}} повернення після {{threshold}}+ год тиші",
+      "subtitle_many": "{{formattedCount}} повернень після {{threshold}}+ год тиші",
+      "subtitle_other": "{{formattedCount}} повернення після {{threshold}}+ год тиші"
+    },
+    "ignored": {
+      "title": "Голос у порожнечу",
+      "subtitle": "{{ignoredPct}}% повідомлень залишилося без відповіді ({{formattedIgnored}} з {{formattedEligible}})"
+    },
+    "essayist": {
+      "title": "Автор лонгрідів",
+      "subtitle_one": "У середньому {{formattedAvg}} слово в одному повідомленні",
+      "subtitle_few": "У середньому {{formattedAvg}} слова в одному повідомленні",
+      "subtitle_many": "У середньому {{formattedAvg}} слів в одному повідомленні",
+      "subtitle_other": "У середньому {{formattedAvg}} слова в одному повідомленні"
+    },
+    "laconic": {
+      "title": "Снайпер лаконічності",
+      "subtitle_one": "Усього {{formattedAvg}} слово на повідомлення — лише по суті",
+      "subtitle_few": "Усього {{formattedAvg}} слова на повідомлення — лише по суті",
+      "subtitle_many": "Усього {{formattedAvg}} слів на повідомлення — лише по суті",
+      "subtitle_other": "Усього {{formattedAvg}} слова на повідомлення — лише по суті"
+    },
+    "forwarder": {
+      "title": "Головний репостер",
+      "subtitle": "Пересланих постів і новин: {{formattedCount}}"
+    },
+    "reaction_magnet": {
+      "title": "Душа реакцій",
+      "subtitle_one": "{{formattedCount}} реакція отримана ({{formattedAvg}} на повідомлення)",
+      "subtitle_few": "{{formattedCount}} реакції отримано ({{formattedAvg}} на повідомлення)",
+      "subtitle_many": "{{formattedCount}} реакцій отримано ({{formattedAvg}} на повідомлення)",
+      "subtitle_other": "{{formattedCount}} реакції отримано ({{formattedAvg}} на повідомлення)"
+    }
+  },
+  "books": {
+    "old_man_and_sea": { "label": "«Старий і море»", "author": "Ернест Гемінґвей" },
+    "great_gatsby": { "label": "«Великий Гетсбі»", "author": "Ф. Скотт Фіцджеральд" },
+    "nineteen_eighty_four": { "label": "«1984»", "author": "Джордж Орвелл" },
+    "pride_and_prejudice": { "label": "«Гордість і упередження»", "author": "Джейн Остін" },
+    "jane_eyre": { "label": "«Джейн Ейр»", "author": "Шарлотта Бронте" },
+    "count_of_monte_cristo": { "label": "«Граф Монте-Кристо»", "author": "Олександр Дюма" },
+    "pages": { "label": "сторінок друкованої книги", "author": "по 1 800 знаків на сторінку" }
+  },
+  "mediaSnippets": {
+    "voiceMessage": "Голосове повідомлення",
+    "videoNote": "Кружечок",
+    "sticker": "Стікер {{emoji}}",
+    "photo": "Фото",
+    "message": "Повідомлення"
+  },
+  "safeName": {
+    "hidden": "Сховане ім'я"
+  }
+}

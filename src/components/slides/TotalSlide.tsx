@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { BookOpen } from 'lucide-react';
 import type { WrappedStats } from '../../types/stats';
 import { useTranslation } from 'react-i18next';
-import type { SupportedLocale } from '../../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../../i18n/locale';
 import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
@@ -15,7 +15,7 @@ export interface SlideProps {
 
 export function TotalSlide({ stats, blurNames, staticMode }: SlideProps) {
   const { t, i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const { totals, chatName, year } = stats;
   const book = totals.comparison.bookId;
   const bookLabel = t(`books.${book}.label`);

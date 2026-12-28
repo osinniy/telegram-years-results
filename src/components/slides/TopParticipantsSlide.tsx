@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Crown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import type { SupportedLocale } from '../../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../../i18n/locale';
 import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
@@ -9,7 +9,7 @@ import type { SlideProps } from './TotalSlide';
 
 export function TopParticipantsSlide({ stats, blurNames, staticMode }: SlideProps) {
   const { t, i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const top = stats.participants.slice(0, 6);
   const leader = top[0];
   const rest = top.slice(1);

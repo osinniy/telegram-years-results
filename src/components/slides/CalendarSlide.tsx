@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion';
 import { Flame } from 'lucide-react';
 import { Trans, useTranslation } from 'react-i18next';
-import type { SupportedLocale } from '../../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../../i18n/locale';
 import { formatDate, formatInt, formatMonthShort } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
@@ -19,7 +19,7 @@ function getHeatColor(count: number, max: number): string {
 
 export function CalendarSlide({ stats, blurNames, staticMode }: SlideProps) {
   const { t, i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const cal = stats.calendar;
   if (!cal) return null;
 

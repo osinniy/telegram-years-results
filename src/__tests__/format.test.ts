@@ -20,6 +20,7 @@ describe('locale formatting', () => {
   it('groups integers per locale', () => {
     expect(formatInt(1234567, 'en')).toBe(int(1234567, 'en'));
     expect(formatInt(1234567, 'ru')).toBe(int(1234567, 'ru'));
+    expect(formatInt(1234567, 'uk')).toBe(int(1234567, 'uk'));
     expect(formatInt(1234567, 'en')).not.toBe(formatInt(1234567, 'ru'));
   });
   it('formats decimals per locale', () => {
@@ -47,6 +48,14 @@ describe('locale formatting', () => {
       formatMonthShort(7, 'en'),
     ).toBe(new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 7, 1))));
     expect(formatDate('not-a-date', 'en')).toBe('not-a-date');
+    expect(formatDate('2026-08-14', 'uk')).toBe(long('uk'));
+    expect(formatMonthShort(7, 'uk')).toBe(
+      new Intl.DateTimeFormat('uk', { month: 'short', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 7, 1))),
+    );
+  });
+  it('formats durations and decimals in Ukrainian', () => {
+    expect(formatDuration(3720, 'uk')).toBe(`${dur(1, 'uk', 'hour')} ${dur(2, 'uk', 'minute')}`);
+    expect(formatDecimal(1.5, 1, 'uk')).toBe(dec(1.5, 1, 'uk'));
   });
   it('formats file sizes per locale', () => {
     expect(formatFileSize(1536, 'en')).toBe(

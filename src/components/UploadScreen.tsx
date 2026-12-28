@@ -7,7 +7,7 @@ import { DEFAULT_YEAR } from '../types/settings';
 import type { WorkerErrorCode } from '../worker/protocol';
 import { formatFileSize, formatInt } from '../utils/format';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import type { SupportedLocale } from '../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../i18n/locale';
 
 interface UploadScreenProps {
   isParsing: boolean;
@@ -29,7 +29,7 @@ export function UploadScreen({
   onCancel,
 }: UploadScreenProps) {
   const { t, i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 

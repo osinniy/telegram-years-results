@@ -25,7 +25,7 @@ const EXPORT_FONT_LOADS = [
 ] as const;
 // Probe text spanning the bundled subset unicode-ranges (latin, latin-ext,
 // cyrillic, cyrillic-ext, greek, vietnamese) plus symbols used on slides.
-const EXPORT_FONT_TEXT = 'AaBbCcEeKkMmXx\u0030\u0031\u0032\u0033\u2116\u00b7%\u00d7\u010d\u0103\u03a9\u0490\u0460\u04ae\u0410\u0430\u0411\u0431\u0412\u0432\u0401\u0451 .,\u2014';
+const EXPORT_FONT_TEXT = 'AaBbCcEeKkMmXx\u0030\u0031\u0032\u0033\u2116\u00b7%\u00d7\u010d\u0103\u03a9\u0490\u0491\u0460\u04ae\u0410\u0430\u0411\u0431\u0412\u0432\u0401\u0451\u0454\u0456\u0457 .,\u2014';
 
 async function ensureExportFontsLoaded(): Promise<void> {
   const fonts = document.fonts;

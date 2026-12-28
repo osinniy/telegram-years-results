@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import type { SupportedLocale } from '../../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../../i18n/locale';
 import {
   formatDate,
   formatDuration,
@@ -74,7 +74,7 @@ function buildVoiceCommentary(totalSeconds: number, t: TranslateFn, locale: Supp
 
 export function VoiceSlide({ stats, blurNames, staticMode }: SlideProps) {
   const { t, i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const voice = stats.voice;
   if (!voice) return null;
 

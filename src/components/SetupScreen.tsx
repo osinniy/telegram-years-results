@@ -14,7 +14,7 @@ import {
 import type { ChatSettings } from '../types/settings';
 import type { ChatMetadata } from '../types/telegram';
 import { Trans, useTranslation } from 'react-i18next';
-import type { SupportedLocale } from '../i18n/locale';
+import { resolveSupportedLocale, type SupportedLocale } from '../i18n/locale';
 import type { WorkerErrorCode } from '../worker/protocol';
 import { formatInt } from '../utils/format';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -55,7 +55,7 @@ export function SetupScreen({
   onBackToUpload,
 }: SetupScreenProps) {
   const { t, i18n } = useTranslation();
-  const locale: SupportedLocale = i18n.language === 'en' ? 'en' : 'ru';
+  const locale: SupportedLocale = resolveSupportedLocale(i18n.language);
   const hiddenSet = useMemo(() => new Set(settings.hiddenIds), [settings.hiddenIds]);
 
   const [mergingSourceId, setMergingSourceId] = useState<string | null>(null);
