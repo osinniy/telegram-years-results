@@ -5,6 +5,11 @@ import type { SupportedLocale } from '../../i18n/locale';
 import { formatInt } from '../../utils/format';
 import { AnimatedNumber } from '../AnimatedNumber';
 import { SafeName } from '../SafeName';
+import {
+  layoutReplyLabels,
+  REPLY_GRAPH_CENTER,
+  REPLY_GRAPH_RING_RADIUS,
+} from './replyGraphLabels';
 import type { SlideProps } from './TotalSlide';
 
 export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
@@ -14,9 +19,9 @@ export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
   if (!graph) return null;
 
   const nodes = graph.nodes;
-  const cx = 180;
-  const cy = 180;
-  const radius = 114;
+  const cx = REPLY_GRAPH_CENTER;
+  const cy = REPLY_GRAPH_CENTER;
+  const radius = REPLY_GRAPH_RING_RADIUS;
 
   const posMap = new Map<string, { x: number; y: number; angle: number }>();
   nodes.forEach((node, idx) => {
@@ -30,6 +35,21 @@ export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
 
   const maxEdge = Math.max(1, ...graph.edges.map((e) => e.count));
   const maxNode = Math.max(1, ...nodes.map((n) => n.total));
+
+  const labelLayouts = layoutReplyLabels(
+    nodes.map((node) => {
+      const pos = posMap.get(node.id)!;
+      return {
+        id: node.id,
+        name: node.name,
+        x: pos.x,
+        y: pos.y,
+        angle: pos.angle,
+        r: 13 + (node.total / maxNode) * 10,
+      };
+    }),
+    blurNames,
+  );
 
   const anim = (delay: number) =>
     staticMode
@@ -91,14 +111,7 @@ export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
           {nodes.map((node) => {
             const pos = posMap.get(node.id)!;
             const r = 13 + (node.total / maxNode) * 10;
-            const labelDist = radius + r + 15;
-            const lx = cx + Math.cos(pos.angle) * labelDist;
-            const ly = cy + Math.sin(pos.angle) * labelDist;
-            const shortName = blurNames
-              ? '•••••'
-              : node.name.length > 9
-                ? node.name.slice(0, 8) + '…'
-                : node.name;
+            const label = labelLayouts.get(node.id)!;
             return (
               <g key={node.id}>
                 <circle cx={pos.x} cy={pos.y} r={r + 4} fill={node.color} opacity={0.2} />
@@ -115,16 +128,16 @@ export function ReplyGraphSlide({ stats, blurNames, staticMode }: SlideProps) {
                   {formatInt(node.total, locale)}
                 </text>
                 <text
-                  x={lx}
-                  y={ly + 4}
-                  textAnchor="middle"
+                  x={label.x}
+                  y={label.y}
+                  textAnchor={label.anchor}
                   fill="#FFFFFF"
                   fontSize="11.5"
                   fontFamily="Manrope, sans-serif"
                   fontWeight="700"
                   style={blurNames ? { opacity: 0.45 } : undefined}
                 >
-                  {shortName}
+                  {label.text}
                 </text>
               </g>
             );
