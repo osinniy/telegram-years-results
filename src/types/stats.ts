@@ -27,7 +27,7 @@ export interface ParticipantSummary {
   color: string;
 }
 
-export type BookId = 'one_onegin' | 'heart_of_a_dog' | 'little_prince' | 'master_and_margarita' | 'war_and_peace' | 'pages';
+export type BookId = 'old_man_and_sea' | 'great_gatsby' | 'nineteen_eighty_four' | 'pride_and_prejudice' | 'jane_eyre' | 'count_of_monte_cristo' | 'pages';
 
 export interface BookComparison {
   bookId: BookId;

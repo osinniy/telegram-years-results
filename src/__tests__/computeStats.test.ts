@@ -61,7 +61,7 @@ describe('computeStatsFromMessages', () => {
 
     expect(stats.totals.totalMessages).toBe(1);
     expect(stats.chatName).toBe('');
-    expect(['one_onegin', 'heart_of_a_dog', 'little_prince', 'master_and_margarita', 'war_and_peace', 'pages']).toContain(stats.totals.comparison.bookId);
+    expect(['old_man_and_sea', 'great_gatsby', 'nineteen_eighty_four', 'pride_and_prejudice', 'jane_eyre', 'count_of_monte_cristo', 'pages']).toContain(stats.totals.comparison.bookId);
     expect(['times', 'pages']).toContain(stats.totals.comparison.unit);
     expect(stats.availableSlides).toEqual(['total', 'summary']);
     expect(stats.voice).toBeNull();

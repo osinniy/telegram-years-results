@@ -277,11 +277,12 @@
     }
   },
   "books": {
-    "one_onegin": { "label": "\"Eugene Onegin\"", "author": "A. S. Pushkin" },
-    "heart_of_a_dog": { "label": "\"Heart of a Dog\"", "author": "M. Bulgakov" },
-    "little_prince": { "label": "\"The Little Prince\"", "author": "A. de Saint-Exupéry" },
-    "master_and_margarita": { "label": "\"The Master and Margarita\"", "author": "M. Bulgakov" },
-    "war_and_peace": { "label": "\"War and Peace\"", "author": "L. Tolstoy" },
+    "old_man_and_sea": { "label": "\"The Old Man and the Sea\"", "author": "Ernest Hemingway" },
+    "great_gatsby": { "label": "\"The Great Gatsby\"", "author": "F. Scott Fitzgerald" },
+    "nineteen_eighty_four": { "label": "\"1984\"", "author": "George Orwell" },
+    "pride_and_prejudice": { "label": "\"Pride and Prejudice\"", "author": "Jane Austen" },
+    "jane_eyre": { "label": "\"Jane Eyre\"", "author": "Charlotte Brontë" },
+    "count_of_monte_cristo": { "label": "\"The Count of Monte Cristo\"", "author": "Alexandre Dumas" },
     "pages": { "label": "printed pages", "author": "at 1,800 characters per page" }
   },
   "mediaSnippets": {
