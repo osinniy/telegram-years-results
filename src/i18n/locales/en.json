@@ -160,7 +160,8 @@
       "topReactions": "Top reactions",
       "favoriteStickers": "Favorite stickers",
       "textEmojis": "Emoji in text",
-      "stickerMasterLabel": "Sticker master:"
+      "stickerMasterLabel": "Sticker master:",
+      "mostReactedLabel": "Most reacted message of the year"
     },
     "voice": {
       "commentaryAlmostHours_one": "Almost {{formattedCount}} hour. You could have written instead.",

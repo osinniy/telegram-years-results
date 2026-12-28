@@ -11,7 +11,6 @@ export const FLAG_GIF = 32;
 
 const MAX_WORDS_PER_AUTHOR = 25_000;
 const PRUNE_TARGET_PER_AUTHOR = 10_000;
-const MAX_TOP_REACTED = 24;
 
 export interface AuthorRawBucket {
   rawId: string;
@@ -105,7 +104,12 @@ export class YearAccumulator {
   readonly events: CompactEvent[] = [];
   // For reply lookup across the same year
   readonly msgIdToAuthorIdx = new Map<number, number>();
+  // One best candidate per raw author (first encountered on ties), bounded by the
+  // author count. Retention is setting-agnostic because the accumulator is
+  // cached in the worker and reused across hidden/merge settings changes:
+  // a single prolific author must not starve visible authors' best messages.
   readonly topReacted: TopReactedCandidate[] = [];
+  private readonly topReactedIdxByAuthor = new Map<number, number>();
 
   constructor(year: number) {
     this.year = year;
@@ -196,27 +200,34 @@ export class YearAccumulator {
     }
 
     if (reactionsCount > 0) {
-      const snippet: TopReactedCandidate['snippet'] = msg.plainText
-        ? { kind: 'text', text: msg.plainText.slice(0, 120) }
-        : msg.mediaType === 'voice_message'
-          ? { kind: 'voiceMessage' }
-          : msg.mediaType === 'video_message'
-            ? { kind: 'videoNote' }
-            : msg.mediaType === 'sticker'
-              ? { kind: 'sticker', emoji: msg.stickerEmoji ?? '' }
-              : msg.hasPhoto
-                ? { kind: 'photo' }
-                : { kind: 'message' };
-      this.topReacted.push({
-        id: msg.id,
-        authorIdx,
-        dateKey: msg.dateKey,
-        reactionsCount,
-        snippet,
-      });
-      if (this.topReacted.length > MAX_TOP_REACTED * 2) {
-        this.topReacted.sort((a, b) => b.reactionsCount - a.reactionsCount);
-        this.topReacted.length = MAX_TOP_REACTED;
+      const existingIdx = this.topReactedIdxByAuthor.get(authorIdx);
+      // Keep the author's earlier best on ties; only a strictly higher
+      // count replaces it (with that message's own snippet/dateKey).
+      if (existingIdx === undefined || reactionsCount > this.topReacted[existingIdx].reactionsCount) {
+        const snippet: TopReactedCandidate['snippet'] = msg.plainText
+          ? { kind: 'text', text: msg.plainText.slice(0, 120) }
+          : msg.mediaType === 'voice_message'
+            ? { kind: 'voiceMessage' }
+            : msg.mediaType === 'video_message'
+              ? { kind: 'videoNote' }
+              : msg.mediaType === 'sticker'
+                ? { kind: 'sticker', emoji: msg.stickerEmoji ?? '' }
+                : msg.hasPhoto
+                  ? { kind: 'photo' }
+                  : { kind: 'message' };
+        const candidate: TopReactedCandidate = {
+          id: msg.id,
+          authorIdx,
+          dateKey: msg.dateKey,
+          reactionsCount,
+          snippet,
+        };
+        if (existingIdx === undefined) {
+          this.topReactedIdxByAuthor.set(authorIdx, this.topReacted.length);
+          this.topReacted.push(candidate);
+        } else {
+          this.topReacted[existingIdx] = candidate;
+        }
       }
     }
 
