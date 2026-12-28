@@ -2111,10 +2111,6 @@ code {
   color: #07070d;
 }
 
-.summary-local-badge {
-  color: rgba(255, 255, 255, 0.75);
-}
-
 .summary-chat-title {
   margin: 0;
   font-family: var(--font-display);

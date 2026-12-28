@@ -60,7 +60,6 @@ export function SummarySlide({ stats, blurNames, staticMode }: SlideProps) {
     <div className="slide slide-summary">
       <motion.div className="summary-top-bar" {...anim(0.02)}>
         <span className="summary-year-stamp">{t('common.wrappedYear', { year })}</span>
-        <span className="summary-local-badge">{t('slides.summary.localBadge')}</span>
       </motion.div>
 
       <motion.h2 className="summary-chat-title" {...anim(0.08)}>

@@ -204,7 +204,6 @@
       "titleLine2": "what in this chat"
     },
     "summary": {
-      "localBadge": "100% LOCAL",
       "daysAbbr_one": "{{formattedCount}} day",
       "daysAbbr_other": "{{formattedCount}} days",
       "topParticipants": "TOP PARTICIPANTS",

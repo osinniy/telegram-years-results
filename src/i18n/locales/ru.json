@@ -238,7 +238,6 @@
       "titleLine2": "в этом чате"
     },
     "summary": {
-      "localBadge": "100% ЛОКАЛЬНО",
       "daysAbbr_one": "{{formattedCount}} дн.",
       "daysAbbr_few": "{{formattedCount}} дн.",
       "daysAbbr_many": "{{formattedCount}} дн.",
