@@ -142,13 +142,6 @@ export interface MediaEmojiStats {
     count: number;
     color: string;
   } | null;
-  reactionMagnet: {
-    id: string;
-    name: string;
-    received: number;
-    avgPerMsg: number;
-    color: string;
-  } | null;
   mostReactedMessage: {
     id: number;
     authorId: string;

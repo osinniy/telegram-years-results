@@ -16,6 +16,7 @@ import type {
 import type { ParsedMessage } from '../types/telegram';
 import { getBookComparisons, PARTICIPANT_COLORS } from '../utils/format';
 import { computeAwards } from './awards';
+import { getEliteParticipantIds } from './eliteParticipants';
 import { computeSignatureWords } from './signatureWords';
 import {
   dayOfYearToDateKey,
@@ -425,6 +426,11 @@ export function computeWrappedStats(
     };
   }
 
+  // Only elite participants (see eliteParticipants) can take Rhythm
+  // honours or receive awards — in a huge chat a 10-message lurker must
+  // not become "night owl" on noise.
+  const eliteIds = getEliteParticipantIds(participants);
+
   // Hours stats (require >= 10 messages so clock is meaningful)
   let hours: HoursStats | null = null;
   if (totalMessages >= 10) {
@@ -446,14 +452,14 @@ export function computeWrappedStats(
     }
 
     const owlCandidates = participants
-      .filter((p) => p.nightCount >= 10)
+      .filter((p) => eliteIds.has(p.id) && p.nightCount >= 10)
       .sort(
         (a, b) =>
           b.nightCount / Math.max(1, b.messageCount) - a.nightCount / Math.max(1, a.messageCount) ||
           b.nightCount - a.nightCount
       );
     const birdCandidates = participants
-      .filter((p) => p.morningCount >= 10)
+      .filter((p) => eliteIds.has(p.id) && p.morningCount >= 10)
       .sort(
         (a, b) =>
           b.morningCount / Math.max(1, b.messageCount) -
@@ -539,14 +545,6 @@ export function computeWrappedStats(
     const stickerLeaders = [...participants]
       .filter((p) => p.stickerCount > 0)
       .sort((a, b) => b.stickerCount - a.stickerCount);
-    const reactionLeaders = [...participants]
-      .filter((p) => p.reactionsReceived > 0 && p.messageCount >= 10)
-      .sort(
-        (a, b) =>
-          b.reactionsReceived / Math.max(1, b.messageCount) -
-            a.reactionsReceived / Math.max(1, a.messageCount) ||
-          b.reactionsReceived - a.reactionsReceived
-      );
 
     const bestMsgCandidate = acc.topReacted
       .filter((c) => rawIdxToCanonical[c.authorIdx] !== null)
@@ -569,20 +567,6 @@ export function computeWrappedStats(
             name: stickerLeaders[0].displayName,
             count: stickerLeaders[0].stickerCount,
             color: stickerLeaders[0].color,
-          }
-        : null,
-      reactionMagnet: reactionLeaders[0]
-        ? {
-            id: reactionLeaders[0].id,
-            name: reactionLeaders[0].displayName,
-            received: reactionLeaders[0].reactionsReceived,
-            avgPerMsg:
-              Math.round(
-                (reactionLeaders[0].reactionsReceived /
-                  Math.max(1, reactionLeaders[0].messageCount)) *
-                  10
-              ) / 10,
-            color: reactionLeaders[0].color,
           }
         : null,
       mostReactedMessage: bestMsgCandidate
@@ -702,7 +686,7 @@ export function computeWrappedStats(
   let reviverIgnored: ReviverIgnoredStats | null = null;
   if (participants.length >= 2 && totalSilences >= 3) {
     const revivers = sortedMutable
-      .filter((p) => p.revivals > 0)
+      .filter((p) => eliteIds.has(p.id) && p.revivals > 0)
       .sort((a, b) => b.revivals - a.revivals || b.longestGapHours - a.longestGapHours)
       .slice(0, 4)
       .map((p) => ({
@@ -714,7 +698,7 @@ export function computeWrappedStats(
       }));
 
     const ignored = sortedMutable
-      .filter((p) => p.eligibleForIgnored >= 10 && p.ignoredCount >= 2)
+      .filter((p) => eliteIds.has(p.id) && p.eligibleForIgnored >= 10 && p.ignoredCount >= 2)
       .sort(
         (a, b) =>
           b.ignoredCount / b.eligibleForIgnored - a.ignoredCount / a.eligibleForIgnored ||
@@ -744,7 +728,6 @@ export function computeWrappedStats(
   const awards = computeAwards({
     participants,
     hours,
-    media,
     voice,
     reviverIgnored,
     forwardedByAuthor: canonicalForwarded,

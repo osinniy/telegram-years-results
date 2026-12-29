@@ -180,6 +180,18 @@ describe('computeStatsFromMessages', () => {
     expect(allSigWords).not.toContain('криптовалюта');
     expect(allSigWords).not.toContain('блокчейн');
     expect(allSigWords).not.toContain('дивиденды');
+
+    // Elite gating on the demo (6 participants -> top-3 pool): awards
+    // collapse to 3 people x 2. Pin this deliberately — share-tuning
+    // changes to the demo cast should fail here on purpose.
+    expect(stats.awards.map((a) => [a.id, a.participantName])).toEqual([
+      ['monopolist', 'Катя'],
+      ['voice_lord', 'Дима'],
+      ['early_bird', 'Аня'],
+      ['night_owl', 'Дима'],
+      ['reviver', 'Аня'],
+      ['sticker_king', 'Катя'],
+    ]);
   });
 });
 

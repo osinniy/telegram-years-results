@@ -40,7 +40,6 @@ describe('computeAwards', () => {
     const awards = computeAwards({
       participants: [p1, p2],
       hours: null,
-      media: null,
       voice: null,
       reviverIgnored: null,
       forwardedByAuthor: new Map(),
@@ -61,7 +60,6 @@ describe('computeAwards', () => {
     const awards = computeAwards({
       participants: [p],
       hours: null,
-      media: null,
       voice: null,
       reviverIgnored: null,
       forwardedByAuthor: new Map(),
