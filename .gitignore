@@ -7,3 +7,5 @@ tsconfig.tsbuildinfo
 *.log
 .vscode/*
 !.vscode/extensions.json
+opencode.json
+.opencode/

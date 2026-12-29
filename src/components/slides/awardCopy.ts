@@ -43,7 +43,7 @@ export function awardCopy(
         count: p.count, formattedCount: formatInt(p.count, locale), sharePct: p.sharePct }) };
     case 'forwarder':
       return { title, subtitle: t(`${base}.subtitle`, { formattedCount: formatInt(p.count, locale) }) };
-    default: // monopolist, sticker_king — count only (+ sharePct handled above via night/early)
+    default: // monopolist, sticker_king (and any future award): count, plus sharePct when present
       return { title, subtitle: t(`${base}.subtitle`, {
         count: p.count, formattedCount: formatInt(p.count, locale),
         ...(p.sharePct !== undefined ? { sharePct: p.sharePct } : {}) }) };
